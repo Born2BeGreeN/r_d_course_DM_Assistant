@@ -1,0 +1,5 @@
+﻿# Evaluation judge changelog
+
+v1 (2026-11-28): separate atomic, faithfulness and reference-correctness prompts. Strict output schemas, ordered verbatim atomic coverage, exact supplied-context validation, conservative UTF-8 token bound, local model digest and execution telemetry. Empty/refusal faithfulness is null (0 assessed). Execution failures are eval_error, never passes. Machine calibration inference is held until blind human review is complete. Offline synthetic tests are not calibration measurements. No prompt changes based on final held-out answers.
+
+binary_v2 (2026-11-28): standalone binary overall-quality judge using the shared human pass/fail rubric. Introduced after v1 inconsistencies; 14 identical reviewed answers were re-evaluated without human labels in the prompt. This is post-error tuning/resubstitution, not fresh independent validation. 12/14 agreement, no eval errors; both correct abstentions were falsely rejected. Same qwen2.5:3b as answerer: correlated-error bias remains. E2E keeps atomic_v1/faithfulness_v1 for semantic grounding and uses binary_v2 instead of correctness_v1. All v1 artifacts preserved.

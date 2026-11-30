@@ -1,0 +1,9 @@
+{
+  "files": {
+    "data/hw2/chunks.jsonl": "8ca0d69d4d8be5720596aeb00005df294a2d58f5a6e4bfeac5bc1bbb31967977",
+    "data/hw2/manifest.jsonl": "f14b9d4aa6267d14122422557fbd715e28ae55c2e704e2db1286c325451a9f32",
+    "data/hw2/sources.jsonl": "569db50bdc55ecf52a8c8ef55254aa433f0bc8023ebbc5b9caa33a16318154b7",
+    "evals/hw2/retrieval/questions.jsonl": "e3d62ce152d98cae5f3d3c7a38bc18e7f6892b3f8fa80b60108f16b4cae2e75e"
+  },
+  "status": "candidate_source_snapshot_not_reviewed_dataset_freeze"
+}

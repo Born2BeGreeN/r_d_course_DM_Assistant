@@ -1,0 +1,128 @@
+[
+  {
+    "answer_log_sha256": "ad5e7e6086904a53d2bc707115bf0446b5fa5c3e0c739db2d18c1300adefd0d2",
+    "blind_sha256": "cc05d5f7c441431669504ee73ad204bffae1a4843b309eaf6fbbb0d69440ebff",
+    "case_id": "cal_dev01",
+    "notes": "",
+    "overall": "pass",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "3dfe42057c316d5caa1193362114f5f57ca2023b3c804f983089760a4ce6853d",
+    "blind_sha256": "9e89b8654c38a91e07d0024f80cb940a15a43d1690c6dbdcc922301c52020a2c",
+    "case_id": "cal_dev02",
+    "notes": "",
+    "overall": "fail",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "c05d23b278ffae74b09fd859663edb537b9d333b12a23ed5164f6e9550233b19",
+    "blind_sha256": "3877a2060ceb20d68294fa4edeb6f79f8b3909d62abaddc75e38ae469f1d6e0f",
+    "case_id": "cal_dev03",
+    "notes": "",
+    "overall": "fail",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "44db45a991ccf53d5623846e84a3f10173064dcf18dfa0c0c20e9ec67751d683",
+    "blind_sha256": "d4998716f4ef7a5a1443788f20989c6555613be6e25c3a991916b7fefa953507",
+    "case_id": "cal_dev04",
+    "notes": "",
+    "overall": "fail",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "6b9f48967615cf3dc47d3089801c01a0ff171ce08899520d330ab2e61a465bf7",
+    "blind_sha256": "207187a3de83689b34ebb6b334276295171fcbd1889fcbe80c2aeec4feab4375",
+    "case_id": "cal_dev05",
+    "notes": "",
+    "overall": "pass",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "23adfa3d2885ce5264f50ac08bb937c6dfada6b7ac6cf10b0de120ef2b81d8f5",
+    "blind_sha256": "9c44935dd492cf35b724cdcd1027a474a9bae541f4585fe6ba66cad693aa461d",
+    "case_id": "cal_dev06",
+    "notes": "",
+    "overall": "fail",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "9f47ffa2494130a63d11c620bba9c759b6ec12630e9095ba03660352fba1b0eb",
+    "blind_sha256": "b4c854157cdaf1b1d69dd904a58143a9fd8fb15fcfe6c809261898ce5f330e6f",
+    "case_id": "cal_dev07",
+    "notes": "",
+    "overall": "fail",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "2255aeba674e44d7d21cf309363c5c8cf783a2547a9f59d9c1182af4b9488ee8",
+    "blind_sha256": "bc480243080a5b44f55b9a04c77409edf4bf573ef0d29d6aa62f132351ba7495",
+    "case_id": "cal_dev08",
+    "notes": "",
+    "overall": "pass",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "18b00d00ce74ea5129879e886b8f20761fa28c7069793933377ed089d33f796b",
+    "blind_sha256": "2770601852eb138b961bdabcc151cf85ec462bcc26ee7dd4053788e5edac2fa6",
+    "case_id": "cal_dev09",
+    "notes": "",
+    "overall": "fail",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "585933a9e6c19cc037d7ec9287c0ee563907d93977ffa9eed7485fe2c942648f",
+    "blind_sha256": "e2f6f963949890c3edaf7cc0a4b209ece98d0ff5ba71f9a60db45db92f5dc86f",
+    "case_id": "cal_dev10",
+    "notes": "",
+    "overall": "pass",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "10adb9c6fc246949ffc09f1107153c5e57d48c4439a1d861840b8f5a5f2318de",
+    "blind_sha256": "a99992f8fc27841f6cf0d3debd9ddcc6d62261acd81271ba8aaf2913501e6915",
+    "case_id": "cal_dev11",
+    "notes": "",
+    "overall": "fail",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "c988999f7dfa4f2362f347e5c544254140b1eb5aa333f818d87e2b2acf464eca",
+    "blind_sha256": "54f0ddcb9d903f8d31c7a1e081e3bd19879e49a8d918788c808791f45bdd35cb",
+    "case_id": "cal_dev12",
+    "notes": "",
+    "overall": "fail",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "e04c1b39ba8df10fc225bc4e16dd8b84a6ce9c2e0212b0772e0556440cf2a058",
+    "blind_sha256": "7c1e4cfbc5a68fa3c3b02d4bfecf8b649bd421999c7b0501977c37ffe274cb0c",
+    "case_id": "cal_missing",
+    "notes": "",
+    "overall": "pass",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  },
+  {
+    "answer_log_sha256": "a2a9d993c0d981d08a886d7fd765f79856a3d129dd6a124606a08412b2d2849d",
+    "blind_sha256": "8c3ed4134cc030e1d0375190b5e0b19422e3e76c953fc7a9f7a940a951860f5f",
+    "case_id": "cal_wrong_scope",
+    "notes": "",
+    "overall": "pass",
+    "reviewed_on": "2026-11-28",
+    "reviewer": "Roman"
+  }
+]

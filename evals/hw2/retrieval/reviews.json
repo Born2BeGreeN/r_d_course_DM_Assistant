@@ -1,0 +1,98 @@
+[
+  {
+    "label_sha256": "55add8bc15806cfda5f900cf8f0068b7cd25dda84fc21e866699f3242b0ff8fa",
+    "notes": "",
+    "question_id": "dev01",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "668f4ddf8081a8cfa9586eebe8ed1751e315db5d258632aa41ee5212d9236594",
+    "notes": "",
+    "question_id": "dev02",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "c8439598e656821a538117808d5f2da829fe14deb4fac76b3b865ddc299cc02e",
+    "notes": "",
+    "question_id": "dev03",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "895b8460774de6ecef5cdc8fc1c30ffcc7b74f054b10e9c7e2ee0bd06fc4cffe",
+    "notes": "",
+    "question_id": "dev04",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "bd7ef0ad692154c2f4c7ba6915bb5ab8d50c6ff6bbee4d0f4ba536869bcb01d6",
+    "notes": "",
+    "question_id": "dev05",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "0a532fc98fb4c7a9de47737e35f6684a86155bad7fd7faa2f950685b4d3fb7c3",
+    "notes": "",
+    "question_id": "dev06",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "9fee7611fe6119fcf684b003c85928e7a68fb90c52a4e4592afcf276e17c9f78",
+    "notes": "",
+    "question_id": "dev07",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "8ee2c05bcc2848a3ed66096f0119c3311bc2dbda94a13991458eb675fa4f7e7b",
+    "notes": "",
+    "question_id": "dev08",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "df639bafbaf980628d086b91bc94167b2b63e9dc086b3fdf9f4ccf4710c8c361",
+    "notes": "",
+    "question_id": "dev09",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "a240b84598610f9ec612e55a519cda21fc6217085f06eebace27a9eee2111fc5",
+    "notes": "",
+    "question_id": "dev10",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "3de9c90831d37d613be3bcc902c873f364b2d269369ae841861a8733483e833b",
+    "notes": "",
+    "question_id": "dev11",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  },
+  {
+    "label_sha256": "5fcc8b2dcfcca4fa386df6c400a08d35e5bdedff90b5a7d9725e100bc4edaddf",
+    "notes": "",
+    "question_id": "dev12",
+    "reviewed_on": "2026-11-25",
+    "reviewer": "Roman",
+    "status": "approved"
+  }
+]

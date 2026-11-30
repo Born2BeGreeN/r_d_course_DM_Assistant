@@ -1,0 +1,57 @@
+{
+  "version": "thresholds_v1",
+  "selected_before_heldout_execution": true,
+  "selection_basis": "Development evidence and explicit minimum quality requirements, not held-out outcomes; not statistically optimized cutoffs.",
+  "expected": {
+    "questions": 20,
+    "answerable": 15,
+    "unanswerable": 5,
+    "categories": {
+      "ordinary": 12,
+      "trap": 4,
+      "no_answer": 4
+    },
+    "top_k": 5
+  },
+  "minimum": {
+    "binary_answer_quality": 0.8,
+    "essential_fact_match": 0.8,
+    "answerable_coverage": 0.8,
+    "faithfulness": 0.9,
+    "expected_citation_coverage": 0.9,
+    "citation_validity": 1.0,
+    "correct_abstention_rate": 0.8,
+    "retrieval_recall_at_5": 0.9,
+    "calibration_agreement": 0.8,
+    "calibration_reviewed_answers": 10
+  },
+  "maximum": {
+    "wrong_abstention_rate": 0.2,
+    "answer_execution_errors": 0,
+    "judge_eval_errors": 0,
+    "calibration_eval_errors": 0
+  },
+  "requirements": [
+    "All 20 human-reviewed question records and resolved approved evidence",
+    "Frozen dataset, runtime scope export, model, strategy and prompt fingerprints",
+    "Exactly 20 generation records and complete binary/faithfulness scoring",
+    "Null metrics do not pass thresholds; errors never silently leave denominators"
+  ],
+  "development_evidence": {
+    "machine_scores_path": "results/hw2/calibration/20261128T124748Z_de9dd445/machine_scores_v1.json",
+    "machine_scores_sha256": "bfcf40b208d1c6d9a11c09790247fef78db815cfad77f9fd89efb6c8d03a1d3f",
+    "human_reviews_sha256": "ff3ed0d05c8879473c47d0f37d2d39920cf8cfe7338c560293b7a9b52ab6b498",
+    "observed_v1_answerable_coverage": "4/12",
+    "observed_v1_binary_agreement_all_cases": "2/14 (10 eval errors)",
+    "human_passes": "6/14"
+  },
+  "rationale": {
+    "quality": "80% requires substantial improvement over 6/14 human passes; literal fact matching is a separate conservative check, not entailment.",
+    "coverage": "80% rejects the observed 4/12 answerable coverage and any always-abstain policy.",
+    "faithfulness": "90% plus full citation validity prioritizes grounded answers; 0 assessed claims is null, never a perfect score.",
+    "abstention": "At least 4/5 correct unanswerable decisions and at most 3/15 wrong abstentions on the declared test composition.",
+    "retrieval": "90% essential evidence recall retains most of the earlier development retrieval result (19/19 evidence found).",
+    "calibration": "At least 10 real reviews and 80% binary agreement with zero evaluator errors is a minimum reliability guard, not proof of independent judge validation.",
+    "incomplete": "Any missing question, answer, approval or verdict prevents a green run regardless of remaining scores."
+  }
+}

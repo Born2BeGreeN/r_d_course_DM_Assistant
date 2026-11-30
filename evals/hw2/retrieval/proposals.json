@@ -1,0 +1,246 @@
+[
+  {
+    "id": "dev01",
+    "document": "dm_redwater_nell_vey",
+    "scoped": true,
+    "question": "У нотатці Nell Vey до Murder in Redwater що означають квадрат і коло біля запису в поромному журналі?",
+    "spans": [
+      [
+        "The square beside",
+        "a passenger."
+      ]
+    ],
+    "distractors": [
+      [
+        "The two copper pieces",
+        "passage."
+      ]
+    ]
+  },
+  {
+    "id": "dev02",
+    "document": "dm_redwater_nell_vey",
+    "scoped": true,
+    "question": "У сцені Nell Vey що вона перевозила другого дзвону і хто ще був у човні?",
+    "spans": [
+      [
+        "On the night Marcus",
+        "at the second bell."
+      ],
+      [
+        "Nell was the only",
+        "aboard."
+      ]
+    ],
+    "distractors": [
+      [
+        "a cooper mentions",
+        "not the boat."
+      ]
+    ]
+  },
+  {
+    "id": "dev03",
+    "document": "dm_redwater_nell_vey",
+    "scoped": false,
+    "question": "Де захована duplicate freight receipt біля west landing і чи вказані на ній відправник та одержувач?",
+    "spans": [
+      [
+        "The duplicate freight receipt is",
+        "at the west landing."
+      ],
+      [
+        "There is no sender",
+        "on the slip."
+      ]
+    ],
+    "distractors": [
+      [
+        "The next line names",
+        "the medicine."
+      ]
+    ]
+  },
+  {
+    "id": "dev04",
+    "document": "dm_redwater_nell_vey",
+    "scoped": true,
+    "question": "У сцені Nell Vey за якої обіцянки вона показує журнал і як реагує на погрозу прочитати його всій набережній?",
+    "spans": [
+      [
+        "If the party promises",
+        "the ledger around."
+      ],
+      [
+        "If they threaten",
+        "shuts the window."
+      ]
+    ],
+    "distractors": [
+      [
+        "Let the cooper point",
+        "either way."
+      ]
+    ]
+  },
+  {
+    "id": "dev05",
+    "document": "dm_witchlight_borrowed_echo_booth",
+    "scoped": true,
+    "question": "У The Borrowed Echo Booth яка ознака допомагає визначити банку з Amber thread, і який звук вона містить?",
+    "spans": [
+      [
+        "Thread on the lid = Amber thread",
+        "saved for Orris Reed."
+      ]
+    ],
+    "distractors": [
+      [
+        "Thread on the lid = Grey thread",
+        "The last market bell."
+      ]
+    ]
+  },
+  {
+    "id": "dev06",
+    "document": "dm_witchlight_borrowed_echo_booth",
+    "scoped": true,
+    "question": "У The Borrowed Echo Booth що має зробити Orris для приватного прослуховування сміху і хто почує звук, якщо відкрити банку без стаканчика?",
+    "spans": [
+      [
+        "To hear Letha",
+        "Vesper lifts its lid."
+      ],
+      [
+        "Without a cup",
+        "the whole queue."
+      ]
+    ],
+    "distractors": [
+      [
+        "The queue hears",
+        "the seal pop."
+      ]
+    ]
+  },
+  {
+    "id": "dev07",
+    "document": "dm_witchlight_borrowed_echo_booth",
+    "scoped": false,
+    "question": "Як Vesper Thimble вчиняє з нерозв’язаною загадкою банок після третього передзвону і яке місце в черзі отримує Orris завтра?",
+    "spans": [
+      [
+        "At the third chime",
+        "the awning."
+      ],
+      [
+        "If the puzzle is still open",
+        "for tomorrow."
+      ]
+    ],
+    "distractors": [
+      [
+        "If he heard the laugh",
+        "warm sugared pears."
+      ]
+    ]
+  },
+  {
+    "id": "dev08",
+    "document": "dm_witchlight_borrowed_echo_booth",
+    "scoped": true,
+    "question": "У The Borrowed Echo Booth що відбувається з ложкою біля Grey thread і який звук зберігає ця банка?",
+    "spans": [
+      [
+        "Thread on the lid = Grey thread",
+        "The last market bell."
+      ]
+    ],
+    "distractors": [
+      [
+        "Thread on the lid = Amber thread",
+        "saved for Orris Reed."
+      ]
+    ]
+  },
+  {
+    "id": "dev09",
+    "document": "trilemma_55",
+    "scoped": true,
+    "question": "У At the Hour of Death як відчинити прохід через twin mirrors і хто знає цей спосіб?",
+    "spans": [
+      [
+        "Anyone who says",
+        "from its twin."
+      ],
+      [
+        "Sierk and the Physician know this",
+        "use them."
+      ]
+    ],
+    "distractors": [
+      [
+        "If anyone ever rests",
+        "to place it."
+      ]
+    ]
+  },
+  {
+    "id": "dev10",
+    "document": "trilemma_55",
+    "scoped": true,
+    "question": "У At the Hour of Death які фігурки відповідають Physician і spider та на яких секторах вони стоять спочатку?",
+    "spans": [
+      [
+        "A wooden beetle",
+        "in the bedchamber)"
+      ],
+      [
+        "A clear glass spider",
+        "in the fallen stables)"
+      ]
+    ],
+    "distractors": [
+      [
+        "An ivory phalanx",
+        "on patrol)"
+      ]
+    ]
+  },
+  {
+    "id": "dev11",
+    "document": "trilemma_49",
+    "scoped": false,
+    "question": "Яке свідчення про ancient Martoi потрібне Agya of the Jyx?",
+    "spans": [
+      [
+        "Needs: Evidence of the ancient Martoi",
+        "their poisonous weapons"
+      ]
+    ],
+    "distractors": [
+      [
+        "Needs: Another safe",
+        "of water"
+      ]
+    ]
+  },
+  {
+    "id": "dev12",
+    "document": "trilemma_49",
+    "scoped": false,
+    "question": "До якого народу за замовчуванням належать прийняті до Raindrinkers чужинці?",
+    "spans": [
+      [
+        "Those who are adopted",
+        "by default."
+      ]
+    ],
+    "distractors": [
+      [
+        "The Jyx once drank",
+        "convenience"
+      ]
+    ]
+  }
+]

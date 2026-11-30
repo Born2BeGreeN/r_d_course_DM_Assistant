@@ -1,0 +1,110 @@
+{
+  "active_run": "results/hw2/calibration/20261128T124748Z_de9dd445",
+  "inputs": [
+    {
+      "case_id": "cal_dev01",
+      "question": "У нотатці Nell Vey до Murder in Redwater що означають квадрат і коло біля запису в поромному журналі?",
+      "scope": {
+        "document_id": "dm_redwater_nell_vey",
+        "version": "1.0"
+      }
+    },
+    {
+      "case_id": "cal_dev02",
+      "question": "У сцені Nell Vey що вона перевозила другого дзвону і хто ще був у човні?",
+      "scope": {
+        "document_id": "dm_redwater_nell_vey",
+        "version": "1.0"
+      }
+    },
+    {
+      "case_id": "cal_dev03",
+      "question": "Де захована duplicate freight receipt біля west landing і чи вказані на ній відправник та одержувач?",
+      "scope": {}
+    },
+    {
+      "case_id": "cal_dev04",
+      "question": "У сцені Nell Vey за якої обіцянки вона показує журнал і як реагує на погрозу прочитати його всій набережній?",
+      "scope": {
+        "document_id": "dm_redwater_nell_vey",
+        "version": "1.0"
+      }
+    },
+    {
+      "case_id": "cal_dev05",
+      "question": "У The Borrowed Echo Booth яка ознака допомагає визначити банку з Amber thread, і який звук вона містить?",
+      "scope": {
+        "document_id": "dm_witchlight_borrowed_echo_booth",
+        "version": "1.0"
+      }
+    },
+    {
+      "case_id": "cal_dev06",
+      "question": "У The Borrowed Echo Booth що має зробити Orris для приватного прослуховування сміху і хто почує звук, якщо відкрити банку без стаканчика?",
+      "scope": {
+        "document_id": "dm_witchlight_borrowed_echo_booth",
+        "version": "1.0"
+      }
+    },
+    {
+      "case_id": "cal_dev07",
+      "question": "Як Vesper Thimble вчиняє з нерозв’язаною загадкою банок після третього передзвону і яке місце в черзі отримує Orris завтра?",
+      "scope": {}
+    },
+    {
+      "case_id": "cal_dev08",
+      "question": "У The Borrowed Echo Booth що відбувається з ложкою біля Grey thread і який звук зберігає ця банка?",
+      "scope": {
+        "document_id": "dm_witchlight_borrowed_echo_booth",
+        "version": "1.0"
+      }
+    },
+    {
+      "case_id": "cal_dev09",
+      "question": "У At the Hour of Death як відчинити прохід через twin mirrors і хто знає цей спосіб?",
+      "scope": {
+        "document_id": "trilemma_55",
+        "version": "1.0"
+      }
+    },
+    {
+      "case_id": "cal_dev10",
+      "question": "У At the Hour of Death які фігурки відповідають Physician і spider та на яких секторах вони стоять спочатку?",
+      "scope": {
+        "document_id": "trilemma_55",
+        "version": "1.0"
+      }
+    },
+    {
+      "case_id": "cal_dev11",
+      "question": "Яке свідчення про ancient Martoi потрібне Agya of the Jyx?",
+      "scope": {}
+    },
+    {
+      "case_id": "cal_dev12",
+      "question": "До якого народу за замовчуванням належать прийняті до Raindrinkers чужинці?",
+      "scope": {}
+    },
+    {
+      "case_id": "cal_missing",
+      "question": "Яка точна дата народження Nell Vey?",
+      "scope": {
+        "document_id": "dm_redwater_nell_vey"
+      }
+    },
+    {
+      "case_id": "cal_wrong_scope",
+      "question": "Що означає квадратна позначка в журналі Nell Vey?",
+      "scope": {
+        "document_id": "dm_witchlight_borrowed_echo_booth"
+      }
+    }
+  ],
+  "policy": "No machine scores until human reviews are complete. Do not use held-out inputs.",
+  "status": "human_review_complete_machine_v1_completed_with_eval_errors",
+  "machine_scores": "results/hw2/calibration/20261128T124748Z_de9dd445/machine_scores_v1.json",
+  "human_comparison": "results/hw2/calibration/20261128T124748Z_de9dd445/HUMAN_COMPARISON.md",
+  "human_reviews_sha256": "ff3ed0d05c8879473c47d0f37d2d39920cf8cfe7338c560293b7a9b52ab6b498",
+  "latest_binary_judge_report": "results/hw2/calibration_v2/20261128T134311Z_f30f85f6/report.json",
+  "latest_binary_judge_interpretation": "12/14 on reused tuning/calibration set; not independent validation; held-out ans16 pending"
+}

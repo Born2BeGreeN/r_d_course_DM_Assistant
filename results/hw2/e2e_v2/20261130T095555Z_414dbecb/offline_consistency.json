@@ -1,0 +1,9 @@
+{
+  "records": 20,
+  "aggregate_recomputed": true,
+  "protocol_hashes_valid": true,
+  "answer_log_hashes_valid": true,
+  "claims_in_exact_packed_context": true,
+  "semantic_support_is_separate": true,
+  "report_sha256": "fe6a0b8b07ee2b22d376862e2666efb49c3b1ac07fb7efad2f2fae9c8d13dbae"
+}

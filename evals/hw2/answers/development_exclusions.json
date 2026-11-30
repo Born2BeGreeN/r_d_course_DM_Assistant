@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Що означає квадратна позначка в журналі Nell Vey?",
+    "origin": "prior_answer_development_smoke",
+    "log_files": [
+      "results/hw2/answers/20261126T080221Z_109c7f7d.json",
+      "results/hw2/answers/20261126T080323Z_0bb9e144.json",
+      "results/hw2/answers/20261126T080427Z_bbadd97d.json",
+      "results/hw2/answers/20261126T080509Z_3933ab46.json",
+      "results/hw2/answers/20261126T080629Z_2fe2d91e.json",
+      "results/hw2/answers/20261126T080641Z_e4175bd9.json",
+      "results/hw2/answers/20261126T080803Z_1680bc93.json",
+      "results/hw2/answers/20261126T080816Z_f2b7baa6.json",
+      "results/hw2/answers/20261126T080936Z_fac4ffd1.json",
+      "results/hw2/answers/20261126T081039Z_51867147.json",
+      "results/hw2/answers/20261126T081052Z_a4119ef2.json",
+      "results/hw2/answers/20261126T081158Z_0bb5b080.json",
+      "results/hw2/answers/20261126T081212Z_ac05bd21.json"
+    ]
+  },
+  {
+    "question": "Яка точна дата народження Nell Vey?",
+    "origin": "prior_answer_development_smoke",
+    "log_files": [
+      "results/hw2/answers/20261126T080504Z_6c75259a.json",
+      "results/hw2/answers/20261126T080636Z_19f6e140.json",
+      "results/hw2/answers/20261126T080811Z_f4f9f4cb.json",
+      "results/hw2/answers/20261126T081047Z_6a68b137.json",
+      "results/hw2/answers/20261126T081206Z_955ae511.json"
+    ]
+  }
+]

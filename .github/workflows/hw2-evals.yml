@@ -1,0 +1,65 @@
+name: HW2 local RAG quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hw2-evals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      UV_PYTHON_DOWNLOADS: never
+      OLLAMA_HOST: http://127.0.0.1:11434
+      OLLAMA_BASE_URL: http://127.0.0.1:11434
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Initialize failure diagnostics
+        run: |
+          mkdir -p results/hw2/ci
+          touch results/hw2/ci/start.marker
+          printf 'commit=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > results/hw2/ci/github.txt
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.12'
+      - name: Install locked project
+        timeout-minutes: 10
+        run: |
+          python -m pip install uv==0.13.5
+          uv sync --project hw2 --locked --python 3.12.12
+      - name: Cache model weights only
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            data/hw2/models
+            data/hw2/tokenizer/tokenizer.json
+            data/hw2/tokenizer/sentence_bert_config.json
+            .cache/hw2-ollama
+          key: hw2-cpu-weights-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('hw2/retrieval.py', 'hw2/reranker.py', 'data/hw2/tokenizer/lock.json', 'evals/hw2/ci.py') }}
+      - name: Clean-run local evaluation (real inference)
+        timeout-minutes: 105
+        run: bash scripts/hw2-ci.sh
+      - name: Collect logs even on failure
+        if: always()
+        run: |
+          mkdir -p results/hw2/ci
+          docker logs hw2-ollama > results/hw2/ci/ollama.log 2>&1 || true
+          docker inspect hw2-ollama > results/hw2/ci/container.json 2>&1 || true
+          python scripts/hw2-collect.py
+          docker rm -f hw2-ollama >/dev/null 2>&1 || true
+      - name: Upload this run's reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hw2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/hw2/ci/
+          if-no-files-found: error
+          retention-days: 14

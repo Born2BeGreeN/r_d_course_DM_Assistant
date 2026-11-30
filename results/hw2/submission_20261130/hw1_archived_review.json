@@ -1,0 +1,12 @@
+{
+  "records": 240,
+  "unique_identities": 240,
+  "statuses": {
+    "succeeded": 229,
+    "failed": 11
+  },
+  "result_hashes_verified": 240,
+  "model_calls": 0,
+  "method": "Read-only archived result bytes against frozen matrix_records.jsonl; no evaluation regeneration",
+  "report_prefix_sha256": "a6c0a8f07d84eb52880e7935ff95277530ae9097836a0cf84c0476562110a9e9"
+}

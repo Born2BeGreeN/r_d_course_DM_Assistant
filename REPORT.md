@@ -171,3 +171,91 @@ uv run python -m src.evaluate --run results/runs/hw1_baseline_20261101_v1_ab --r
 Основні артефакти: [eight-row JSON](results/evaluations/hw1_final_20261101/summary.json), [field_metrics.csv](results/evaluations/hw1_final_20261101/field_metrics.csv), [disagreements](results/evaluations/hw1_final_20261101/disagreements.jsonl), [experiment/hardware metadata](results/final/hw1_20261101/experiment_metadata.json), [matrix records із hashes](results/final/hw1_20261101/matrix_records.jsonl), [baseline checkpoint](docs/HW1_BASELINE_CHECKPOINT.md), [progress](docs/PROGRESS.md).
 
 Історичний `report_sha256` у final_integrity.json належить редакції REPORT на момент завершення експерименту, а не цій пізнішій редакційній версії. Аудит і raw results не переписувалися, щоб узгодити їх із новим текстом звіту.
+
+
+---
+
+<a id="hw2-report"></a>
+
+# Homework 2: RAG із цитатами та перевіркою якості · 30.11.2026
+
+**Підсумок: реалізація й локальне demo працюють, але фінальний quality gate не пройдено.** Held-out run `20261130T095555Z_414dbecb` обробив усі 20 питань, завершив scoring лише для 19/20 та повернув **exit 2, incomplete**. Це не успішна здача CI й не доведена фінальна RAG-якість. Людські labels не змінено для поліпшення оцінок. Попередній HW1-звіт вище та його історичні артефакти збережено.
+
+## HW2.1. Дані, архітектура й відтворення
+
+Корпус для індексації: **30 повних publisher PDFs + 3 логічні авторські HTML-нотатки**, разом **33 логічні документи / 34 редакції / 949 чанків**. Lantern Quay 1.0/2.0 — дві редакції одного документа, не два незалежні джерела. Два додаткові Markdown inputs інвентаризовано, але вони не входять до PDF/HTML індексу. Права на старі HW1 PDF не припускали: 30 таких джерел виключено зі статусом public_rights_unverified. HW1 excerpts та AdventureCard predictions не використовуються як повні PDF або source truth.
+
+Джерела мають verified locators/hashes і provenance: [sources](data/hw2/sources.jsonl), [manifest](data/hw2/manifest.jsonl), [chunks](data/hw2/chunks.jsonl), [coverage](results/hw2/corpus_v2_20261129/source_coverage.json). Publisher inputs відтворюються downloader із checksum; approved HTML — у Git-пакеті. Невідомі ліцензії/URL залишаються невідомими. Авторські нотатки створені з допомогою AI та справді переглянуті власником; це не видавничі документи. На новій збірці старі 943 чанки незмінні, додано шість versioned chunks; raw і normalized hashes окремі, aliases зберігаються. [Promotion receipt](results/hw2/corpus_v2_20261129/promotion.json).
+
+Обрано section/room-first `section-v1`: ~300 tokens, overlap 40 для oversized sections, E5 limit 512 із prefix/special tokens. Структура, списки, таблиці й source order зберігаються де відновлювані; неоднозначні колонки/таблиці та unreadable scans позначаються, не домислюються. [Порівняння chunking](results/hw2/corpus_v2_20261129/chunking_comparison.json) і [README quickstart](README.md#hw2-quickstart) пояснюють виграш у цілісності блоків та ціну дрібніших чанків.
+
+Пошук: persistent embedded Qdrant + BM25; `intfloat/multilingual-e5-small` revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, правильні `query: ` / `passage: ` prefixes; multilingual CrossEncoder `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`, revision `1427fd652930e4ba29e8149678df786c240d8825`. CPU ONNX weights перевіряються SHA-256. RRF — fusion, справжній другий етап — CrossEncoder на pool=20, top_k=5. Індекс `9bc57fcd186681ed38f61639c66d63e7a501c67451606c77860560c8ac000ff4`, [strategy](results/hw2/corpus_v2_20261129/selected_strategy.json). Exact document/group/type/version filters застосовуються до обох гілок перед top-k; явно названа редакція має пріоритет, без неї current визначається metadata supersession, не назвою файла. [13 перевірок scope](results/hw2/corpus_v2_20261129/version_checks.json).
+
+Answerer: локальний `qwen2.5:3b`, Ollama 0.40.13, digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`; [answer_v4](prompts/hw2/answer_v4.txt), [verify_v3](prompts/hw2/verify_v3.txt), [changelog](prompts/hw2/RAG_CHANGELOG.md). Витягові claims мовою джерела, українське оформлення; довільний переказ вимкнений після development-помилки. Packer резервує 8192 context, evidence cap 2000, output 768 та 512 framing; консервативна оцінка UTF-8 bytes і фактична telemetry фіксуються в logs. Генератор бачить тільки runtime question/user scope та packed chunks; gold приєднується evaluator після генерації. Span/ID checks не вважаються доказом entailment.
+
+## HW2.2. Порівняння retrieval
+
+Поточна локальна перевірка `ci_validation_20261130`: 12 справді reviewed development questions, 19 distinct required evidence units, усі режими k=5 і ті самі scopes/chunks. Overlapping alternatives — один факт. [Повні ranks, locators і latency](results/hw2/ci_validation_20261130/retrieval.json). Це нові реальні queries, не старі відповіді. [Початковий checkpoint 20261125](results/hw2/checkpoint_20261125/report.json) збережено окремо.
+
+| Режим | Знайдено units | Macro Recall@5, N=12 | Macro MRR@5, N=12 | Mean latency/query |
+|---|---:|---:|---:|---:|
+| dense_only | 19/19 | 1,0000 | 0,7569 | 0,322 с |
+| hybrid BM25+dense RRF | 19/19 | 1,0000 | 0,6764 | 0,300 с |
+| hybrid_rerank | 19/19 | 1,0000 | 0,8472 | 0,718 с |
+
+Hybrid без reranker **не покращив** recall і погіршив MRR проти dense. Reranker покращив MRR, але не recall, і збільшив latency. Збережено раніше обраний hybrid_rerank, не налаштовано його за held-out outcomes. Релевантність/abstention cutoff не калібровано: development retrieval набір містить лише answerable питання.
+
+## HW2.3. Фінальний held-out результат і знаменники
+
+20 reviewed records: 12 ordinary, 4 trap, 4 no_answer; незалежна answerability **15 answerable / 5 unanswerable**. Остаточний ans16 схвалений 30.11.2026, решта 19 — 28.11.2026. [Dataset freeze](evals/hw2/answers/freeze.json), SHA-256 `40dbe4136938bd8656341aed9d1055ae9846256117bc17333420f28d3ae4e497`. [Run 20261130T095555Z_414dbecb](results/hw2/e2e_v2/20261130T095555Z_414dbecb/report.json), [пояснення/покомпонентні результати](docs/HW2_FINAL_RUN_20261130.md), [offline consistency](results/hw2/e2e_v2/20261130T095555Z_414dbecb/offline_consistency.json).
+
+| Показник | Чисельник / знаменник | Значення | Поріг |
+|---|---:|---:|---:|
+| Generation records | 20/20 | 100% | 20 |
+| Повністю завершений scoring | 19/20 | 95% | 20 |
+| Binary semantic answer quality | 7/20 | 35% | ≥80% |
+| Essential fact/alias matches | 2/19 required facts | 10,53% | ≥80% |
+| Очікувані document/section/page-or-anchor citations | 4/19 required facts | 21,05% | ≥90% |
+| Retrieval required-fact recall@5 | 18/19 | 94,74% | ≥90% |
+| Answerable coverage | 3/15 | 20% | ≥80% |
+| Правильні відмови | 5/5 unanswerable | 100% | ≥80% |
+| Неправильні відмови без execution error | 9/15 answerable | 60% | ≤20% |
+| Faithfulness успішно assessed atomic claims | 1/6 | 16,67% | ≥90% |
+| Structural citation validity | 3/3 emitted citations | 100% | 100% |
+| Answer execution errors | 3/20 records | 15% | 0 |
+| Judge eval errors | 1/20 records | 5% | 0 |
+
+Faithfulness оцінено тільки на шести успішно розібраних атомах; це не 1/20 і не оцінка порожніх відповідей. Порожня відповідь має null faithfulness, не perfect score. Literal aliases можуть пропускати перефразування або хибно приймати заперечення; semantic correctness вимірюється окремо суддею. Structural validity 3/3 стосується лише трьох виданих цитат і не доводить повноту чи підтримку. Помилки не зараховані як правильні відмови; завжди відмовлятися недостатньо для проходження coverage/facts/quality.
+
+Окремо провалено **шість quality thresholds** і completeness/error gate (19/20 scoring, 3 answer errors, 1 judge error). Числові [thresholds_v1](evals/hw2/policies/thresholds_v1.json) обрано до першого held-out outcome і не знижено. Тест уже використано: майбутнє налаштування за його помилками позбавить повторний прогін статусу нової незалежної перевірки.
+
+## HW2.4. Калібрування judge
+
+14 реальних calibration answers із заповненими власником verdicts; human labels не передавались у judge prompt. `binary_v2` на тому самому наборі дав **12 однакових binary verdicts / 14 = 85,71%**, eval_error=0. [Run 20261128T134311Z_f30f85f6](results/hw2/calibration_v2/20261128T134311Z_f30f85f6/report.json), [human reviews](evals/hw2/judge_calibration/human_reviews.json).
+
+| Людина \ Judge | pass | fail |
+|---|---:|---:|
+| pass | 4 | 2 |
+| fail | 0 | 8 |
+
+Розбіжності `cal_missing` та `cal_wrong_scope`: judge помилково відхилив обидві правильні відмови. Рубрика: повна правильна grounded відповідь або виправдана відмова — pass; неповнота, неправдиві/непідтверджені факти, неправильна відмова — fail. Попередній v1 мав 2/14 agreement та 10 eval_error; його не приховано. v2 розроблено після аналізу v1, тому 12/14 — tuning/resubstitution, **не незалежна валідація**. N=14 малий; always-fail отримав би 8/14. Answerer і judge — той самий qwen2.5:3b, можливі корельовані помилки. Semantic faithfulness використовує окремі versioned atomic_v1/faithfulness_v1 prompts; malformed verdict — eval_error, не pass.
+
+## HW2.5. П’ять фактичних помилок
+
+1. **ans01 — evidence втрачено під час packing.** Очікувалося «метал стає блискучим, але крихким», спостерігалася відмова `model_abstained`. Доказ: “Metal is left gleaming but brittle.”, trilemma_56, THE CAUSTIC WATER, PDF p.2, `chunk_780f267111a39d7077c966a3`. Чанк був у retrieval top-5, але packer пропустив його з `evidence_cap` (proposed bound 2457 > 2000). [Точний log 095608Z_74df28cd](results/hw2/answers/20261130T095608Z_74df28cd.json). Ймовірна причина — жадібний порядок packing та завеликий overhead консервативного byte bound; не можна вимагати від answerer знання непереданого evidence.
+2. **ans05 — збій judge atomization.** Очікувалося: undead спершу має заплатити Agalem монету. Відповідь дослівно навела потрібне правило разом із заголовком Toll Keeper’s Chain, PDF p.2, `chunk_7f61b486b882c75976d732dd`; проте judge повернув atom, який не є ordered verbatim substring, і faithfulness не завершено. [Answer log 095650Z_aed4b79b](results/hw2/answers/20261130T095650Z_aed4b79b.json), judge trace у повному E2E report. Ймовірна причина — переформулювання/неповне розбиття заголовка й речення малим judge; це failure оцінювача, не автоматичний доказ хибності відповіді.
+3. **ans08 — span не належить cited chunk.** Очікувалося «вага одного яблука»; “A ghost can move an apple’s weight once per round.”, trilemma_46, GHOST LAWS, PDF p.1, `chunk_1c73e3b4f4ae5a3303caf44a`. Evidence був packed, але запропонований span не пройшов точну перевірку; спостерігалася відмова з `Supporting span absent from cited chunk`. [Log 095734Z_95096986](results/hw2/answers/20261130T095734Z_95096986.json). Ймовірна причина — неточне копіювання/вибір span моделлю. Це execution error, не правильна відмова.
+4. **ans10 — невідповідна кількість verifier verdicts.** Очікувалося зникнення іскри: “Stepping into any room out of order makes one’s spark disappear.”, trilemma_24, Unto Each Room, A Number, PDF p.1, `chunk_fe645bc5431d4867a74e012e`. Evidence був packed; спостерігалася відмова через `Semantic verdict count mismatch`. [Log 095837Z_7d4a027b](results/hw2/answers/20261130T095837Z_7d4a027b.json). Ймовірна причина — малий verifier не виконав контракт один verdict на claim; guard коректно відхилив результат, але користувач не отримав відповідь.
+5. **ans16 — коректна версія, неповний факт.** Очікувалася одна бурштинова лампа, дві сині — застаріле правило. Чинний HTML 2.0, Night signal, `#night-signal`, `chunk_a370505aa2bc3935cdcf0dee` був packed. Answerer навів лише “Two blue lamps no longer authorize departure.” і пропустив “one amber lamp”. [Log 095958Z_99c3a309](results/hw2/answers/20261130T095958Z_99c3a309.json). Ймовірна причина — вибір відволікальної частини питання замість повного потрібного факту; version scope тут спрацював. Еталон не змінено.
+
+## HW2.6. Покращення, обмеження, витрати та готовність
+
+Наступні експерименти — лише на development/calibration: packer із tokenizer-aware бюджетом та перевіркою збереження потрібних фактів; окрема перевірка повноти multi-fact відповіді; schema-constrained atomic judge з перевіреним alignment; нові ручні calibration приклади відмов і незалежна оцінка judge іншою моделлю; аналіз дрібних section chunks та latency. Після changes потрібні нові protocol/prompt versions, а не перезапис старих runs або labels.
+
+Обмеження: невеликий curated corpus і 12/20 питань, extraction/layout flags, не всі spans семантично перевірені людиною, штучний version trap із прозорим авторством, надконсервативний byte budget, витягові англійські claims, спільна модель judge/answerer, низьке покриття відповідей. Passage overlap і aliases не рахуються новими фактами; document_id точніший за adventure_group. Corpus мінімум виконано, але якість фінальних відповідей й незалежність калібрування залишаються проблемами.
+
+Held-out run: **317,39 с**, 26 answer-path calls (включно з verifier), **18 521 input / 1 338 output tokens**; 29 evaluator/judge calls, **27 650 / 1 342 tokens**. Calibration v2: **55,54 с**, 14 judge calls, **17 286 / 452 tokens**. Зовнішня API-плата **$0**; compute, електрика й обладнання не безкоштовні та в грошах не виміряні. **Платного HW2 answer profile не вимірювали**, тому ціни за 1000 paid RAG questions немає; HW1 extraction costs не переносяться на RAG. Embedding — окремий локальний CPU build; його грошову вартість не виміряно.
+
+Post-setup demo `uv run --project hw2 --locked python -m hw2 demo` реально пройшло 30.11: «The square beside the ledger entry means freight» із цитатою `chunk_c347c9b872119b746e2e133b`, [run 20261130T161743Z_bedd7789](results/hw2/answers/20261130T161743Z_bedd7789.json). Це smoke, не заміна held-out оцінки. [45 поточних offline tests, HW1 archived review та clean-start перевірка](docs/HW2_SUBMISSION.md).
+
+[Workflow](.github/workflows/hw2-evals.yml) має read-only permissions, push/PR, pinned CPU models, real retrieval та повний E2E, failure artifacts і nonzero threshold gate. Негативна disposable перевірка підтвердила exit 1/2; числові пороги незмінні. **GitHub Actions run pending**, remote status/URL немає; локальні перевірки не видаються за remote green. [CI передумови](docs/HW2_CI.md), [submission checklist на 40 балів і точні git-команди](docs/HW2_SUBMISSION.md). Оцінку балів призначає викладач; checklist не є самоприсвоєним 40/40. Visibility і повідомлення курсу не змінювалися.

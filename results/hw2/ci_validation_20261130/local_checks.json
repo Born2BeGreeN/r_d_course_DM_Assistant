@@ -1,0 +1,23 @@
+{
+  "kind": "local_validation_not_github_actions",
+  "date": "2026-11-30",
+  "platform": "Windows with existing corpus/model/index caches and local Ollama",
+  "workflow_yaml_valid": true,
+  "bash_syntax_valid": true,
+  "e2e_unit_tests": 11,
+  "scorer_unit_tests": 13,
+  "disposable_bad_quality_child_exit": 1,
+  "incomplete_metrics_gate_exit": 2,
+  "retrieval_live_queries": 36,
+  "answer_generation_calls": 0,
+  "judge_calls": 0,
+  "external_api_usd": 0,
+  "clean_linux_docker_run": false,
+  "github_actions_run": false,
+  "remote_url": null,
+  "limitations": [
+    "Docker unavailable locally",
+    "Full HW2 prerequisites currently untracked; require selective publication",
+    "Known held-out quality/infrastructure failures remain; CI must remain nonzero"
+  ]
+}

@@ -1,0 +1,5 @@
+/downloads/
+/models/
+/indexes/
+/tokenizer/tokenizer.json
+/tokenizer/sentence_bert_config.json

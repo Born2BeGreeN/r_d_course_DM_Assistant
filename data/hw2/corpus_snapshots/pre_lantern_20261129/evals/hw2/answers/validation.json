@@ -1,0 +1,48 @@
+{
+  "status": "pending",
+  "questions": 20,
+  "categories": {
+    "ordinary": 12,
+    "trap": 4,
+    "no_answer": 4
+  },
+  "answerability": {
+    "answerable": 15,
+    "unanswerable": 5
+  },
+  "pending_review_ids": [
+    "ans16"
+  ],
+  "blockers": [
+    "ans16: corpus ingestion, index/strategy refresh and final question review required"
+  ],
+  "duplicate_questions": 0,
+  "resolved_frozen_questions": 19,
+  "staged_questions": [
+    "ans16"
+  ],
+  "calibration_status": "pending_not_created",
+  "semantic_duplicate_review": "pending human review; exact normalized questions and identical development spans checked",
+  "proposed_record_hashes": {
+    "ans01": "6e4ce022b51ecaeb1ba20d5dcc42682f81e19396c379ea28fcbe6f947b63afa3",
+    "ans02": "3a7040f55a2d1880f4b2359de6f88781665ffa5f6beb0bd97bed502b10f8730e",
+    "ans03": "97838a258c7fc0effafa82fc00210023dd363b5cbfcbc0737492047ab821d787",
+    "ans04": "713e79222a5b4804a88b1d6895caa767fe19ba002d41cceb42357f75c273d421",
+    "ans05": "bcfbd674b0d5721df664f87ce57df02ed926e57e21287e9ab608c6846020f47e",
+    "ans06": "03c1f86ad381d7c055c679c10bd2de7a2ad3c166f79d48706443fc6b73635924",
+    "ans07": "35e15e74eaa2d6d142953510cff26f0f356c2707e4c957bf45ac1735d977e2ce",
+    "ans08": "6aa927be2e7605bac7585744d9084542086527b518b39c21398d9f5702ea5b3f",
+    "ans09": "776613b0292eb832b61ef0977b699571f4d0493385062993729bb740f6cbac11",
+    "ans10": "5f795719affc9f3fbed9010342357ab590d3c4accdcd151d678ee1ac98fcd86a",
+    "ans11": "dc816e0e998139dceeab16b05cc20afbe98bdec5790d432b87b89d79e05c1cdd",
+    "ans12": "9fd20248a9fbf39abd2f84620b35d8f79a7914c558adfaad00c327da74126ddf",
+    "ans13": "383c2c6b63b214846ab643304e7da42b17f352db502a48c1f9a1f16f50e3918c",
+    "ans14": "f271dc433383a2d1e8a45a6c49f9dad13911505b8d04dff1adc539a3c2122d4e",
+    "ans15": "c840f9b42b8ee056cdf6931d4210fdd41ba64a4d7a90e6a06656c3d10f8cc403",
+    "ans16": "495a0497fe860afbc847feb99c1cbeba39f0dc6880aea844e09e2b0c0e871f38",
+    "ans17": "c260de738a06a964462f4a7326f577b06083a8a431121c6d06332ca154045e46",
+    "ans18": "c3fddb790ca3a3899a7ee5df9a84e2f026a4d4b0b4816a879fb9715b06d22783",
+    "ans19": "d2654ca8672f98e49e9e3fa252e71df1ba101f438e99a7c42a93386595c82a5b",
+    "ans20": "7b4353021b164f2737230aab74cd6361f9afb2ad2bfc12c78e788bdb1c9b8c5b"
+  }
+}

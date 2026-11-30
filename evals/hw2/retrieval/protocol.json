@@ -1,0 +1,18 @@
+{
+  "branch_candidates": 20,
+  "chunks_sha256": "8ca0d69d4d8be5720596aeb00005df294a2d58f5a6e4bfeac5bc1bbb31967977",
+  "index_id": "09b12e0de4024377152a5f87b929cbd65e4ea6e4eeaaea37b65d1bb0e9f647f6",
+  "manifest_sha256": "f14b9d4aa6267d14122422557fbd715e28ae55c2e704e2db1286c325451a9f32",
+  "modes": [
+    "dense_only",
+    "hybrid",
+    "hybrid_rerank"
+  ],
+  "proposals_sha256": "9f1c7336b3f4e3d9fdcabaed7940c02217a8b9e3a8ce35d69662535c0f2b1e0a",
+  "questions_sha256": "e3d62ce152d98cae5f3d3c7a38bc18e7f6892b3f8fa80b60108f16b4cae2e75e",
+  "rerank_pool": 20,
+  "reranker_code_sha256": "af67856fb4b8736fa18507206b4335f41a92b1e2b0343cb4d636099dcdee5090",
+  "split": "development",
+  "tie_rule": "score rounded to 10 decimals descending, chunk_id ascending",
+  "top_k": 5
+}

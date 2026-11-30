@@ -1,0 +1,71 @@
+{
+  "scope": "local development smoke, not final RAG evaluation",
+  "offline_tests_passed": 12,
+  "runs": [
+    {
+      "file": "results\\hw2\\answers\\20261126T081158Z_0bb5b080.json",
+      "sha256": "a0dd1c033161050631cb998031fad676fb02b75fe00383566f68348c32717a5b",
+      "decision": "answered",
+      "claims": 2,
+      "included_ids": [
+        "chunk_c347c9b872119b746e2e133b",
+        "chunk_1228c01f55eba88ed3110d58",
+        "chunk_0a9433f232428b5da94f68d9"
+      ],
+      "skips": 2,
+      "calls": [
+        {
+          "input": 749,
+          "output": 58,
+          "bound": 4113,
+          "seconds": 2.8647591997869313
+        },
+        {
+          "input": 517,
+          "output": 136,
+          "bound": 3261,
+          "seconds": 7.9436649000272155
+        }
+      ]
+    },
+    {
+      "file": "results\\hw2\\answers\\20261126T081206Z_955ae511.json",
+      "sha256": "80c8ec8b1e011cf5d4b1cc5a2a378c43eaf4818fc95e2721f96febf21a42cf0f",
+      "decision": "insufficient_evidence",
+      "claims": 0,
+      "included_ids": [
+        "chunk_865209ac60e8f23f04e33458",
+        "chunk_194d8536fff494c9dffde280",
+        "chunk_0a9433f232428b5da94f68d9"
+      ],
+      "skips": 2,
+      "calls": [
+        {
+          "input": 728,
+          "output": 12,
+          "bound": 3957,
+          "seconds": 0.5096171996556222
+        }
+      ]
+    },
+    {
+      "file": "results\\hw2\\answers\\20261126T081212Z_ac05bd21.json",
+      "sha256": "1aa193ef18282879d0b3ab3a5f4f635ab17d1a1a77cf10c0babff2653e9a6d04",
+      "decision": "insufficient_evidence",
+      "claims": 0,
+      "included_ids": [
+        "chunk_28ae401fb5ad7000e1d8aac1",
+        "chunk_968beee930a881465c520af7"
+      ],
+      "skips": 3,
+      "calls": [
+        {
+          "input": 624,
+          "output": 12,
+          "bound": 3689,
+          "seconds": 0.3325839997269213
+        }
+      ]
+    }
+  ]
+}

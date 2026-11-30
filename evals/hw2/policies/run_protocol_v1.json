@@ -1,0 +1,22 @@
+{
+  "version": "e2e_protocol_v1",
+  "calibration_report": "results/hw2/calibration_v2/20261128T134311Z_f30f85f6/report.json",
+  "files": {
+    "evals/hw2/policies/thresholds_v1.json": "96bcddb773656fbac0088c7838d97439b1086d41491c03dc7278681eec8c5e2f",
+    "evals/hw2/e2e.py": "7691c588a9fc9d2ab6d2d3be1b2ec3c7cf18ffd23c1a88715ce203333c80972d",
+    "evals/hw2/scorers.py": "5c89a34e8a4d47c0296a3e16f3ceb2ecfacf6c508d527868dc6911a915a617bb",
+    "evals/hw2/judge/binary_v2.py": "3e615f077cf1872d1596dbed265f748918bf059d774a998f3cafc67d07a6e598",
+    "evals/hw2/judge/evaluator.py": "432bb7c508b353e6daa69137a61b3f579286f61a2ccfcc0e1f7fd6d3167aca0a",
+    "evals/hw2/judge/prompts/binary_v2.txt": "67e275caf884c826302610a73974aab9c4a0e55e21c72bb5333593112ebcd82e",
+    "evals/hw2/judge/prompts/atomic_v1.txt": "4502730d473fb1a0edaed9ac3537aa3aa684f873770f2f31f1903cfdc6e00f9e",
+    "evals/hw2/judge/prompts/faithfulness_v1.txt": "1cf090cb66e1bbf09c800152651c1d41f61ce91a4c8d89cf43b1a590fbeb4eae",
+    "hw2/answer.py": "2b2f33850b6363b042a7b8d5d7fd32939b5239a42559786982723320c0ffc851",
+    "hw2/answer_runtime.py": "fa4e3b551ebd7e652986dae0c595d202773c38517752079c9d05316d38797644",
+    "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+    "results/hw2/calibration_v2/20261128T134311Z_f30f85f6/report.json": "95a0aeb459de0851d2c04d5a2b9df30aedfb0664b5905df39f3be64f9d98bd4a"
+  },
+  "binary_judge": "binary_v2",
+  "faithfulness_judge": "atomic_v1_faithfulness_v1",
+  "rubric": "Complete correct grounded answer or justified abstention; missing evidence/calls never pass",
+  "status": "preregistered_before_heldout_execution; heldout approval/promotion pending"
+}

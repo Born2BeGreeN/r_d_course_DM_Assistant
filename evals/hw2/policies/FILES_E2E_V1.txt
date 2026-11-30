@@ -1,0 +1,16 @@
+﻿evals/hw2/calibrate_v2.py
+evals/hw2/judge/binary_v2.py
+evals/hw2/judge/prompts/binary_v2.txt
+evals/hw2/judge/CHANGELOG.md
+evals/hw2/judge_calibration/registry.json
+evals/hw2/e2e.py
+evals/hw2/e2e_tests/test_gate.py
+evals/hw2/policies/thresholds_v1.json
+evals/hw2/policies/run_protocol_v1.json
+evals/hw2/policies/FILES_E2E_V1.txt
+docs/HW2_E2E.md
+docs/HW2_PROGRESS.md
+results/hw2/calibration_v2/20261128T134311Z_f30f85f6/partial.json
+results/hw2/calibration_v2/20261128T134311Z_f30f85f6/report.json
+results/hw2/e2e_v1/20261128T134748Z_ed97736f/report.json
+results/hw2/e2e_v1/20261128T135135Z_d1185fb6/report.json

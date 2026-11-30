@@ -1,0 +1,30 @@
+{
+  "inventory_by_format": {
+    "pdf": 60,
+    "html": 2,
+    "markdown": 2
+  },
+  "inventory_unique_ids": 64,
+  "inventory_unique_hashes": 64,
+  "linked_hw1_texts_excluded_from_count": 30,
+  "public_verified_by_format": {
+    "pdf": 30,
+    "markdown": 2
+  },
+  "public_unique_documents": 32,
+  "public_duplicate_ids": 0,
+  "public_duplicate_hashes": 0,
+  "excluded_by_status": {
+    "public_rights_unverified": 30,
+    "human_review_pending": 2
+  },
+  "missing_or_changed_public_inputs": [],
+  "course_data_gate": "complete",
+  "local_hw1_audit": {
+    "verified_preparation_pdfs": 40,
+    "git_index_pdf_paths": 51,
+    "verified_selected_originals": 30,
+    "selected_with_identical_git_blob": 30,
+    "verified_selected_texts": 30
+  }
+}

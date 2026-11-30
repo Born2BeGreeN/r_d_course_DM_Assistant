@@ -1,0 +1,112 @@
+{
+  "machine_scores_sha256": "bfcf40b208d1c6d9a11c09790247fef78db815cfad77f9fd89efb6c8d03a1d3f",
+  "human_reviews_sha256": "ff3ed0d05c8879473c47d0f37d2d39920cf8cfe7338c560293b7a9b52ab6b498",
+  "questions": 14,
+  "human_counts": {
+    "pass": 6,
+    "fail": 8
+  },
+  "machine_assessed": 4,
+  "eval_errors": [
+    {
+      "case_id": "cal_dev01",
+      "error": "ValueError: Inconsistent abstention verdict"
+    },
+    {
+      "case_id": "cal_dev02",
+      "error": "ValueError: Answer execution error, not a valid refusal"
+    },
+    {
+      "case_id": "cal_dev03",
+      "error": "ValueError: Answer execution error, not a valid refusal"
+    },
+    {
+      "case_id": "cal_dev04",
+      "error": "ValueError: Answer execution error, not a valid refusal"
+    },
+    {
+      "case_id": "cal_dev06",
+      "error": "ValueError: Answer execution error, not a valid refusal"
+    },
+    {
+      "case_id": "cal_dev07",
+      "error": "ValueError: Answer execution error, not a valid refusal"
+    },
+    {
+      "case_id": "cal_dev09",
+      "error": "ValueError: Answer execution error, not a valid refusal"
+    },
+    {
+      "case_id": "cal_dev10",
+      "error": "ValueError: Inconsistent abstention verdict"
+    },
+    {
+      "case_id": "cal_missing",
+      "error": "ValueError: Inconsistent abstention verdict"
+    },
+    {
+      "case_id": "cal_wrong_scope",
+      "error": "ValueError: Inconsistent abstention verdict"
+    }
+  ],
+  "agreement": {
+    "matches": 2,
+    "assessed": 4,
+    "rate": 0.5
+  },
+  "disagreements": [
+    {
+      "case_id": "cal_dev05",
+      "human": "pass",
+      "machine": "fail",
+      "correctness": {
+        "facts": [
+          {
+            "fact_id": "fact1",
+            "reason": "The reference fact contains the exact information needed to answer the question, including the Amber thread indicator on the lid and the sound Letha's laugh, which is relevant to the DM only.",
+            "status": "met"
+          }
+        ],
+        "reason": "The answer provided correctly identifies the Amber thread indicator on the lid and mentions the sound Letha's laugh, which is relevant to the DM only. The reference facts support these details.",
+        "status": "correct"
+      }
+    },
+    {
+      "case_id": "cal_dev08",
+      "human": "pass",
+      "machine": "fail",
+      "correctness": {
+        "facts": [
+          {
+            "fact_id": "fact1",
+            "reason": "The provided answer matches the referenced facts exactly, including the document_id, version, and the specific chunk of text provided.",
+            "status": "met"
+          }
+        ],
+        "reason": "The answer is fully and correctly answered without any contradictions or additional false assertions. The referenced facts are directly met by the provided answer.",
+        "status": "correct"
+      }
+    }
+  ],
+  "metrics": {
+    "answer_execution_errors": 6,
+    "answerable": 12,
+    "answerable_coverage": {
+      "covered": 4,
+      "rate": 0.3333333333333333,
+      "total": 12
+    },
+    "correct_abstentions": 2,
+    "faithfulness": {
+      "assessed": 6,
+      "not_assessed_questions": 12,
+      "rate": 0.0,
+      "supported": 0
+    },
+    "judge_eval_errors": 10,
+    "note": "Faithfulness is supported/assessed among successful assessments; zero assessed => null, never 1. Coverage, refusals and errors are separate.",
+    "questions": 14,
+    "unanswerable": 2,
+    "wrong_abstentions": 2
+  }
+}

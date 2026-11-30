@@ -1,0 +1,15 @@
+{
+  "data/hw2/sources.jsonl": "569db50bdc55ecf52a8c8ef55254aa433f0bc8023ebbc5b9caa33a16318154b7",
+  "data/hw2/manifest.jsonl": "f14b9d4aa6267d14122422557fbd715e28ae55c2e704e2db1286c325451a9f32",
+  "data/hw2/chunks.jsonl": "8ca0d69d4d8be5720596aeb00005df294a2d58f5a6e4bfeac5bc1bbb31967977",
+  "hw2/ingest.py": "b208ce4e62a94951cbc78184507b91d57d50a6389156834b70222504dd2a2e22",
+  "hw2/retrieval.py": "ce355b3237eb147d9b59bc650ee93ecf123eaefa0f441d5a2e2d1a5ed9b68929",
+  "hw2/answer.py": "2b2f33850b6363b042a7b8d5d7fd32939b5239a42559786982723320c0ffc851",
+  "hw2/answer_set.py": "551a0d581bf22108f086b38fb131846e234ac4acec4d63eb567cf701ee705b54",
+  "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+  "evals/hw2/answers/candidates.jsonl": "d53d6e7905afba8456b6cd7dfe7ee75a7557c7321cc416291910ca5001efdffa",
+  "evals/hw2/answers/source_lock.json": "032568f1be284e20e894b94ac01d68f235d87832a8d15f6ea132d5ddb3e40d82",
+  "evals/hw2/answers/validation.json": "7553527b14cbeb9f7213207324c94d40ff06dafb5b44c346c9c2fed703f4015a",
+  "evals/hw2/answers/WORKSHEET.md": "df7e92ca4c4c0ba38d7864306b91468a3c9416e5198904ee433ac227f8245102",
+  "evals/hw2/e2e.py": "7691c588a9fc9d2ab6d2d3be1b2ec3c7cf18ffd23c1a88715ce203333c80972d"
+}

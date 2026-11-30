@@ -1,0 +1,56 @@
+[
+  {
+    "document_id": "dm_lantern_quay_signal",
+    "version": "1.0",
+    "source_type": "html",
+    "locator": "data/hw2/versioned_notes/lantern-quay-v1.html",
+    "title": "Lantern Quay night signal — DM note 1.0",
+    "raw_sha256": "cff7c8b829b16b4a8515e7b559a72a03a2f8c3dce70d16c3a93ed597be2d87ad",
+    "text": "In version 1.0, the night ferry leaves Lantern Quay when the keeper lights two blue lamps. A single white lamp means wait.",
+    "section": "Night signal",
+    "anchor": "night-signal",
+    "chunk_id": "staged_dc8d55eef8a47151c8dd411e",
+    "publication_status": "approved",
+    "provenance": "New original fictional DM note authored by assistant in this repository on 2026-11-26; not official history.",
+    "supersedes": null,
+    "superseded_by": "2.0",
+    "revision_status": "superseded",
+    "authoring_date": "2026-11-26",
+    "human_review": {
+      "status": "approved",
+      "reviewer": "repository owner (user)",
+      "reviewed_on": "2026-11-28",
+      "version": "1.0",
+      "raw_sha256": "cff7c8b829b16b4a8515e7b559a72a03a2f8c3dce70d16c3a93ed597be2d87ad",
+      "scope": "public HW2 use",
+      "basis": "Explicit user approval in conversation on 2026-11-28"
+    }
+  },
+  {
+    "document_id": "dm_lantern_quay_signal",
+    "version": "2.0",
+    "source_type": "html",
+    "locator": "data/hw2/versioned_notes/lantern-quay-v2.html",
+    "title": "Lantern Quay night signal — DM note 2.0",
+    "raw_sha256": "20e053b6420dbbe02eb1552549db6d0284fd5744b367075152b4ba0b0cfb687e",
+    "text": "In version 2.0, the night ferry leaves Lantern Quay when the keeper lights one amber lamp. Two blue lamps no longer authorize departure. A single white lamp still means wait.",
+    "section": "Night signal",
+    "anchor": "night-signal",
+    "chunk_id": "staged_958a10df1eb4e5c74c52ac0f",
+    "publication_status": "approved",
+    "provenance": "New original fictional DM note authored by assistant in this repository on 2026-11-26; not official history.",
+    "supersedes": "1.0",
+    "superseded_by": null,
+    "revision_status": "current",
+    "authoring_date": "2026-11-26",
+    "human_review": {
+      "status": "approved",
+      "reviewer": "repository owner (user)",
+      "reviewed_on": "2026-11-28",
+      "version": "2.0",
+      "raw_sha256": "20e053b6420dbbe02eb1552549db6d0284fd5744b367075152b4ba0b0cfb687e",
+      "scope": "public HW2 use",
+      "basis": "Explicit user approval in conversation on 2026-11-28"
+    }
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "command": [
+        "-m",
+        "evals.hw2.ci",
+        "prepare"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "-m",
+        "evals.hw2.ci",
+        "profile"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "-m",
+        "hw2",
+        "demo"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "isolated_directory": ".tools/hw2-cleanstart-20261130T161919Z",
+  "initial_index_absent": true,
+  "reused_verified_inputs_and_weights": true,
+  "reused_python_environment": true,
+  "existing_loopback_ollama": true,
+  "clean_os_or_download_test": false,
+  "paid_calls": 0,
+  "generated_answer_logs": [
+    "20261130T162009Z_9e980d88.json"
+  ]
+}
