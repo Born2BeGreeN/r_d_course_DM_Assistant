@@ -69,3 +69,11 @@ git diff --check
 Зміни цього кроку: workflow; `evals/hw2/ci.py`; `scripts/hw2-ci.sh`, `scripts/hw2-collect.py`; два вузькі правила `.gitignore`; LF rules `.gitattributes`; ця документація та progress. Нічого не staged, committed або pushed. Не використовуйте `git add -A`: у дереві є сторонні видалення PDF та зміни HW1. Наступна дія — переглянути diff і повний HW2 prerequisite file list, вибірково підготувати commit, потім перевірити справжній Actions run за його URL. Червоний quality gate виправляється роботою на development/calibration, не зниженням порогів.
 
 Офіційні довідки: [checkout permissions](https://github.com/actions/checkout), [Ollama Docker](https://docs.ollama.com/docker), [Ollama v0.40.13](https://github.com/ollama/ollama/releases/tag/v0.40.13).
+
+## Перший remote запуск і виправлення · 30.11.2026
+
+Commit `fda382382a89500b62d72a6064caef00e3979abd` опубліковано на `hw2-rag-evals`. [Фактичний Actions run 46467843504](https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/actions/runs/46467843504) завершився **failure**, діагностичний artifact `hw2-46467843504-1` завантажено. Checkout, locked dependencies, clean corpus/index build, Docker та model pull пройшли; зупинка на profile: `Cached Ollama manifest checksum differs`. Held-out inference не розпочався. Це інфраструктурний дефект перевірки, не нове вимірювання низької якості.
+
+Причина: Ollama 0.40.13 зберігає local wrapper manifest із власним SHA-256, який посилається окремим layer на canonical registry manifest. Runtime model digest відповідає canonical bytes. На перевіреній локальній моделі wrapper SHA `cd232a7a8d590449a99eb8fe29b614ef9bf3624d2d17faa496e1135ba4188be0`, canonical digest — незмінний `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`.
+
+Виправлена перевірка приймає direct manifest або wrapper лише за умови точного expected canonical hash, повної рівності effective config/layers і перевірки SHA-256/size усіх blobs. Довільне посилання на потрібний digest не проходить. Шість targeted tests (direct/wrapper, wrong ref, changed layers, corrupt weight/manifest) та перевірка справжнього локального cache пройшли. Gold, thresholds, model digest і calibrated runtime не змінено. Повторний remote run оцінюється окремо; цей failed run не перезаписується.

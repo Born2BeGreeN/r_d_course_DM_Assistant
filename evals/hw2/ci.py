@@ -71,6 +71,41 @@ def prepare():
     write('prepared.json', dict(profile=PROFILE, index_id=fingerprint()[0], validation=v))
 
 
+def verify_ollama_cache(cache, expected):
+    """Accept a canonical manifest or Ollama's equivalent local wrapper.
+
+    The wrapper can reference the original registry manifest as a separate layer;
+    its own file hash then differs from the API model digest. Never accept that
+    reference without validating its bytes and equality of the effective layers.
+    """
+    manifest_path = cache/'manifests/registry.ollama.ai/library/qwen2.5/3b'
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest_type = 'application/vnd.docker.distribution.manifest.v2+json'
+
+    def blob_path(blob):
+        algorithm, checksum = blob['digest'].split(':')
+        if algorithm != 'sha256' or len(checksum) != 64 or any(c not in '0123456789abcdef' for c in checksum):
+            raise ValueError('Invalid Ollama blob digest')
+        path = cache/'blobs'/f'sha256-{checksum}'
+        if digest(path) != checksum or path.stat().st_size != blob['size']:
+            raise ValueError('Cached Ollama blob checksum/size differs')
+        return path
+
+    wrapper_hash = digest(manifest_path)
+    if wrapper_hash != expected:
+        refs = [b for b in manifest['layers'] if b['mediaType'] == manifest_type]
+        if len(refs) != 1 or refs[0]['digest'] != 'sha256:'+expected:
+            raise ValueError('Cached Ollama manifest does not reference calibrated digest')
+        canonical = json.loads(blob_path(refs[0]).read_bytes())
+        effective = dict(manifest, layers=[b for b in manifest['layers'] if b != refs[0]])
+        if effective != canonical:
+            raise ValueError('Ollama wrapper effective layers differ from calibrated manifest')
+    for blob in [manifest['config'], *manifest['layers']]:
+        blob_path(blob)
+    return dict(local_manifest_sha256=wrapper_hash, canonical_model_digest=expected,
+                wrapper=wrapper_hash != expected, all_blob_hashes_and_sizes_verified=True)
+
+
 def verify_profile():
     from src.ollama import OllamaProvider, OllamaConfig
     from hw2.answer import MODEL, MODEL_DIGEST
@@ -80,14 +115,7 @@ def verify_profile():
     calibration = json.loads((ROOT/binding['calibration_report']).read_bytes())
     cache = ROOT/'.cache/hw2-ollama'
     if os.environ.get('GITHUB_ACTIONS') == 'true' or cache.exists():
-        manifest_path = cache/'manifests/registry.ollama.ai/library/qwen2.5/3b'
-        if digest(manifest_path) != PROFILE['model_digest']:
-            raise ValueError('Cached Ollama manifest checksum differs')
-        manifest = json.loads(manifest_path.read_bytes())
-        for blob in [manifest['config'], *manifest['layers']]:
-            algorithm, checksum = blob['digest'].split(':')
-            if algorithm != 'sha256' or digest(cache/'blobs'/f'sha256-{checksum}') != checksum:
-                raise ValueError('Cached Ollama blob checksum differs')
+        write('ollama-cache.json', verify_ollama_cache(cache, PROFILE['model_digest']))
     if (MODEL, MODEL_DIGEST) != (PROFILE['model'], PROFILE['model_digest']) or (JUDGE, JDIGEST) != (MODEL, MODEL_DIGEST):
         raise ValueError('Answer/judge configuration differs from calibrated profile')
     provider = OllamaProvider(OllamaConfig(model=MODEL))

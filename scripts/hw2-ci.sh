@@ -6,6 +6,7 @@ touch results/hw2/ci/start.marker
 exec > >(tee results/hw2/ci/driver.log) 2>&1
 trap 'code=$?; printf "%s\n" "$code" > results/hw2/ci/process-exit.txt; docker logs hw2-ollama > results/hw2/ci/ollama.log 2>&1 || true; python scripts/hw2-collect.py; docker rm -f hw2-ollama >/dev/null 2>&1 || true; exit "$code"' EXIT
 uv sync --project hw2 --locked --python 3.12.12
+uv run --project hw2 --locked python -m unittest discover -s evals/hw2/ci_tests -q
 timeout 1200 uv run --project hw2 --locked python -m evals.hw2.ci prepare
 image=$(uv run --project hw2 --locked python -c 'from evals.hw2.ci import PROFILE; print(PROFILE["ollama_image"])')
 timeout 600 docker pull "$image"

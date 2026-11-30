@@ -194,3 +194,10 @@ Judge v1: завершені оцінки 4/14; збіг із людиною 2/4
 - [ ] Ваш review, commit/push і повідомлення курсу; visibility не змінено.
 
 [Здача та фактично виконані перевірки](HW2_SUBMISSION.md), [звіт](../REPORT.md#hw2-report), [quickstart](../README.md#hw2-quickstart). Жодного самоприсвоєння балів або приховування failures.
+
+## Публікація та remote CI · 30.11.2026
+
+- [x] Звичайний commit/push `fda382382a89500b62d72a6064caef00e3979abd` у `origin/hw2-rag-evals`, лише 234 reviewed files. Unrelated зміни, visibility та історія не змінені.
+- [x] Спостережено [run 46467843504](https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/actions/runs/46467843504): failure на перевірці local Ollama wrapper hash, до answer eval. Clean provision, Docker/model pull успішні, artifacts збережено.
+- [x] Реальний дефект виправлено без зміни expected model/gold/thresholds: canonical manifest і всі blob hashes/sizes перевіряються окремо від wrapper. 6 targeted tests і справжній локальний cache PASS.
+- [ ] Повторний remote quality gate ще потребує спостереження; історичний held-out fail залишається чинним. [Діагностика](HW2_CI.md).

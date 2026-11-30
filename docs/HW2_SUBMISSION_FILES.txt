@@ -64,6 +64,7 @@ evals/hw2/calibrate_v2.py
 evals/hw2/calibration.py
 evals/hw2/check_lantern_versions.py
 evals/hw2/ci.py
+evals/hw2/ci_tests/test_cache.py
 evals/hw2/e2e.py
 evals/hw2/e2e_tests/test_gate.py
 evals/hw2/judge/CHANGELOG.md
