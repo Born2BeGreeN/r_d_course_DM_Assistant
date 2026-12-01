@@ -1,0 +1,114 @@
+﻿{
+    "id":  142288290275,
+    "name":  "hw2-evals",
+    "status":  "completed",
+    "conclusion":  "failure",
+    "started_at":  "2026-12-01T00:14:46Z",
+    "completed_at":  "2026-12-01T00:56:25Z",
+    "steps":  [
+                  {
+                      "name":  "Set up job",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  1,
+                      "started_at":  "2026-12-01T00:14:47Z",
+                      "completed_at":  "2026-12-01T00:14:50Z"
+                  },
+                  {
+                      "name":  "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  2,
+                      "started_at":  "2026-12-01T00:14:50Z",
+                      "completed_at":  "2026-12-01T00:15:25Z"
+                  },
+                  {
+                      "name":  "Initialize failure diagnostics",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  3,
+                      "started_at":  "2026-12-01T00:15:25Z",
+                      "completed_at":  "2026-12-01T00:15:26Z"
+                  },
+                  {
+                      "name":  "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  4,
+                      "started_at":  "2026-12-01T00:15:26Z",
+                      "completed_at":  "2026-12-01T00:15:34Z"
+                  },
+                  {
+                      "name":  "Install locked project",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  5,
+                      "started_at":  "2026-12-01T00:15:34Z",
+                      "completed_at":  "2026-12-01T00:15:37Z"
+                  },
+                  {
+                      "name":  "Cache model weights only",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  6,
+                      "started_at":  "2026-12-01T00:15:37Z",
+                      "completed_at":  "2026-12-01T00:15:37Z"
+                  },
+                  {
+                      "name":  "Clean-run local evaluation (real inference)",
+                      "status":  "completed",
+                      "conclusion":  "failure",
+                      "number":  7,
+                      "started_at":  "2026-12-01T00:15:37Z",
+                      "completed_at":  "2026-12-01T00:56:21Z"
+                  },
+                  {
+                      "name":  "Collect logs even on failure",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  8,
+                      "started_at":  "2026-12-01T00:56:21Z",
+                      "completed_at":  "2026-12-01T00:56:21Z"
+                  },
+                  {
+                      "name":  "Upload this run\u0027s reports",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  9,
+                      "started_at":  "2026-12-01T00:56:21Z",
+                      "completed_at":  "2026-12-01T00:56:23Z"
+                  },
+                  {
+                      "name":  "Post Cache model weights only",
+                      "status":  "completed",
+                      "conclusion":  "skipped",
+                      "number":  16,
+                      "started_at":  "2026-12-01T00:56:23Z",
+                      "completed_at":  "2026-12-01T00:56:23Z"
+                  },
+                  {
+                      "name":  "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                      "status":  "completed",
+                      "conclusion":  "skipped",
+                      "number":  17,
+                      "started_at":  "2026-12-01T00:56:23Z",
+                      "completed_at":  "2026-12-01T00:56:23Z"
+                  },
+                  {
+                      "name":  "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  18,
+                      "started_at":  "2026-12-01T00:56:23Z",
+                      "completed_at":  "2026-12-01T00:56:23Z"
+                  },
+                  {
+                      "name":  "Complete job",
+                      "status":  "completed",
+                      "conclusion":  "success",
+                      "number":  19,
+                      "started_at":  "2026-12-01T00:56:23Z",
+                      "completed_at":  "2026-12-01T00:56:23Z"
+                  }
+              ]
+}

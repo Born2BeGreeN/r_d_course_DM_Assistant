@@ -1,0 +1,14 @@
+﻿{
+    "id":  46469141829,
+    "head_sha":  "8d80deb4bd3276e902bd93efa78693ee30d3246f",
+    "head_branch":  "hw2-rag-evals",
+    "event":  "push",
+    "status":  "completed",
+    "conclusion":  "failure",
+    "run_attempt":  1,
+    "html_url":  "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/actions/runs/46469141829",
+    "created_at":  "2026-11-30T17:04:28Z",
+    "run_started_at":  "2026-11-30T17:04:28Z",
+    "updated_at":  "2026-11-30T17:18:16Z",
+    "name":  "HW2 local RAG quality"
+}

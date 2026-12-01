@@ -1,0 +1,20 @@
+{
+  "kind": "offline_consistency_not_quality_pass",
+  "run_id": 46543571118,
+  "status": "passed",
+  "checks": [
+    "artifact checksums",
+    "20 held-out IDs",
+    "answer-log hashes",
+    "unchanged gold and thresholds",
+    "deterministic scores",
+    "retrieval scores",
+    "aggregate metrics",
+    "grade exit/failures",
+    "36 development retrieval records"
+  ],
+  "report": "results/hw2/e2e_v4/20261201T001806Z_f44f099a/report.json",
+  "report_sha256": "5397e8fcea04e075b6fb2aa3e5432c07568533edbea7de38fbb6c8cb4ec7f9cd",
+  "observed_gate_exit_code": 1,
+  "model_calls": 0
+}

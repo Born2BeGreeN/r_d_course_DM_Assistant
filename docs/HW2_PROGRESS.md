@@ -223,3 +223,12 @@ Judge v1: завершені оцінки 4/14; збіг із людиною 2/4
 - [x] Нові freeze/protocol v4, 74 offline tests, preflight та справжнє demo exit 0. [Підсумок, порівняння, команди й artifacts](HW2_PACKING_COMPLETENESS.md).
 - [ ] Judge ненадійний: на нових development answers binary 12/14 pass суперечить faithfulness 2/30; є очевидні false passes для відмов. Human labels не перенесені на нові answers; старе calibration agreement 11/14 не змінювалося.
 - [ ] Поточний v4 held-out/CI quality ще не виміряний. Попередній v3 20/20 execution — історичний результат іншого runtime. Thresholds не знижені; commit/push і remote run цього кроку не виконувалися.
+
+
+## HW2: актуальний remote run · 01.12.2026
+
+[GitHub Actions 46543571118](https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/actions/runs/46543571118) для commit `78362c2dc909eda457cf2fed0343c60bf2c46865` завершився **failure / grade_failed / exit 1**. Реальне виконання поточного answer_v8 / protocol v4: **generated 20/20, scored 20/20, answer errors 0, judge errors 0, infrastructure failures 0**. Це новий clean-run результат; попередні локальні й remote вимірювання збережено.
+
+Факти **7/19**, expected citation coverage **11/19**, answerable coverage **11/15**, wrong abstentions **4/15**, correct abstentions **5/5**, held-out retrieval **18/19**, structural citations **14/14**, judge faithfulness **2/32**. Binary judge дав 17/20 pass, але його calibration agreement **11/14** нижче порога; це не 85% людськи підтвердженої правильності. Не пройдено **шість quality thresholds**, gold і пороги незмінні. API charge $0; compute monetary cost не виміряна.
+
+[Повні метрики, retrieval comparison, три фактичні помилки, provenance та висновки](HW2_REMOTE_RUNS.md). Технічне execution виправлено; повнота відповідей і надійність judge потребують подальшої роботи на development/calibration. Повторно схвалювати наявні gold labels не потрібно. Історичні pending-нотатки вище описують стан на момент відповідних етапів.

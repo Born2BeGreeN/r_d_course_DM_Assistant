@@ -1,0 +1,198 @@
+{
+  "run": {
+    "id": 46543571118,
+    "head_sha": "78362c2dc909eda457cf2fed0343c60bf2c46865",
+    "head_branch": "hw2-rag-evals",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_attempt": 1,
+    "html_url": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/actions/runs/46543571118",
+    "created_at": "2026-12-01T00:14:42Z",
+    "run_started_at": "2026-12-01T00:14:42Z",
+    "updated_at": "2026-12-01T00:56:26Z",
+    "name": "HW2 local RAG quality"
+  },
+  "archives": [
+    {
+      "metadata": {
+        "id": 15440351528,
+        "name": "hw2-46543571118-1",
+        "size_in_bytes": 756726,
+        "expired": false,
+        "created_at": "2026-12-01T00:56:23Z",
+        "expires_at": "2026-12-15T00:56:21Z",
+        "digest": "sha256:afb34688f306922648b2532578c95b3d7fe2987a3a073295ddbc9eb0237f7151"
+      },
+      "downloaded_zip_sha256": "afb34688f306922648b2532578c95b3d7fe2987a3a073295ddbc9eb0237f7151"
+    }
+  ],
+  "files": [
+    {
+      "path": "results/hw2/answers/20261201T001919Z_52a72bf2.json",
+      "sha256": "2c2f1d4ca44bdeaa1067464c4c90e4ffd33a05e91e117900699270070388f160",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T001919Z_52a72bf2.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T002035Z_13df3a16.json",
+      "sha256": "6c8592eb7d83b53744ea31351f9d2c4408dd665741858b96a53b9520b878ba5f",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T002035Z_13df3a16.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T002342Z_1a47f2f5.json",
+      "sha256": "d121e38d124883ae7aca0a213623fde7567ac73366e4bbc24bddee88a189c84c",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T002342Z_1a47f2f5.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T002606Z_97abdb7e.json",
+      "sha256": "ce43b1c05a00848a718702b1c5cad2303bbb1dc38d74a379acc4aee38f02e602",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T002606Z_97abdb7e.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T002746Z_6271deb4.json",
+      "sha256": "5745200b37a479594cb4e0c935668a4ff02cb85b78a3cec2f39bad6cddd8576f",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T002746Z_6271deb4.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T002952Z_8ebf2c4b.json",
+      "sha256": "c874900b0a3960d7659cbd27fe37d3a69b034367af21531385b3ca4ca082df1e",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T002952Z_8ebf2c4b.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T003139Z_0b1362ac.json",
+      "sha256": "de74a0bab85af5922e7e52d545bfbd9a6dbda7f7d002e1b8341fbc87e47de658",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T003139Z_0b1362ac.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T003336Z_34b669cb.json",
+      "sha256": "3029d1c0b1ff309d43463428ee1fd270d4dd228606f991279282c65f3c08494e",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T003336Z_34b669cb.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T003547Z_592349d1.json",
+      "sha256": "d8e7482e37c97632cfbaf65d075287e776386621bc5b41d4fa5281ed372eea06",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T003547Z_592349d1.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T003814Z_79d28e1a.json",
+      "sha256": "f898fba37063352351f91cfa98c75982038e2813697ea6e303066c5b05042be1",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T003814Z_79d28e1a.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T004013Z_70db429b.json",
+      "sha256": "bb531d02ad4ac99d1afd97259f6ed6f3785ef9adad40aa6abbbaf23546b282ec",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T004013Z_70db429b.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T004207Z_e5a7021a.json",
+      "sha256": "eb23440e0a16cad73670257a54d98ec8f1bb39db8a73569ee2781171820b116a",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T004207Z_e5a7021a.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T004344Z_e3d57e6d.json",
+      "sha256": "81dacc554600c149b6660ed94dbcf7c2e30754d1159de5acf5b37bca2293cf53",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T004344Z_e3d57e6d.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T004509Z_4d929528.json",
+      "sha256": "e275c377fae25165b6160fcac3721c15a4bd3c424c7cca87bda5586d0882735b",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T004509Z_4d929528.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T004758Z_3490156a.json",
+      "sha256": "1f220a9660e28a55dd910ff0d97d57337183607a44afb68d027e5fb95b30ba94",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T004758Z_3490156a.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T004936Z_2200440a.json",
+      "sha256": "ab114abea29a9e69484319eb565acee5a1d0b26c7e058c0260155132a3b51af5",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T004936Z_2200440a.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T005314Z_302a97c9.json",
+      "sha256": "5447710b63dd9e6c7eef7b368115ab4eb133410f928d2fae304c45e484d40cf5",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T005314Z_302a97c9.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T005113Z_b6e824e3.json",
+      "sha256": "d74c7edd1bdf7f3b12425cc0d00818d8146910588528b8b743ab29062829f878",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T005113Z_b6e824e3.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T005436Z_f0299365.json",
+      "sha256": "e2edeeda71db73cc76cfad2eb71d28ca0e68b08f42f179cc1157196c98b6fbee",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T005436Z_f0299365.json"
+    },
+    {
+      "path": "results/hw2/answers/20261201T005604Z_09adb38c.json",
+      "sha256": "2d0fa0e1171fddaf4a4a8645866421d377655e7bb9a0371d5ecfbfb3460a1541",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/answers/20261201T005604Z_09adb38c.json"
+    },
+    {
+      "path": "results/hw2/e2e_v4/20261201T001806Z_f44f099a/report.json",
+      "sha256": "5397e8fcea04e075b6fb2aa3e5432c07568533edbea7de38fbb6c8cb4ec7f9cd",
+      "origin": "GitHub artifact 15440351528: artifacts/results/hw2/e2e_v4/20261201T001806Z_f44f099a/report.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/corpus.json",
+      "sha256": "dee360e47075a06737f5d05b011afd08756dac3ba1cb1a8aca3399d5679c6eaf",
+      "origin": "GitHub artifact 15440351528: corpus.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/driver-fingerprint.json",
+      "sha256": "fba44aaae0d3be1b79cfd4584960521595043633fe3c5353a3c95fe57d3b459c",
+      "origin": "GitHub artifact 15440351528: driver-fingerprint.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/gate.json",
+      "sha256": "8459b7356cbe9fd9b522eedd3635e1d4f38725dc5455bf4fe331746ea3cc29be",
+      "origin": "GitHub artifact 15440351528: gate.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/ollama-cache.json",
+      "sha256": "3cd6594751551dc7373a120d17d9055b675e44d64b39e674bdbb4ef2859f1e9e",
+      "origin": "GitHub artifact 15440351528: ollama-cache.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/ollama-runtime.json",
+      "sha256": "6e4879dcb71276adbd9dcadc2038b283f27889729421be3d2c8c8ff3b8cc9520",
+      "origin": "GitHub artifact 15440351528: ollama-runtime.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/prepared.json",
+      "sha256": "4811fc05c0f05cdda4397c78d7aad86c78bce52b866388c04883d42e711b1714",
+      "origin": "GitHub artifact 15440351528: prepared.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/profile.json",
+      "sha256": "51051e2832167d829830728df43f647033087bbfff2ef5069f3c7e9099e2cf55",
+      "origin": "GitHub artifact 15440351528: profile.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/retrieval.json",
+      "sha256": "2bb25517492ed18c790b63e3a2bfe9ea40a17110812bd3a820c95af2715176f2",
+      "origin": "GitHub artifact 15440351528: retrieval.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/service-version.json",
+      "sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+      "origin": "GitHub artifact 15440351528: service-version.json"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/run.json",
+      "sha256": "ae14469a550eeffc7b3bbc1cd6b78a72e0bdc5da5d9a9d20b4dcadcca1421bb4",
+      "origin": "GitHub REST metadata"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/jobs.json",
+      "sha256": "8179301d842f25048fe445a440c6674ed573f4b8245bd6ef3f736cf08589001d",
+      "origin": "GitHub REST metadata"
+    },
+    {
+      "path": "results/hw2/remote/46543571118/artifacts.json",
+      "sha256": "769c441911ae028b42cd691a34cf4afc94f0e4afd1c81335432e8a5ff22e6a5a",
+      "origin": "GitHub REST metadata"
+    }
+  ],
+  "note": "Original JSON bytes archived without rewriting. Zip, logs, container/image dumps and partial duplicates stay out of Git. Answer-log paths retain original repository-relative locations."
+}

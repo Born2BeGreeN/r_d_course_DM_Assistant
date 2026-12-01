@@ -77,3 +77,12 @@ Commit `fda382382a89500b62d72a6064caef00e3979abd` опубліковано на 
 Причина: Ollama 0.40.13 зберігає local wrapper manifest із власним SHA-256, який посилається окремим layer на canonical registry manifest. Runtime model digest відповідає canonical bytes. На перевіреній локальній моделі wrapper SHA `cd232a7a8d590449a99eb8fe29b614ef9bf3624d2d17faa496e1135ba4188be0`, canonical digest — незмінний `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`.
 
 Виправлена перевірка приймає direct manifest або wrapper лише за умови точного expected canonical hash, повної рівності effective config/layers і перевірки SHA-256/size усіх blobs. Довільне посилання на потрібний digest не проходить. Шість targeted tests (direct/wrapper, wrong ref, changed layers, corrupt weight/manifest) та перевірка справжнього локального cache пройшли. Gold, thresholds, model digest і calibrated runtime не змінено. Повторний remote run оцінюється окремо; цей failed run не перезаписується.
+
+
+## HW2: актуальний remote run · 01.12.2026
+
+[GitHub Actions 46543571118](https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/actions/runs/46543571118) для commit `78362c2dc909eda457cf2fed0343c60bf2c46865` завершився **failure / grade_failed / exit 1**. Реальне виконання поточного answer_v8 / protocol v4: **generated 20/20, scored 20/20, answer errors 0, judge errors 0, infrastructure failures 0**. Це новий clean-run результат; попередні локальні й remote вимірювання збережено.
+
+Факти **7/19**, expected citation coverage **11/19**, answerable coverage **11/15**, wrong abstentions **4/15**, correct abstentions **5/5**, held-out retrieval **18/19**, structural citations **14/14**, judge faithfulness **2/32**. Binary judge дав 17/20 pass, але його calibration agreement **11/14** нижче порога; це не 85% людськи підтвердженої правильності. Не пройдено **шість quality thresholds**, gold і пороги незмінні. API charge $0; compute monetary cost не виміряна.
+
+[Повні метрики, retrieval comparison, три фактичні помилки, provenance та висновки](HW2_REMOTE_RUNS.md). Технічне execution виправлено; повнота відповідей і надійність judge потребують подальшої роботи на development/calibration. Повторно схвалювати наявні gold labels не потрібно. Історичні pending-нотатки вище описують стан на момент відповідних етапів.
