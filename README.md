@@ -297,3 +297,5 @@ uv run --project hw2 --locked python -m evals.hw2.e2e
 [CI workflow](.github/workflows/hw2-evals.yml) використовує ті самі реальні evals, read-only permissions, bounded timeouts і failure artifacts; **remote run pending**, GitHub status/URL не спостерігали. [CI instructions](docs/HW2_CI.md), [submission checklist і git-команди](docs/HW2_SUBMISSION.md).
 
 HW2 — local-only: зовнішня API-плата $0, compute має невиміряну вартість. Платного answer profile не вимірювали, тому немає обґрунтованої ціни за 1000 paid questions. HW1 gpt-4o-mini extraction result/cost не є RAG benchmark.
+
+**Оновлення 01.12.2026:** поточний runtime — answer_v8, freeze/protocol v4. На тих самих 14 development/calibration запитаннях exact fact matches зросли з 2/19 до 7/19, answerable coverage — з 5/12 до 8/12; негативні контролі 2/2, execution errors 0. Реальне `uv run --project hw2 --locked python -m hw2 demo` пройшло з цитатою. Gold і thresholds незмінні. Новий held-out/remote CI для v4 ще не виконувався; judge залишається ненадійним. [Повні порівняння, команди, регресії та обмеження](docs/HW2_PACKING_COMPLETENESS.md). Історичні результати вище збережено.

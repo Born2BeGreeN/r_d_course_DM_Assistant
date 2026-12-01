@@ -201,3 +201,25 @@ Judge v1: завершені оцінки 4/14; збіг із людиною 2/4
 - [x] Спостережено [run 46467843504](https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/actions/runs/46467843504): failure на перевірці local Ollama wrapper hash, до answer eval. Clean provision, Docker/model pull успішні, artifacts збережено.
 - [x] Реальний дефект виправлено без зміни expected model/gold/thresholds: canonical manifest і всі blob hashes/sizes перевіряються окремо від wrapper. 6 targeted tests і справжній локальний cache PASS.
 - [ ] Повторний remote quality gate ще потребує спостереження; історичний held-out fail залишається чинним. [Діагностика](HW2_CI.md).
+
+## Усунення answerer/judge execution errors · 30.11.2026
+
+- [x] answer_v5 вибирає immutable span IDs; verify_v4 перевіряє один claim за виклик. boundaries_v2 розбиває точний текст за межами, binary_v3 прибирає дублювання контексту. Невідомі citations, scope violations, непідтримані claims та збої моделі не перетворюються на успіх.
+- [x] Нові `freeze_v3.json` / `run_protocol_v3.json`; gold, 20 human approvals, calibration reviews, corpus, retrieval strategy і thresholds побайтово незмінні. Історичні результати збережені.
+- [x] 61 offline test, 4 реальні development smoke runs, локальний CI profile та підсумкові hash/score/budget consistency checks пройшли.
+- [x] [E2E 20261130T191515Z_526ce0fc](../results/hw2/e2e_v3/20261130T191515Z_526ce0fc/report.json): **20/20 generated, 20/20 scored, 0 answer errors, 0 judge errors, 0 infrastructure failures**. Ціль усунення execution errors виконана.
+- [ ] Quality gate: **exit 1 / grade_failed**, сім порогів не пройдено. Binary quality 7/20, facts 3/19, coverage 4/15, faithfulness 2/8; покращення execution не означає достатньої якості.
+- [ ] Нова [калібровка](../results/hw2/calibration_v3/20261130T191233Z_6a870920/report.json): 14/14 оцінено без errors, agreement **11/14**, нижче 80%; три false passes. Same-model bias і повторне використання calibration set явно збережені як обмеження.
+- [ ] Зміни ще локальні; нового commit/push або підтвердженого GitHub Actions run цього кроку немає. Повторний manual review gold не потрібний.
+
+Причини, команди, метрики з denominators, витрати та наступні дії: [HW2_EXECUTION_REPAIR.md](HW2_EXECUTION_REPAIR.md).
+
+## Packing і повнота на development · 01.12.2026
+
+- [x] Незмінні 14 development/calibration питань, 19 required facts, scopes і retrieved IDs. Gold, human verdicts, corpus, retrieval/model fingerprints та thresholds не змінено; held-out inference не виконувався.
+- [x] Реальний baseline v5, відхилений v6 planner pilot, два повні v7 packing-прогони 2000/4000 байт і свіжий фінальний v8 run. Збережено всі спроби й регресії.
+- [x] Поточний v8: **7/19 facts проти 2/19**, **8/12 answerable coverage проти 5/12**, 2/2 правильні негативні відмови, 0 execution/structural errors. Packing зберігає 19/19 facts в обох варіантах; головне покращення — selection/verifier і підтримка source lists/rows.
+- [x] 4000-byte evidence cap обрано за виміряним fact-completeness пріоритетом, повні stage budgets перевіряються у вікні 8192. Assertion-shape guard відкидає headers/обірвану прозу без додавання фактів.
+- [x] Нові freeze/protocol v4, 74 offline tests, preflight та справжнє demo exit 0. [Підсумок, порівняння, команди й artifacts](HW2_PACKING_COMPLETENESS.md).
+- [ ] Judge ненадійний: на нових development answers binary 12/14 pass суперечить faithfulness 2/30; є очевидні false passes для відмов. Human labels не перенесені на нові answers; старе calibration agreement 11/14 не змінювалося.
+- [ ] Поточний v4 held-out/CI quality ще не виміряний. Попередній v3 20/20 execution — історичний результат іншого runtime. Thresholds не знижені; commit/push і remote run цього кроку не виконувалися.

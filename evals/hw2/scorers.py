@@ -79,7 +79,7 @@ def score(result,reference):
     execution_error=bool(result.get('execution_error'))
     # Answerer validation/transport errors must not earn abstention credit.
     reason=result.get('reason','')
-    legitimate=('','model_abstained','empty_packed_context','ValueError: Semantic verifier rejected all claims','ValueError: Semantic verifier rejected claim(s)')
+    legitimate=('','model_abstained','empty_packed_context','no_assertive_claims','ValueError: Semantic verifier rejected all claims','ValueError: Semantic verifier rejected claim(s)')
     if not substantive and reason not in legitimate: execution_error=True
     return dict(structural=structural,execution_error=execution_error,
         expected_answerable=answerable,substantive_answer=substantive,

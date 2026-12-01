@@ -109,7 +109,7 @@ def verify_ollama_cache(cache, expected):
 def verify_profile():
     from src.ollama import OllamaProvider, OllamaConfig
     from hw2.answer import MODEL, MODEL_DIGEST
-    from evals.hw2.judge.binary_v2 import MODEL as JUDGE, MODEL_DIGEST as JDIGEST
+    from evals.hw2.judge.binary_v3 import MODEL as JUDGE, MODEL_DIGEST as JDIGEST
     from evals.hw2.e2e import BINDING
     binding = json.loads(BINDING.read_bytes())
     calibration = json.loads((ROOT/binding['calibration_report']).read_bytes())

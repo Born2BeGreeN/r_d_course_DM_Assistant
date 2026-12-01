@@ -1,0 +1,101 @@
+{
+  "dataset_sha256": "40dbe4136938bd8656341aed9d1055ae9846256117bc17333420f28d3ae4e497",
+  "index_id": "9bc57fcd186681ed38f61639c66d63e7a501c67451606c77860560c8ac000ff4",
+  "index_fingerprint": {
+    "model": {
+      "name": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "file": "onnx/model_qint8_avx512_vnni.onnx",
+      "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+      "pooling": "attention_mask_mean_then_l2",
+      "query_prefix": "query: ",
+      "passage_prefix": "passage: ",
+      "max_tokens": 512,
+      "execution_provider": "CPUExecutionProvider"
+    },
+    "files": {
+      "data/hw2/chunks.jsonl": "586532c9cf746de064106a3b0b9e4a5872eca3051a82de4b4a00e3f1eb8d78a8",
+      "data/hw2/manifest.jsonl": "ffa3cec5d0a188bdac83fc3a4b2477ebb83ae94333054842a30e884c059e5c6b",
+      "data/hw2/tokenizer/lock.json": "fa916aaae599c522d176616600cbb1ef4d7fe84f778116f3e38b9c92073d9d4e",
+      "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+      "hw2/retrieval.py": "c6f7be7069800ba4b3d65a99bf73c9640d4d10bc3181747645d47d00ea906d2f"
+    },
+    "packages": {
+      "onnxruntime": "1.32.0",
+      "numpy": "2.5.5",
+      "qdrant-client": "1.20.0",
+      "tokenizers": "0.23.3"
+    },
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "idf": "log(1+(N-df+0.5)/(df+0.5))"
+    },
+    "rrf_k": 60
+  },
+  "strategy": {
+    "abstention_threshold": null,
+    "branch_candidates": 20,
+    "chunks_sha256": "586532c9cf746de064106a3b0b9e4a5872eca3051a82de4b4a00e3f1eb8d78a8",
+    "filter_policy": "exact_metadata_AND_before_candidates; explicit_version_wins; unique_current_with_explicit_reciprocal_supersession_otherwise_reject",
+    "index_id": "9bc57fcd186681ed38f61639c66d63e7a501c67451606c77860560c8ac000ff4",
+    "manifest_sha256": "ffa3cec5d0a188bdac83fc3a4b2477ebb83ae94333054842a30e884c059e5c6b",
+    "measurement_status": "13 real retrieval scopes and stable repeated query verified; no new answer quality measured",
+    "mode": "hybrid_rerank",
+    "parent_strategy_id": "c01879b8ae18ef76092ea213ccb28f0e4cf299856c6de8223434f595818188d6",
+    "parent_strategy_sha256": "ba52f03881d12b848015a0e01e3567259bd2a54d0cff8f388d8ec634d3fbd120",
+    "promotion": "Lantern Quay 1.0 and 2.0; same selected retrieval mode; old development metrics are NOT measurements of the new corpus",
+    "relevance_threshold": null,
+    "rerank_pool": 20,
+    "sources_sha256": "395f2af82ecac5c962c24712b7e12a866fade23ef301ef602a59059e973ae3ec",
+    "strategy_id": "9467b04b0bc8eb3f933aa81a73376925c208ce05065fc017311e0616febe9830",
+    "threshold_reason": "Development set contains only answerable questions; no abstention or relevance cutoff calibrated.",
+    "threshold_status": "not_calibrated",
+    "tie_rule": "score rounded to 10 decimals descending, chunk_id ascending",
+    "top_k": 5,
+    "version_checks_sha256": "d550928e51250ebb5311cbe0e36fea401ed72e6cab150558ebff1dfb42f36c5c"
+  },
+  "strategy_file_sha256": "3e80299019a974d3b1090bf272c9eefcc8a1d94092f8e6d5b18bf698753829d4",
+  "answer_model": "qwen2.5:3b",
+  "answer_model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "reranker": {
+    "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "files": {
+      "onnx/model_qint8_avx512_vnni.onnx": "1825907d6c1a9001ff78124780bbde20a614a8c3df3b63409cf3c72c6fe5c8b4",
+      "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626"
+    },
+    "max_pair_tokens": 512,
+    "score": "raw_classifier_logit",
+    "provider": "CPUExecutionProvider"
+  },
+  "prompt_hashes": {
+    "prompts/hw2/answer_v4.txt": "4dfda5e067ffd1c21cf30338102d327b800c3f861b7ee0d59674019410b669ad",
+    "prompts/hw2/verify_v3.txt": "c7186b243967fb010179bf0bba54a84a3f66166cc4cddce49c3bbf8d6e1ca00d",
+    "prompts/hw2/answer_v5.txt": "31ec11131aa30f7d2c7bbdc86f0d5323a23a14c3f2dae6982ba1bf76be8ece35",
+    "prompts/hw2/verify_v4.txt": "4bf9405cad3b2577c0e36db08c516e29838b6aeb33bb6d1e0c4e458ba4431b82"
+  },
+  "code_hashes": {
+    "hw2/answer.py": "886d94a2818cfc671acc26ce94016e32b6964749232a60d4937b95d3b89619d4",
+    "hw2/answer_runtime.py": "fa4e3b551ebd7e652986dae0c595d202773c38517752079c9d05316d38797644",
+    "hw2/answer_set.py": "918763846cea49e4130f8f49c7b8a11ad44e256624f05d84a90c608aab691cff",
+    "hw2/answer_v5.py": "fc09a510f82469c0983dd0635a1eaf000115385e86fd637b3a767f49fd2b9aed",
+    "hw2/contracts.py": "0fcaecbda2af2bb99f4ac540270b7451a4ec8e4efc6297b37917d67500097ecb"
+  },
+  "budgets": {
+    "window": 8192,
+    "output": 768,
+    "evidence_cap": 2000
+  },
+  "calibration_files": {
+    "evals/hw2/judge_calibration/FILES.txt": "96fd6ff70c4bd62f05a24c1f3f54d79a9b00117343100ee05ebd570a299ef4f4",
+    "evals/hw2/judge_calibration/human_reviews.json": "ff3ed0d05c8879473c47d0f37d2d39920cf8cfe7338c560293b7a9b52ab6b498",
+    "evals/hw2/judge_calibration/README.md": "de61aedff2c77523cc71b96fc17dca7f801d5a5c0b84b177a70516796ea35eee",
+    "evals/hw2/judge_calibration/registry.json": "b28f5970812cd247a74aaf65359c1c57aeb1380204bb29af6e6667443c8239bd",
+    "evals/hw2/judge_calibration/WORKSHEET.md": "303305171a4dbd702bec455cc4685a280de132fb974ac9e43c2f53935f90e624"
+  },
+  "development_exclusions_sha256": "9eea9f09cb04999a63fefc771167ea22c7499ead8f2066b63bdd6c792248b65b",
+  "parent_freeze_sha256": "918cf22b726521b299686268ce82d6ab8d96fe375d6b4dc5ad4f02e1fd302cb0",
+  "change_reason": "Execution-contract repair after observed held-out errors; no gold, corpus, retrieval, thresholds or human reviews changed. This is a regression rerun, not an untouched independent test.",
+  "runtime_version": "answer_v5/verify_v4"
+}

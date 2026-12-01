@@ -1,4 +1,4 @@
-﻿"""Versioned end-to-end gate. Exit 0 pass, 1 quality fail, 2 blocked/incomplete."""
+"""Versioned end-to-end gate. Exit 0 pass, 1 quality fail, 2 blocked/incomplete."""
 import argparse
 from datetime import datetime,timezone
 import hashlib
@@ -11,42 +11,19 @@ from hw2.answer_runtime import RuntimeQuestion,invoke
 from hw2.answer_set import validate,lines,DIRECTORY
 from evals.hw2.calibration import read,write,CAL
 from evals.hw2.scorers import score,structure
-from evals.hw2.judge.binary_v2 import evaluate as binary_evaluate,MODEL,MODEL_DIGEST
+from evals.hw2.judge.binary_v3 import evaluate as binary_evaluate,MODEL,MODEL_DIGEST
 from evals.hw2.judge.evaluator import request,atomize_checked,Atoms,Support
 from src.ollama import OllamaProvider,OllamaConfig
 from src.providers import Sampling
 
 POLICY=ROOT/'evals/hw2/policies/thresholds_v1.json'
-BINDING=ROOT/'evals/hw2/policies/run_protocol_v2.json'
+BINDING=ROOT/'evals/hw2/policies/run_protocol_v4.json'
 
 
 def fraction(n,d): return n/d if d else None
 
 
-def faithfulness(result):
-    report=dict(status='eval_error',version='atomic_v1_faithfulness_v1',calls=[],supported=0,assessed=0,rate=None)
-    provider=None
-    try:
-        if not structure(result)['valid']: raise ValueError('Invalid structural citations or supplied context')
-        claims=result['claims']
-        if not claims:
-            report['status']='ok';return report
-        provider=OllamaProvider(OllamaConfig(model=MODEL,context_size=8192,timeout_s=180,sampling=Sampling(0,.9,1024)))
-        runtime=provider.runtime();report['runtime']=runtime
-        if not runtime.get('ready') or runtime.get('model',{}).get('digest')!=MODEL_DIGEST: raise ValueError('Faithfulness judge missing/digest mismatch')
-        parsed=request(provider,'atomic',dict(claims=[dict(parent_id=i,text=c['text']) for i,c in enumerate(claims,1)]),Atoms,report['calls'])
-        units=atomize_checked(claims,parsed);by_id={r['chunk_id']:r for r in result['packed_context']};verdicts=[]
-        for unit in units:
-            parent=claims[unit['parent_id']-1];row=by_id[unit['chunk_id']]
-            evidence=dict(chunk_id=row['chunk_id'],document_id=row['document_id'],version=row['version'],cited_span=parent['supporting_span'],packed_chunk_text=row['text'],sections=row['sections'],pages=row['pages'])
-            verdict=request(provider,'faithfulness',dict(question=result['question'],scope=result['filters'],claim=unit['text'],cited_evidence=evidence),Support,report['calls'])
-            verdicts.append(dict(unit,**verdict.model_dump()))
-        supported=sum(v['status']=='supported' for v in verdicts)
-        report.update(status='ok',claims=verdicts,supported=supported,assessed=len(verdicts),rate=fraction(supported,len(verdicts)))
-    except Exception as exc: report['error']=f'{type(exc).__name__}: {exc}'
-    finally:
-        if provider is not None: provider.close()
-    return report
+from evals.hw2.judge.faithfulness_v2 import evaluate as faithfulness
 
 
 def retrieval_score(result,reference):
@@ -114,7 +91,7 @@ def preflight():
         errors+=['Missing human review: '+i for i in validation['pending_review_ids']]
         errors+=validation['blockers']
     except Exception as exc: errors.append(f'Dataset validation: {exc}')
-    freeze_path=DIRECTORY/'freeze.json';runtime_path=DIRECTORY/'runtime.jsonl'
+    freeze_path=DIRECTORY/binding.get('answer_freeze','freeze.json');runtime_path=DIRECTORY/'runtime.jsonl'
     frozen=None
     if not freeze_path.exists(): errors.append('Missing reviewed dataset freeze.json')
     elif not runtime_path.exists(): errors.append('Missing frozen runtime.jsonl')
@@ -161,8 +138,8 @@ def costs(items,wall):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.parse_args()
-    start=perf_counter();directory=ROOT/'results/hw2/e2e_v2'/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+uuid.uuid4().hex[:8]);directory.mkdir(parents=True)
-    report=dict(protocol='e2e_v2',started_at=datetime.now(timezone.utc).isoformat(),items=[],status='incomplete')
+    start=perf_counter();directory=ROOT/'results/hw2/e2e_v4'/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+uuid.uuid4().hex[:8]);directory.mkdir(parents=True)
+    report=dict(protocol='e2e_v4',started_at=datetime.now(timezone.utc).isoformat(),items=[],status='incomplete')
     try:
         rows,policy,binding,frozen,calibration,errors=preflight()
         report.update(thresholds=policy,thresholds_sha256=digest(POLICY),binding=binding,freeze=frozen,

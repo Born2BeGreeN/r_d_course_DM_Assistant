@@ -180,9 +180,11 @@ def run(question, filters):
         if runtime["model"].get("digest") != MODEL_DIGEST:
             raise ValueError("Local qwen model digest differs from tested pilot; review the new artifact explicitly")
         retrieval = search.query(question, filters, mode=strategy["mode"], top_k=strategy["top_k"], candidates=strategy["branch_candidates"])
-        result = answer(question, retrieval["results"], filters, provider)
+        from hw2.answer_v8 import answer as current_answer
+        result = current_answer(question, retrieval["results"], filters, provider)
         result.update(retrieval=retrieval, strategy=strategy, ollama_runtime=runtime, runtime_index_id=search.identity,
-            prompt_version="answer_v4/verify_v3", answer_code_sha256=digest(Path(__file__)), lock_sha256=digest(ROOT / "hw2/uv.lock"))
+              prompt_version="select_v7/verify_v7/assertion_shape_v8", answer_profile=dict(version="v8", evidence_cap=4000, max_claims=6),
+              answer_code_sha256=digest(Path(__file__)), lock_sha256=digest(ROOT / "hw2/uv.lock"))
     finally:
         search.close()
         provider.close()
