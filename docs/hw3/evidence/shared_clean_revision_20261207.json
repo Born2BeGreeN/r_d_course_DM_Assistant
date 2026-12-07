@@ -1,0 +1,100 @@
+{
+  "revision": "796feece73dbcacccf469362a0e4f7a9451a6718",
+  "checkout": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-775dd74e99",
+  "mode": "committed_revision_warm_cache",
+  "cold_os_setup": false,
+  "indexes_copied": false,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system",
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-775dd74e99"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system",
+      "exit_code": 0,
+      "elapsed_s": 0.14,
+      "stdout": "",
+      "stderr": "Cloning into 'C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-775dd74e99'...\ndone.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "796feece73dbcacccf469362a0e4f7a9451a6718"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-775dd74e99",
+      "exit_code": 0,
+      "elapsed_s": 5.36,
+      "stdout": "",
+      "stderr": "(some is not a valid attribute name: .gitattributes:1\nHEAD is now at 796feec Implement HW3 shared agent runtime and preserve measured submission evidence\n"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-775dd74e99",
+      "exit_code": 0,
+      "elapsed_s": 0.031,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\uv-tool\\bin\\uv.exe",
+        "sync",
+        "--project",
+        "hw3",
+        "--locked"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-775dd74e99",
+      "exit_code": 0,
+      "elapsed_s": 0.766,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.15 interpreter at: C:\\PROJECTS\\r_d_course_DM_assistant\\.tools\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe\nCreating virtual environment at: hw3\\.venv\nResolved 31 packages in 0.81ms\nInstalled 30 packages in 557ms\n + annotated-types==0.8.0\n + anyio==4.16.0\n + attrs==26.1.0\n + certifi==2026.11.20\n + cffi==2.1.1\n + click==8.5.1\n + cryptography==51.0.1\n + h11==0.16.0\n + httpcore==1.0.9\n + httpx==0.29.0\n + httpx-sse==0.4.3\n + idna==3.21\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + mcp==1.26.0\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydantic-settings==2.16.4\n + pyjwt==2.15.1\n + python-dotenv==1.2.4\n + python-multipart==0.0.34\n + pywin32==312\n + referencing==0.37.0\n + rpds-py==2026.9.1\n + sse-starlette==3.7.1\n + starlette==1.10.0\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + uvicorn==0.55.0\n"
+    },
+    {
+      "argv": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\uv-tool\\bin\\uv.exe",
+        "sync",
+        "--project",
+        "hw2",
+        "--locked"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-775dd74e99",
+      "exit_code": 0,
+      "elapsed_s": 1.812,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.15 interpreter at: C:\\PROJECTS\\r_d_course_DM_assistant\\.tools\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe\nCreating virtual environment at: hw2\\.venv\nResolved 44 packages in 0.96ms\nInstalled 42 packages in 1.51s\n + annotated-types==0.8.0\n + anyio==4.16.0\n + beautifulsoup4==4.15.0\n + certifi==2026.11.20\n + click==8.5.1\n + colorama==0.4.6\n + filelock==4.3.1\n + flatbuffers==25.12.19\n + fsspec==2026.9.0\n + grpcio==1.85.4\n + h11==0.16.0\n + h2==4.4.1\n + hf-xet==1.8.0\n + hpack==4.2.0\n + httpcore==1.0.9\n + httpcore2==2.16.2\n + httpx==0.28.1\n + httpx2==2.16.2\n + huggingface-hub==2.4.0\n + hyperframe==6.1.0\n + idna==3.20\n + jiter==0.19.0\n + numpy==2.5.5\n + onnxruntime==1.32.0\n + openai==3.60.0\n + packaging==26.4\n + portalocker==4.4.2\n + protobuf==7.36.2\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pymupdf==1.26.7\n + python-dotenv==1.2.4\n + pyyaml==6.0.4\n + qdrant-client==1.20.0\n + sniffio==1.3.1\n + soupsieve==4.1.3\n + tokenizers==0.23.3\n + tqdm==4.70.1\n + truststore==0.10.5\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + urllib3==2.8.0\n"
+    }
+  ],
+  "cache_files": {
+    "data/hw2/models/dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88/model.onnx": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+    "data/hw2/models/1427fd652930e4ba29e8149678df786c240d8825/onnx/model_qint8_avx512_vnni.onnx": "1825907d6c1a9001ff78124780bbde20a614a8c3df3b63409cf3c72c6fe5c8b4",
+    "data/hw2/models/1427fd652930e4ba29e8149678df786c240d8825/tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+    "data/hw2/tokenizer/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "data/hw2/tokenizer/sentence_bert_config.json": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529"
+  },
+  "budget_before": {
+    "authorized_usd": 1.0,
+    "measured_usd": 0.23979375,
+    "unknown_reserved_usd": 0.0198144,
+    "remaining_safe_usd": 0.74039185,
+    "dispatched_or_reserved_calls": 747
+  },
+  "status": "blocked_or_failed",
+  "error_type": "FileNotFoundError",
+  "budget_after": {
+    "authorized_usd": 1.0,
+    "measured_usd": 0.23979375,
+    "unknown_reserved_usd": 0.0198144,
+    "remaining_safe_usd": 0.74039185,
+    "dispatched_or_reserved_calls": 747
+  }
+}

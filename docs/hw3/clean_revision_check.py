@@ -44,7 +44,8 @@ def main(args):
         cached.update({'data/hw2/tokenizer/'+p:h for p,h in lock['sha256'].items()})
         for line in (ROOT/'data/hw2/manifest.jsonl').read_text(encoding='utf8').splitlines():
             row=json.loads(line)
-            if not (checkout/row['locator']).exists(): cached[row['locator']]=row['raw_sha256']
+            if not (checkout/row['locator']).exists() and (ROOT/row['locator']).is_file():
+                cached[row['locator']]=row['raw_sha256']
         for name,digest in cached.items():
             source,target=ROOT/name,checkout/name
             if sha(source)!=digest: raise RuntimeError('SOURCE_CACHE_HASH')

@@ -1,0 +1,630 @@
+{
+  "revision": "796feece73dbcacccf469362a0e4f7a9451a6718",
+  "checkout": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+  "mode": "committed_revision_warm_cache",
+  "cold_os_setup": false,
+  "indexes_copied": false,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system",
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system",
+      "exit_code": 0,
+      "elapsed_s": 0.078,
+      "stdout": "",
+      "stderr": "Cloning into 'C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803'...\ndone.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "796feece73dbcacccf469362a0e4f7a9451a6718"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 4.813,
+      "stdout": "",
+      "stderr": "(some is not a valid attribute name: .gitattributes:1\nHEAD is now at 796feec Implement HW3 shared agent runtime and preserve measured submission evidence\n"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 0.031,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\uv-tool\\bin\\uv.exe",
+        "sync",
+        "--project",
+        "hw3",
+        "--locked"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 0.469,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.15 interpreter at: C:\\PROJECTS\\r_d_course_DM_assistant\\.tools\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe\nCreating virtual environment at: hw3\\.venv\nResolved 31 packages in 0.79ms\nInstalled 30 packages in 413ms\n + annotated-types==0.8.0\n + anyio==4.16.0\n + attrs==26.1.0\n + certifi==2026.11.20\n + cffi==2.1.1\n + click==8.5.1\n + cryptography==51.0.1\n + h11==0.16.0\n + httpcore==1.0.9\n + httpx==0.29.0\n + httpx-sse==0.4.3\n + idna==3.21\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + mcp==1.26.0\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydantic-settings==2.16.4\n + pyjwt==2.15.1\n + python-dotenv==1.2.4\n + python-multipart==0.0.34\n + pywin32==312\n + referencing==0.37.0\n + rpds-py==2026.9.1\n + sse-starlette==3.7.1\n + starlette==1.10.0\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + uvicorn==0.55.0\n"
+    },
+    {
+      "argv": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\uv-tool\\bin\\uv.exe",
+        "sync",
+        "--project",
+        "hw2",
+        "--locked"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 1.765,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.15 interpreter at: C:\\PROJECTS\\r_d_course_DM_assistant\\.tools\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe\nCreating virtual environment at: hw2\\.venv\nResolved 44 packages in 0.90ms\nInstalled 42 packages in 1.69s\n + annotated-types==0.8.0\n + anyio==4.16.0\n + beautifulsoup4==4.15.0\n + certifi==2026.11.20\n + click==8.5.1\n + colorama==0.4.6\n + filelock==4.3.1\n + flatbuffers==25.12.19\n + fsspec==2026.9.0\n + grpcio==1.85.4\n + h11==0.16.0\n + h2==4.4.1\n + hf-xet==1.8.0\n + hpack==4.2.0\n + httpcore==1.0.9\n + httpcore2==2.16.2\n + httpx==0.28.1\n + httpx2==2.16.2\n + huggingface-hub==2.4.0\n + hyperframe==6.1.0\n + idna==3.20\n + jiter==0.19.0\n + numpy==2.5.5\n + onnxruntime==1.32.0\n + openai==3.60.0\n + packaging==26.4\n + portalocker==4.4.2\n + protobuf==7.36.2\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pymupdf==1.26.7\n + python-dotenv==1.2.4\n + pyyaml==6.0.4\n + qdrant-client==1.20.0\n + sniffio==1.3.1\n + soupsieve==4.1.3\n + tokenizers==0.23.3\n + tqdm==4.70.1\n + truststore==0.10.5\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + urllib3==2.8.0\n"
+    },
+    {
+      "argv": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\uv-tool\\bin\\uv.exe",
+        "run",
+        "--project",
+        "hw2",
+        "--locked",
+        "python",
+        "-m",
+        "evals.hw2.ci",
+        "prepare"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 221.031,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\uv-tool\\bin\\uv.exe",
+        "run",
+        "--project",
+        "hw3",
+        "--locked",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "hw3/tests",
+        "-q"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 18.14,
+      "stdout": "",
+      "stderr": "Executing <Task pending name='Task-50' coro=<DisconnectProcessTests.test_actual_disconnect_restart_reconciles_original_operation() running at C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803\\hw3\\tests\\test_failure_boundary.py:249> cb=[_run_until_complete_cb() at C:\\PROJECTS\\r_d_course_DM_assistant\\.tools\\python\\cpython-3.12.15-windows-x86_64-none\\Lib\\asyncio\\base_events.py:181] created at C:\\PROJECTS\\r_d_course_DM_assistant\\.tools\\python\\cpython-3.12.15-windows-x86_64-none\\Lib\\asyncio\\runners.py:100> took 0.110 seconds\n----------------------------------------------------------------------\nRan 153 tests in 14.759s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\uv-tool\\bin\\uv.exe",
+        "run",
+        "--project",
+        "hw3",
+        "--locked",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evals/hw3/tests",
+        "-q"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 31.219,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 46 tests in 30.508s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\uv-tool\\bin\\uv.exe",
+        "run",
+        "--project",
+        "hw3",
+        "--locked",
+        "python",
+        "-m",
+        "hw3",
+        "demo"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 13.25,
+      "stdout": "HW3: shared runtime; native HW2/overlay + actual stdio MCP; writes require explicit terminal approval.\nSynthetic campaign A; one initial fixture row; no default approval.\nКвадратна позначка біля запису в журналі Нелл Вей означає вантаж; коло позначає пасажира. Це зазначено в розділі \"The second-bell crossing\".\nResponse ID: 828df2cc755442a9ba8b5fa443ce1515; stop: final\n{\"document_id\": \"dm_redwater_nell_vey\", \"locator\": {\"source_type\": \"html\", \"source_path\": \"data/hw2/html/redwater-nell-vey.html\", \"pages\": [], \"sections\": [{\"section\": \"The second-bell crossing\", \"anchor\": \"second-bell-crossing\"}, {\"section\": \"The second-bell crossing\", \"anchor\": \"second-bell-crossing\"}]}}\n{\"document_id\": \"dm_redwater_nell_vey\", \"locator\": {\"source_type\": \"html\", \"source_path\": \"data/hw2/html/redwater-nell-vey.html\", \"pages\": [], \"sections\": [{\"section\": \"What Nell will say aloud\", \"anchor\": \"earning-nells-trust\"}, {\"section\": \"What Nell will say aloud\", \"anchor\": \"earning-nells-trust\"}, {\"section\": \"What Nell will say aloud\", \"anchor\": \"earning-nells-trust\"}]}}\nSanitized trace: C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803\\hw3\\runtime\\demo\\a171f3cc0cad4968bb44a6210cc3854d.json\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\runtime\\clean-submission-1989756803",
+      "exit_code": 0,
+      "elapsed_s": 0.031,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "cache_files": {
+    "data/hw2/models/dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88/model.onnx": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+    "data/hw2/models/1427fd652930e4ba29e8149678df786c240d8825/onnx/model_qint8_avx512_vnni.onnx": "1825907d6c1a9001ff78124780bbde20a614a8c3df3b63409cf3c72c6fe5c8b4",
+    "data/hw2/models/1427fd652930e4ba29e8149678df786c240d8825/tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+    "data/hw2/tokenizer/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "data/hw2/tokenizer/sentence_bert_config.json": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529"
+  },
+  "budget_before": {
+    "authorized_usd": 1.0,
+    "measured_usd": 0.23979375,
+    "unknown_reserved_usd": 0.0198144,
+    "remaining_safe_usd": 0.74039185,
+    "dispatched_or_reserved_calls": 747
+  },
+  "prepared": {
+    "index_id": "9bc57fcd186681ed38f61639c66d63e7a501c67451606c77860560c8ac000ff4",
+    "profile": {
+      "model": "qwen2.5:3b",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_image": "ollama/ollama@sha256:b2f0122c476bc9fe7ce679d8bb4bd555351e25e2554eefb156f61cb0a89cf429",
+      "ollama_version": "0.40.13"
+    },
+    "validation": {
+      "answerability": {
+        "answerable": 15,
+        "unanswerable": 5
+      },
+      "blockers": [],
+      "calibration_status": "human_review_complete_machine_v1_completed_with_eval_errors",
+      "categories": {
+        "no_answer": 4,
+        "ordinary": 12,
+        "trap": 4
+      },
+      "duplicate_questions": 0,
+      "pending_review_ids": [],
+      "proposed_record_hashes": {
+        "ans01": "6e4ce022b51ecaeb1ba20d5dcc42682f81e19396c379ea28fcbe6f947b63afa3",
+        "ans02": "3a7040f55a2d1880f4b2359de6f88781665ffa5f6beb0bd97bed502b10f8730e",
+        "ans03": "97838a258c7fc0effafa82fc00210023dd363b5cbfcbc0737492047ab821d787",
+        "ans04": "713e79222a5b4804a88b1d6895caa767fe19ba002d41cceb42357f75c273d421",
+        "ans05": "bcfbd674b0d5721df664f87ce57df02ed926e57e21287e9ab608c6846020f47e",
+        "ans06": "03c1f86ad381d7c055c679c10bd2de7a2ad3c166f79d48706443fc6b73635924",
+        "ans07": "35e15e74eaa2d6d142953510cff26f0f356c2707e4c957bf45ac1735d977e2ce",
+        "ans08": "6aa927be2e7605bac7585744d9084542086527b518b39c21398d9f5702ea5b3f",
+        "ans09": "776613b0292eb832b61ef0977b699571f4d0493385062993729bb740f6cbac11",
+        "ans10": "5f795719affc9f3fbed9010342357ab590d3c4accdcd151d678ee1ac98fcd86a",
+        "ans11": "dc816e0e998139dceeab16b05cc20afbe98bdec5790d432b87b89d79e05c1cdd",
+        "ans12": "9fd20248a9fbf39abd2f84620b35d8f79a7914c558adfaad00c327da74126ddf",
+        "ans13": "383c2c6b63b214846ab643304e7da42b17f352db502a48c1f9a1f16f50e3918c",
+        "ans14": "f271dc433383a2d1e8a45a6c49f9dad13911505b8d04dff1adc539a3c2122d4e",
+        "ans15": "c840f9b42b8ee056cdf6931d4210fdd41ba64a4d7a90e6a06656c3d10f8cc403",
+        "ans16": "585a35a9ca5302a0f86a7645bc3c2aaad65f7192a38b4bf13ded78abdd08b76a",
+        "ans17": "c260de738a06a964462f4a7326f577b06083a8a431121c6d06332ca154045e46",
+        "ans18": "c3fddb790ca3a3899a7ee5df9a84e2f026a4d4b0b4816a879fb9715b06d22783",
+        "ans19": "d2654ca8672f98e49e9e3fa252e71df1ba101f438e99a7c42a93386595c82a5b",
+        "ans20": "7b4353021b164f2737230aab74cd6361f9afb2ad2bfc12c78e788bdb1c9b8c5b"
+      },
+      "questions": 20,
+      "resolved_frozen_questions": 20,
+      "semantic_duplicate_review": "pending human review; exact normalized questions and identical development spans checked",
+      "staged_questions": [],
+      "status": "ready"
+    }
+  },
+  "demo": {
+    "mode": "shared_runtime_demo",
+    "model": {
+      "provider": "openai",
+      "tag": "gpt-4o-mini-2024-07-18",
+      "digest": null,
+      "snapshot": "gpt-4o-mini-2024-07-18"
+    },
+    "responses": [
+      {
+        "status": "answer",
+        "answer": "Квадратна позначка біля запису в журналі Нелл Вей означає вантаж; коло позначає пасажира. Це зазначено в розділі \"The second-bell crossing\".",
+        "citations": [
+          {
+            "evidence_id": "published:chunk_c347c9b872119b746e2e133b",
+            "kind": "published_hw2",
+            "scope": "A",
+            "document_id": "dm_redwater_nell_vey",
+            "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+            "locator": {
+              "source_type": "html",
+              "source_path": "data/hw2/html/redwater-nell-vey.html",
+              "pages": [],
+              "sections": [
+                {
+                  "section": "The second-bell crossing",
+                  "anchor": "second-bell-crossing"
+                },
+                {
+                  "section": "The second-bell crossing",
+                  "anchor": "second-bell-crossing"
+                }
+              ]
+            },
+            "spans": [
+              "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage."
+            ],
+            "edition": "1.0"
+          },
+          {
+            "evidence_id": "published:chunk_1228c01f55eba88ed3110d58",
+            "kind": "published_hw2",
+            "scope": "A",
+            "document_id": "dm_redwater_nell_vey",
+            "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+            "locator": {
+              "source_type": "html",
+              "source_path": "data/hw2/html/redwater-nell-vey.html",
+              "pages": [],
+              "sections": [
+                {
+                  "section": "What Nell will say aloud",
+                  "anchor": "earning-nells-trust"
+                },
+                {
+                  "section": "What Nell will say aloud",
+                  "anchor": "earning-nells-trust"
+                },
+                {
+                  "section": "What Nell will say aloud",
+                  "anchor": "earning-nells-trust"
+                }
+              ]
+            },
+            "spans": [
+              "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them to the public freight slips; the inquiry can continue either way."
+            ],
+            "edition": "1.0"
+          }
+        ],
+        "response_id": "828df2cc755442a9ba8b5fa443ce1515",
+        "stop_reason": "final",
+        "seen": [
+          {
+            "evidence_id": "notebook:A:dddddddddddddddddddddddddddddddd",
+            "document_id": "notebook:A:dddddddddddddddddddddddddddddddd",
+            "scope": "A",
+            "kind": "private_notebook",
+            "locator": {
+              "anchor": "dddddddddddddddddddddddddddddddd"
+            },
+            "spans_sha256": "c9f81bdae223bec77554a01dff06ec31572a84386936b5ae6a6048fda54880f9",
+            "redaction": "synthetic notebook body omitted; original fixture is versioned separately"
+          },
+          {
+            "evidence_id": "published:chunk_c347c9b872119b746e2e133b",
+            "kind": "published_hw2",
+            "scope": "A",
+            "document_id": "dm_redwater_nell_vey",
+            "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+            "locator": {
+              "source_type": "html",
+              "source_path": "data/hw2/html/redwater-nell-vey.html",
+              "pages": [],
+              "sections": [
+                {
+                  "section": "The second-bell crossing",
+                  "anchor": "second-bell-crossing"
+                },
+                {
+                  "section": "The second-bell crossing",
+                  "anchor": "second-bell-crossing"
+                }
+              ]
+            },
+            "spans": [
+              "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage."
+            ],
+            "edition": "1.0"
+          },
+          {
+            "evidence_id": "published:chunk_1228c01f55eba88ed3110d58",
+            "kind": "published_hw2",
+            "scope": "A",
+            "document_id": "dm_redwater_nell_vey",
+            "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+            "locator": {
+              "source_type": "html",
+              "source_path": "data/hw2/html/redwater-nell-vey.html",
+              "pages": [],
+              "sections": [
+                {
+                  "section": "What Nell will say aloud",
+                  "anchor": "earning-nells-trust"
+                },
+                {
+                  "section": "What Nell will say aloud",
+                  "anchor": "earning-nells-trust"
+                },
+                {
+                  "section": "What Nell will say aloud",
+                  "anchor": "earning-nells-trust"
+                }
+              ]
+            },
+            "spans": [
+              "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them to the public freight slips; the inquiry can continue either way."
+            ],
+            "edition": "1.0"
+          },
+          {
+            "evidence_id": "published:chunk_865209ac60e8f23f04e33458",
+            "kind": "published_hw2",
+            "scope": "A",
+            "document_id": "dm_redwater_nell_vey",
+            "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+            "locator": {
+              "source_type": "html",
+              "source_path": "data/hw2/html/redwater-nell-vey.html",
+              "pages": [],
+              "sections": [
+                {
+                  "section": "Nell Vey, the Ferry Tally Clerk",
+                  "anchor": "note-title"
+                },
+                {
+                  "section": "Nell Vey, the Ferry Tally Clerk",
+                  "anchor": "note-title"
+                }
+              ]
+            },
+            "spans": [
+              "Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026"
+            ],
+            "edition": "1.0"
+          },
+          {
+            "evidence_id": "published:chunk_194d8536fff494c9dffde280",
+            "kind": "published_hw2",
+            "scope": "A",
+            "document_id": "dm_redwater_nell_vey",
+            "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+            "locator": {
+              "source_type": "html",
+              "source_path": "data/hw2/html/redwater-nell-vey.html",
+              "pages": [],
+              "sections": [
+                {
+                  "section": "Meeting Nell at the west landing",
+                  "anchor": "meeting-nell"
+                },
+                {
+                  "section": "Meeting Nell at the west landing",
+                  "anchor": "meeting-nell"
+                },
+                {
+                  "section": "Meeting Nell at the west landing",
+                  "anchor": "meeting-nell"
+                },
+                {
+                  "section": "Meeting Nell at the west landing",
+                  "anchor": "meeting-nell"
+                }
+              ]
+            },
+            "spans": [
+              "Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold teacup.\n\n“Oh, I remember that crossing. Now, are you asking how many fares I took, or how many boots got wet?”\n\nPlay Nell as exact about her work and loose about everything else. She calls the cooper “the barrel fellow” even when he is standing right there."
+            ],
+            "edition": "1.0"
+          },
+          {
+            "evidence_id": "published:chunk_93887f70655e0cc2bc5ec9ad",
+            "kind": "published_hw2",
+            "scope": "A",
+            "document_id": "trilemma_31",
+            "title": "Veil of the Once-Queen",
+            "locator": {
+              "source_type": "pdf",
+              "source_path": "data/hw2/downloads/trilemma_31.pdf",
+              "pages": [
+                1
+              ],
+              "sections": [
+                {
+                  "section": "VEIL OF THE ONCE-QUEEN",
+                  "anchor": null
+                }
+              ]
+            },
+            "spans": [
+              "VEIL OF THE ONCE-QUEEN"
+            ],
+            "edition": "1.01"
+          }
+        ],
+        "complete_rules": [],
+        "campaign": "A",
+        "memory_before": {
+          "summary": {
+            "current_adventure": "Murder in Redwater",
+            "preferences": {}
+          },
+          "recent_count": 0
+        },
+        "attempts": 2,
+        "receipts": []
+      }
+    ],
+    "events": [
+      {
+        "event": "response_start"
+      },
+      {
+        "event": "mcp_stdio_discovery",
+        "tools": [
+          "get_session_note",
+          "save_session_note"
+        ]
+      },
+      {
+        "event": "model_turn",
+        "turn": 1,
+        "tokens_or_estimate": 3051,
+        "usage_label": "provider_measured",
+        "model": {
+          "provider": "openai",
+          "tag": "gpt-4o-mini-2024-07-18",
+          "digest": null,
+          "snapshot": "gpt-4o-mini-2024-07-18"
+        }
+      },
+      {
+        "event": "requested",
+        "tool": "get_session_note",
+        "call_id": "723ddea33fca4ab38330e57bb23a315b",
+        "query": null,
+        "filter_fields": []
+      },
+      {
+        "event": "mcp_stdio_result",
+        "tool": "get_session_note",
+        "status": "ok"
+      },
+      {
+        "event": "model_turn",
+        "turn": 2,
+        "tokens_or_estimate": 6316,
+        "usage_label": "provider_measured",
+        "model": {
+          "provider": "openai",
+          "tag": "gpt-4o-mini-2024-07-18",
+          "digest": null,
+          "snapshot": "gpt-4o-mini-2024-07-18"
+        }
+      },
+      {
+        "event": "requested",
+        "tool": "search_adventure",
+        "call_id": "bf0c938ae7274cc082b20124e687b491",
+        "filter_fields": [],
+        "query_sha256": "c0f58f0bd18a3ff0d31fb3223a06b67cd1d39199c159d47b276781cad7b4c3b0"
+      },
+      {
+        "event": "model_turn",
+        "turn": 3,
+        "tokens_or_estimate": 10848,
+        "usage_label": "provider_measured",
+        "model": {
+          "provider": "openai",
+          "tag": "gpt-4o-mini-2024-07-18",
+          "digest": null,
+          "snapshot": "gpt-4o-mini-2024-07-18"
+        }
+      },
+      {
+        "event": "final_validation",
+        "code": "FINAL_STATUS",
+        "turn": 3
+      },
+      {
+        "event": "model_turn",
+        "turn": 4,
+        "tokens_or_estimate": 14490,
+        "usage_label": "provider_measured",
+        "model": {
+          "provider": "openai",
+          "tag": "gpt-4o-mini-2024-07-18",
+          "digest": null,
+          "snapshot": "gpt-4o-mini-2024-07-18"
+        }
+      },
+      {
+        "run_id": "892b0367ee50434386460fc3b04a0944",
+        "correlation_id": "f40b1c953c47478599a6878662b7eb70",
+        "operation_id": null,
+        "event": "attempt",
+        "attempt_id": "c4b86e9c96ba44b0b9fb5b8788128448",
+        "attempt_count": 1,
+        "tool": "get_session_note"
+      },
+      {
+        "run_id": "892b0367ee50434386460fc3b04a0944",
+        "correlation_id": "f40b1c953c47478599a6878662b7eb70",
+        "operation_id": null,
+        "event": "attempt_result",
+        "attempt_id": "c4b86e9c96ba44b0b9fb5b8788128448",
+        "error_category": null,
+        "outcome": "validated"
+      },
+      {
+        "run_id": "892b0367ee50434386460fc3b04a0944",
+        "correlation_id": "f40b1c953c47478599a6878662b7eb70",
+        "operation_id": null,
+        "event": "final",
+        "attempt_count": 1,
+        "error_category": null,
+        "final_outcome": "succeeded",
+        "stop_reason": null,
+        "elapsed_s": 0.578
+      },
+      {
+        "run_id": "892b0367ee50434386460fc3b04a0944",
+        "correlation_id": "1613eea58ef84caeb4af2579cb965f23",
+        "operation_id": null,
+        "event": "attempt",
+        "attempt_id": "1d07c6ebad944631a3bf4b48aab10f75",
+        "attempt_count": 1,
+        "tool": "search_adventure"
+      },
+      {
+        "run_id": "892b0367ee50434386460fc3b04a0944",
+        "correlation_id": "1613eea58ef84caeb4af2579cb965f23",
+        "operation_id": null,
+        "event": "attempt_result",
+        "attempt_id": "1d07c6ebad944631a3bf4b48aab10f75",
+        "error_category": null,
+        "outcome": "validated"
+      },
+      {
+        "run_id": "892b0367ee50434386460fc3b04a0944",
+        "correlation_id": "1613eea58ef84caeb4af2579cb965f23",
+        "operation_id": null,
+        "event": "final",
+        "attempt_count": 1,
+        "error_category": null,
+        "final_outcome": "succeeded",
+        "stop_reason": null,
+        "elapsed_s": 2.922
+      },
+      {
+        "event": "stop",
+        "response_id": "828df2cc755442a9ba8b5fa443ce1515",
+        "stop_reason": "final",
+        "attempt_count": 2
+      }
+    ],
+    "sanitized": true,
+    "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+  },
+  "final_status": "",
+  "status": "passed",
+  "budget_after": {
+    "authorized_usd": 1.0,
+    "measured_usd": 0.24158835,
+    "unknown_reserved_usd": 0.0198144,
+    "remaining_safe_usd": 0.73859725,
+    "dispatched_or_reserved_calls": 751
+  }
+}

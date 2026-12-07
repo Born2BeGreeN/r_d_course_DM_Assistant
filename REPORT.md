@@ -109,6 +109,18 @@ Shared budget ledger snapshot на кінець full-suite: `{"authorized_usd": 
 | guide-17-steps: bounded recovery or typed terminal outcome per gold | PASS (v1) | PASS | PASS | Shared runtime; [first](evals/hw3/runs/20261207T205658Z_paid_01603b72/guide-17-steps.trace.json), [final](evals/hw3/runs/20261207T212852Z_paid_db051c12/guide-17-steps.trace.json) |
 | guide-17-deadline: bounded recovery or typed terminal outcome per gold | PASS (v1) | PASS | PASS | Shared runtime; [first](evals/hw3/runs/20261207T205658Z_paid_01603b72/guide-17-deadline.trace.json), [final](evals/hw3/runs/20261207T212852Z_paid_db051c12/guide-17-deadline.trace.json) |
 
+## Перевірка submission revision
+
+Commit `796feece73dbcacccf469362a0e4f7a9451a6718` перевірено в окремій clean checkout:
+locked setup обох середовищ, новий HW2 index, 153 HW3 + 46 evaluator tests та exact-command
+`uv run --project hw3 --locked python -m hw3 demo` — exit 0. Demo використав явно вибраний
+OpenAI profile, справжні stdio MCP read і native retrieval. [Команди, stdout, trace і budget](docs/hw3/evidence/shared_clean_revision_retry_20261207.json).
+Це warm-cache setup; холодну ОС не перевірено. [Перша невдала спроба helper](docs/hw3/evidence/shared_clean_revision_20261207.json)
+збережена окремо. Після demo measured cumulative API cost $0.24158835, unknown reserved
+$0.0198144, safe remaining $0.73859725 у спільному ліміті $1; hardware cost unknown.
+Наступний docs/evidence commit не змінює перевірений runtime. Full-suite working-tree snapshots
+та їхні відмінності від code commit документовані окремо; clean demo не є повторним full-suite.
+
 ## Reproducibility та межі
 
 ```powershell

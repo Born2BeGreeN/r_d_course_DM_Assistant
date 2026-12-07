@@ -1,0 +1,20 @@
+{
+  "bootstrap": {
+    "status": "bootstrap_valid",
+    "task_count": 18,
+    "agent_evaluations_run": 0,
+    "model_calls": 0,
+    "inherited_files_verified": 20
+  },
+  "local_links_checked": 232,
+  "broken_links": [],
+  "forbidden_submission_files": [],
+  "hw3_file_count": 4805,
+  "locks": {
+    "uv.lock": "2259f932e8ac29b5f794a4eb0f4013a9f6807fb5cfeb4867a7ba7fa79f5c649c",
+    "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+    "hw3/uv.lock": "e95d87717b2e08ea8f4d291b7bf449884e2f204ea56c5c7e1cf22059c306ce38"
+  },
+  "human_journal_sha256": "0ce8440ca50225582b46cf82be465ae0f69f0894db561cd2d51617b1e3038ec6",
+  "provider_report_archive_sha256": "1cfb4026c78fcbc52cc5462cf8ce784976bfa4c3149f0af362fe2333e831b86a"
+}

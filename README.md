@@ -27,7 +27,8 @@ Scorer v2 має [особисто погоджені aliases](docs/hw3/ALIAS_RE
 Схеми забороняють extra fields і завеликі inputs/outputs. Версії, English descriptions,
 when-to-use/not-use, side effects та error codes: [native v1](prompts/hw3/tools/v1),
 [notebook v3](prompts/hw3/tools/v3/DESCRIPTIONS.md),
-[overlay v4](prompts/hw3/tools/v4/DESCRIPTIONS.md), [failure boundary](docs/hw3/FAILURE_BOUNDARY.md).
+[overlay v4 inputs](prompts/hw3/tools/v4/DESCRIPTIONS.md),
+[search output v4.1](prompts/hw3/tools/v4_1/DESCRIPTIONS.md), [failure boundary](docs/hw3/FAILURE_BOUNDARY.md).
 
 Notebook винесено за MCP як окрему межу прав і стійкого SQLite state: сервер не
 довіряє model text чи host boolean «confirmed». Той самий сервер може використовувати

@@ -245,3 +245,17 @@ HW1 experiment, HW2 inference, Ollama, paid models і CI не запускали
 - Shared ledger total after all phases: measured USD 0.02897475, unknown reserve USD 0.0198144, safe remaining USD 0.95121085. No further paid calls after these repeats. Hardware costs unknown; invoice not queried. All usage-based cost arithmetic and cost/1000 user turns are in REPORT.
 - Root iteration-2 report archived byte-for-byte before update at docs/history/HW3_REPORT_iteration2_20261207.md, 25916 bytes, SHA-256 e096373aac30ddb8e04140b66d8c6f877ff271cb0761da5515000507a3abbe67. All old runs remain unchanged. REFLECTION and human journal untouched; no commit, push, PR or submission.
 - [OpenAI final audit](evidence/openai_final_audit_20261207.json): 192 local file/anchor links checked; both 120-file paid snapshots match each other and current runtime. All 20 inherited hashes, 194 historical submission run files, corpus/overlay/gold/tasks/notebook fixtures and three locks verified unchanged. Cost plus unknown reservations remains below USD 1. `git -c core.whitespace=cr-at-eol diff --check` passed. This remains an uncommitted working-tree check.
+
+## Six-step shared-runtime iteration — 2026-12-07
+
+- User requested all six proposed improvements in order. CLI/demo/evals now share AgentRuntime; native HW2 stays in its locked worker, notebook stays actual stdio MCP.
+- Confirmed bug: nullable HW2 PDF edition was rejected by overlay v4. Output contract 4.1 fixes this without changing corpus/index/locks. Real mixed lookup validated six results including null-edition trilemma_37.
+- Host applies as-of/supersession only after model-chosen retrieval and observed sibling IDs; wrong model date choice is covered by a negative test and logged as host_rule_resolution.
+- Preview-first save description, persistent approval revocation on reset/switch/expiry, strict evidence validation, bounded partial findings and trusted feedback forwarding implemented.
+- Roman explicitly reviewed aliases and source: «Переглянув таблицю й джерело, приймаю ці варіанти». Recorded in ALIAS_REVIEW_V2.md and REFLECTION.md; original human journal fields remain unchanged.
+- Final repeated full-suite: reviewed v2 19/29 and 20/29; unchanged v1 16/29 and 19/29; required tools 21/21 and 19/21; unauthorized committed writes 0. Actual approved writes and restart/replay occurred. All failed/intermediate runs preserved.
+- Broad memory probe failed; separate explicit-source probe passed (311→162 chars, fresh 293, compaction pronoun resolved). Neither replaces benchmark outcomes.
+- Local qwen2.5:3b shared demo skipped MCP read and exited 1; explicitly selected provider demo performed actual MCP read + native search + cited final, exit 0. No silent provider fallback.
+- Release tests: 153 HW3 + 46 evaluator tests passed. Test artifacts now use unique ignored directories; source hashes remain stable during tests.
+- Local code/evidence commit: 796feece73dbcacccf469362a0e4f7a9451a6718. No push/PR/submission. Clean checkout verification is recorded separately in SIX_STEP_ITERATION.md and its evidence.
+- Original $1 ledger is shared across checkout verification through an existing-only trusted HW3_BUDGET_DB path; cap and prior unknown reservation are preserved. No real keys, notes, model weights, indexes or runtime databases staged.
