@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "system": "This is a minimal tool protocol test. Call get_probe_value once with key alpha. After the tool response, reply exactly: Код: followed by the returned value. Do not guess the value. Do not call any other tool.",
+  "user": "Get the probe value for alpha using the tool, then report it.",
+  "tool": {
+    "type": "function",
+    "function": {
+      "name": "get_probe_value",
+      "description": "Read a synthetic diagnostic value for key alpha. Use only for this protocol probe. Returns key and value. No files, network, or persistent writes. Reject any other key or extra field.",
+      "parameters": {
+        "type": "object",
+        "properties": {"key": {"const": "alpha"}},
+        "required": ["key"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "result_schema": {
+    "type": "object",
+    "properties": {
+      "key": {"const": "alpha"},
+      "value": {"type": "string", "minLength": 16, "maxLength": 16, "pattern": "^[a-f0-9]{16}$"}
+    },
+    "required": ["key", "value"],
+    "additionalProperties": false
+  }
+}

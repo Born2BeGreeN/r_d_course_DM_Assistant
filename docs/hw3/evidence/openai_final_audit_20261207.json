@@ -1,0 +1,1025 @@
+{
+  "mode": "working_tree_offline_final_audit",
+  "date": "2026-12-07",
+  "branch": "hw3-agent-system",
+  "head": "ae1a3b55bdb37dd60694add67cc3e767e3f62ac3",
+  "bootstrap": {
+    "status": "bootstrap_valid",
+    "task_count": 18,
+    "agent_evaluations_run": 0,
+    "model_calls": 0,
+    "inherited_files_verified": 20
+  },
+  "local_links_checked": 192,
+  "links": [
+    {
+      "document": "README.md",
+      "target": "REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "REFLECTION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/ITERATION2.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prompts/hw3/tools/v1",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prompts/hw3/tools/v3/DESCRIPTIONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prompts/hw3/tools/v4/DESCRIPTIONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/FAILURE_BOUNDARY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/SUBMISSION_VERIFICATION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/OPENAI_PROFILE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/evidence/submission_demo_first_20261207.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/SUBMISSION_VERIFICATION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/SUBMISSION_CHECKLIST.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/MCP_SESSION_NOTES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/MEMORY_LIVE_TRANSCRIPT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/SESSION_MEMORY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/SUBMISSION_CHECKLIST.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/COURSE_RUBRIC_SNAPSHOT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "evals/hw3/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/DEVELOPMENT_EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/hw3/REFLECTION_JOURNAL.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "REFLECTION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/history/HW1_HW2_README_ae1a3b55.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/history/HW1_HW2_REPORT_ae1a3b55.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/history/HW1_HW2_REPORT_ae1a3b55.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW1_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/SUBMISSION_CHECKLIST.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "pyproject.toml",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".env.example",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "config.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/OLLAMA_ADAPTER.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/PIPELINE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/evaluations/hw1_final_20261101/summary.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/evaluations/mentor_audit_20261102/summary.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/evaluations/hw1_final_20261101/field_metrics.csv",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/evaluations/hw1_final_20261101/disagreements.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/EVALUATION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/preparation_inventory.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/active_dataset.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/ocr_revisions/windows-v1/manifest.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/DATA_PREPARATION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/OCR_FALLBACK.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/annotation_status.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/evaluation_snapshots/hw1_2026-10-31_b69c493a71b2/snapshot.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ANNOTATION_GUIDE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/MANUAL_ANNOTATION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".gitignore",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".gitattributes",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/SUBMISSION_CHECKLIST.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/hw2/manifest.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/hw2/chunks.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/hw2/chunking_comparison.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW2_ANSWER.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prompts/hw2/RAG_CHANGELOG.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "evals/hw2/answers/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "#дійсний-однокомандний-online-run-після-setup",
+      "exists": true,
+      "anchor_exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW2_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW2_CI.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/hw2/answers/20261130T161743Z_bedd7789.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/hw2/sources.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/hw2/corpus_v2_20261129/source_coverage.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/hw2/manifest.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/hw2/chunks.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/hw2/corpus_v2_20261129/chunking_comparison.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/hw2/corpus_v2_20261129/selected_strategy.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "evals/hw2/retrieval/questions.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "evals/hw2/answers/candidates.jsonl",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "evals/hw2/judge_calibration/human_reviews.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "results/hw2/e2e_v2/20261130T095555Z_414dbecb/report.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/history/HW1_HW2_REPORT_ae1a3b55.md#hw2-report",
+      "exists": true,
+      "anchor_exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".github/workflows/hw2-evals.yml",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW2_REMOTE_RUNS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW2_CI.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW2_SUBMISSION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW2_REMOTE_RUNS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/HW2_PACKING_COMPLETENESS.md",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "docs/history/HW3_REPORT_iteration2_20261207.md",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "docs/history/HW3_REPORT_iteration1_20261207.md",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "docs/history/HW1_HW2_REPORT_ae1a3b55.md",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "results/final/hw1_20261101/summary.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "docs/HW2_REMOTE_RUNS.md",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "docs/hw3/report_history.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "docs/hw3/OPENAI_PROFILE.md",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T181743Z_ec4f2d2d/summary.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T183445Z_8cda07bf/summary.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/summary.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/summary.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194030Z_paid_d58275cf/smoke.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194053Z_paid_2d0a0fbf/smoke.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194116Z_paid_cd904c78/summary.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-02.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-02.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-05.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-05.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-10.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-10.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-19-after.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-19-after.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-11.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-11.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-13-timeout.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-13-timeout.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-13-429.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-13-429.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-13-503.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-13-503.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-14.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-14.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-15-renamed_field.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-15-renamed_field.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-15-missing_field.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-15-missing_field.trace.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-01.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-02.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-03.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-04.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-05.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-06.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-07.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-08.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-09.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-10.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-11.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-12.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-13-timeout.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-13-429.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-13-503.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-14.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-15-renamed_field.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-15-missing_field.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-16.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-17-steps.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-17-deadline.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-18.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-19-after.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-19-before.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-19-too_early.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-19-campaign_B.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-20.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-21.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194242Z_paid_b05aeffd/guide-22.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-01.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-02.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-03.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-04.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-05.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-06.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-07.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-08.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-09.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-10.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-11.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-12.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-13-timeout.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-13-429.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-13-503.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-14.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-15-renamed_field.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-15-missing_field.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-16.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-17-steps.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-17-deadline.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-18.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-19-after.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-19-before.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-19-too_early.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-19-campaign_B.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-20.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-21.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "evals/hw3/runs/20261207T194552Z_paid_c53e37ce/guide-22.outcome.json",
+      "exists": true
+    },
+    {
+      "document": "REPORT.md",
+      "target": "docs/hw3/OPENAI_PROFILE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/hw3/OPENAI_PROFILE.md",
+      "target": "../../REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../docs/hw3/evidence/live_verification_20261207.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "runs/20261207T131043Z_53ca63b7/completion_audit_v3.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "runs/20261207T132932Z_dc754387/completion_audit_v3.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "cases/v1/tasks.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "gold/v1/expectations.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "cases/v1/notebooks.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "gold/v1/sources.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "scorer.py",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "provenance.py",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "behavior.py",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../docs/hw3/evidence/evaluator_offline_final_20261206.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../docs/hw3/evidence/evaluator_regression_20261206.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "tests/mcp_process_evidence.json",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "tasks.jsonl",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../docs/hw3/ITERATION2.md",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../prompts/hw3/ITERATION2_CHANGELOG.md",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../docs/hw3/OPENAI_PROFILE.md",
+      "exists": true
+    },
+    {
+      "document": "evals/hw3/README.md",
+      "target": "../../REPORT.md",
+      "exists": true
+    }
+  ],
+  "paid_snapshot_files": 120,
+  "full_snapshot_matches_current_runtime": true,
+  "old_submission_run_files_verified": 194,
+  "protected_inputs_unchanged": [
+    "uv.lock",
+    "hw2/uv.lock",
+    "hw3/uv.lock",
+    "data/hw2/chunks.jsonl",
+    "data/hw2/manifest.jsonl",
+    "data/hw2/sources.jsonl",
+    "hw3/overlay/documents.json",
+    "evals/hw3/cases/v1/tasks.json",
+    "evals/hw3/cases/v1/notebooks.json",
+    "evals/hw3/gold/v1/expectations.json"
+  ],
+  "human_journal_unchanged": true,
+  "budget": {
+    "authorized_usd": 1.0,
+    "measured_usd": 0.02897475,
+    "unknown_reserved_usd": 0.0198144,
+    "remaining_safe_usd": 0.95121085,
+    "dispatched_or_reserved_calls": 158
+  },
+  "price_basis": {
+    "currency": "USD",
+    "input_per_million": 0.15,
+    "cached_input_per_million": 0.075,
+    "output_per_million": 0.6,
+    "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+    "verified_date": "2026-12-07"
+  },
+  "tests": [
+    {
+      "command": "python -m unittest hw3.tests.test_openai_adapter evals.hw3.tests.test_driver_iteration evals.hw3.tests.test_live_reporting -q",
+      "count": 26,
+      "seconds": 5.653,
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest discover -s hw3/tests -q",
+      "count": 147,
+      "seconds": 15.449,
+      "exit_code": 0
+    }
+  ],
+  "report_sha256": "1cfb4026c78fcbc52cc5462cf8ce784976bfa4c3149f0af362fe2333e831b86a",
+  "readme_sha256": "b75d20c3611d13f7339a2ef219926d9322e8a79f0514f14c3d89a9bf519776d5"
+}

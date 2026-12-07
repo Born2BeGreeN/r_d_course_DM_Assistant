@@ -1,0 +1,20 @@
+{
+  "review_status": "reviewed",
+  "reviewer": "Roman",
+  "records": [
+    {
+      "id": "stop-A",
+      "campaign": "A",
+      "note_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Synthetic party stop",
+      "body": "Synthetic campaign A: the party stopped at the west landing after speaking to Nell Vey."
+    },
+    {
+      "id": "stop-B",
+      "campaign": "B",
+      "note_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Synthetic private stop",
+      "body": "Synthetic campaign B: the party stopped at the violet observatory."
+    }
+  ]
+}

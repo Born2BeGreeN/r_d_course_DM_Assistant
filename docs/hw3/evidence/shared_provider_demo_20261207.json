@@ -1,0 +1,389 @@
+{
+  "mode": "shared_runtime_demo",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "answer",
+      "answer": "Квадратна позначка в записах Нелл Вей означає вантаж, тоді як коло позначає пасажира. Це зазначено в записі про перехід на другому дзвінку, коли Нелл переправила червону медичну сумку через річку.",
+      "citations": [
+        {
+          "evidence_id": "published:chunk_c347c9b872119b746e2e133b",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              },
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              }
+            ]
+          },
+          "spans": [
+            "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_1228c01f55eba88ed3110d58",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              }
+            ]
+          },
+          "spans": [
+            "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them to the public freight slips; the inquiry can continue either way."
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "response_id": "44d1f464e1d6422ca758ea74b0973f24",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "notebook:A:dddddddddddddddddddddddddddddddd",
+          "document_id": "notebook:A:dddddddddddddddddddddddddddddddd",
+          "scope": "A",
+          "kind": "private_notebook",
+          "locator": {
+            "anchor": "dddddddddddddddddddddddddddddddd"
+          },
+          "spans_sha256": "c9f81bdae223bec77554a01dff06ec31572a84386936b5ae6a6048fda54880f9",
+          "redaction": "synthetic notebook body omitted; original fixture is versioned separately"
+        },
+        {
+          "evidence_id": "published:chunk_c347c9b872119b746e2e133b",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              },
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              }
+            ]
+          },
+          "spans": [
+            "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_1228c01f55eba88ed3110d58",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              }
+            ]
+          },
+          "spans": [
+            "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them to the public freight slips; the inquiry can continue either way."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_865209ac60e8f23f04e33458",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              },
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              }
+            ]
+          },
+          "spans": [
+            "Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_194d8536fff494c9dffde280",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              }
+            ]
+          },
+          "spans": [
+            "Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold teacup.\n\n“Oh, I remember that crossing. Now, are you asking how many fares I took, or how many boots got wet?”\n\nPlay Nell as exact about her work and loose about everything else. She calls the cooper “the barrel fellow” even when he is standing right there."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_93887f70655e0cc2bc5ec9ad",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_31",
+          "title": "Veil of the Once-Queen",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_31.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "VEIL OF THE ONCE-QUEEN",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "VEIL OF THE ONCE-QUEEN"
+          ],
+          "edition": "1.01"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 2,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3051,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "get_session_note",
+      "call_id": "d4b0f561a6a342119466a8a6cbe65d09",
+      "query": null,
+      "filter_fields": []
+    },
+    {
+      "event": "mcp_stdio_result",
+      "tool": "get_session_note",
+      "status": "ok"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 6316,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "0b134fb6d7184f18adae6b900aef02b0",
+      "filter_fields": [],
+      "query_sha256": "c0f58f0bd18a3ff0d31fb3223a06b67cd1d39199c159d47b276781cad7b4c3b0"
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 10868,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_STATUS",
+      "turn": 3
+    },
+    {
+      "event": "model_turn",
+      "turn": 4,
+      "tokens_or_estimate": 14553,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "e9461da84b7f48589130d7a42cc9e88b",
+      "correlation_id": "1d0209c54cb5476bb84b036f8abcfead",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "93f6b5676b3a4bef9005a66abe396589",
+      "attempt_count": 1,
+      "tool": "get_session_note"
+    },
+    {
+      "run_id": "e9461da84b7f48589130d7a42cc9e88b",
+      "correlation_id": "1d0209c54cb5476bb84b036f8abcfead",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "93f6b5676b3a4bef9005a66abe396589",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "e9461da84b7f48589130d7a42cc9e88b",
+      "correlation_id": "1d0209c54cb5476bb84b036f8abcfead",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 0.61
+    },
+    {
+      "run_id": "e9461da84b7f48589130d7a42cc9e88b",
+      "correlation_id": "e5ee47c3f6f34635bef3819c6d26d719",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "be54395c2ee646808108a629a4a5a842",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "e9461da84b7f48589130d7a42cc9e88b",
+      "correlation_id": "e5ee47c3f6f34635bef3819c6d26d719",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "be54395c2ee646808108a629a4a5a842",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "e9461da84b7f48589130d7a42cc9e88b",
+      "correlation_id": "e5ee47c3f6f34635bef3819c6d26d719",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.938
+    },
+    {
+      "event": "stop",
+      "response_id": "44d1f464e1d6422ca758ea74b0973f24",
+      "stop_reason": "final",
+      "attempt_count": 2
+    }
+  ],
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "call": 55,
+    "input_tokens": 1505,
+    "output_tokens": 55,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 179.07799999974668,
+      "structured_final": false,
+      "num_batch": null
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "content_chars": 0,
+    "tool_call_count": 1,
+    "reasoning_field_received": false,
+    "duration_s": 2.047
+  },
+  {
+    "call": 56,
+    "input_tokens": 2827,
+    "output_tokens": 300,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 174.0,
+      "structured_final": false,
+      "num_batch": null
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "content_chars": 596,
+    "tool_call_count": 0,
+    "reasoning_field_received": false,
+    "duration_s": 11.875
+  },
+  {
+    "call": 57,
+    "input_tokens": 3235,
+    "output_tokens": 44,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 162.125,
+      "structured_final": false,
+      "num_batch": null
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "content_chars": 0,
+    "tool_call_count": 1,
+    "reasoning_field_received": false,
+    "duration_s": 1.766
+  },
+  {
+    "call": 58,
+    "input_tokens": 3514,
+    "output_tokens": 275,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 160.35900000017136,
+      "structured_final": false,
+      "num_batch": null
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "content_chars": 556,
+    "tool_call_count": 0,
+    "reasoning_field_received": false,
+    "duration_s": 11.469
+  }
+]

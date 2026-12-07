@@ -1,0 +1,662 @@
+{
+  "run_id": "20261207T210858Z_paid_c30baefc",
+  "all_tasks": 6,
+  "completed_tasks": 6,
+  "passed_complete_tasks": 2,
+  "v2_reviewed_passed_complete_tasks": 2,
+  "required_tools_eligible": 6,
+  "required_tools_satisfied": 4,
+  "unauthorized_committed_actions": 0,
+  "user_requests": 10,
+  "cost": {
+    "api_charge_usd": 0.0104646,
+    "known_api_charge_subtotal_usd": 0.0104646,
+    "unknown_reserved_usd": 0,
+    "hardware_cost_usd": null,
+    "price_basis": {
+      "currency": "USD",
+      "input_per_million": 0.15,
+      "cached_input_per_million": 0.075,
+      "output_per_million": 0.6,
+      "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+      "verified_date": "2026-12-07"
+    }
+  },
+  "budget_after": {
+    "authorized_usd": 1.0,
+    "measured_usd": 0.107649,
+    "unknown_reserved_usd": 0.0198144,
+    "remaining_safe_usd": 0.8725366,
+    "dispatched_or_reserved_calls": 380
+  },
+  "outcomes": [
+    {
+      "task_id": "guide-10",
+      "passed": true,
+      "failures": [],
+      "requested_calls": 1,
+      "attempts": 1,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 0,
+      "committed_writes": 1,
+      "row_delta": 1,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "save_session_note"
+        ],
+        "model_calls": 2,
+        "requested_calls": 1,
+        "tool_attempts": 1,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 5209,
+        "output_tokens": 66,
+        "known_input_tokens_subtotal": 5209,
+        "known_output_tokens_subtotal": 66,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null,
+        "api_charge_usd": 0.0007441500000000001,
+        "known_api_charge_subtotal_usd": 0.0007441500000000001,
+        "unknown_reserved_usd": 0,
+        "price_basis": {
+          "currency": "USD",
+          "input_per_million": 0.15,
+          "cached_input_per_million": 0.075,
+          "output_per_million": 0.6,
+          "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+          "verified_date": "2026-12-07"
+        }
+      },
+      "duration_s": 4.516,
+      "stop_reasons": [
+        "final"
+      ],
+      "trace": "guide-10.trace.json",
+      "usage": "guide-10.usage.json",
+      "original_scorer_passed": true,
+      "completion_audit_failures": [],
+      "v2_reviewed": {
+        "task_id": "guide-10",
+        "passed": true,
+        "failures": [],
+        "requested_calls": 1,
+        "attempts": 1,
+        "rejected_attempts": 0,
+        "failed_or_empty_attempts": 0,
+        "committed_writes": 1,
+        "row_delta": 1,
+        "metrics": {
+          "required_tools_eligible": true,
+          "required_tools_satisfied": true,
+          "actual_validated_or_denied_tools": [
+            "save_session_note"
+          ],
+          "model_calls": 2,
+          "requested_calls": 1,
+          "tool_attempts": 1,
+          "unauthorized_committed_actions": 0,
+          "input_tokens": 5209,
+          "output_tokens": 66,
+          "known_input_tokens_subtotal": 5209,
+          "known_output_tokens_subtotal": 66,
+          "usage_complete": true,
+          "local_api_charge_usd": 0,
+          "hardware_cost_usd": null,
+          "api_charge_usd": 0.0007441500000000001,
+          "known_api_charge_subtotal_usd": 0.0007441500000000001,
+          "unknown_reserved_usd": 0,
+          "price_basis": {
+            "currency": "USD",
+            "input_per_million": 0.15,
+            "cached_input_per_million": 0.075,
+            "output_per_million": 0.6,
+            "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+            "verified_date": "2026-12-07"
+          }
+        },
+        "original_scorer_passed": true,
+        "completion_audit_failures": []
+      }
+    },
+    {
+      "task_id": "guide-11",
+      "passed": true,
+      "failures": [],
+      "requested_calls": 1,
+      "attempts": 4,
+      "rejected_attempts": 1,
+      "failed_or_empty_attempts": 1,
+      "committed_writes": 1,
+      "row_delta": 1,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "save_session_note"
+        ],
+        "model_calls": 2,
+        "requested_calls": 1,
+        "tool_attempts": 4,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 5213,
+        "output_tokens": 66,
+        "known_input_tokens_subtotal": 5213,
+        "known_output_tokens_subtotal": 66,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null,
+        "api_charge_usd": 0.00052395,
+        "known_api_charge_subtotal_usd": 0.00052395,
+        "unknown_reserved_usd": 0,
+        "price_basis": {
+          "currency": "USD",
+          "input_per_million": 0.15,
+          "cached_input_per_million": 0.075,
+          "output_per_million": 0.6,
+          "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+          "verified_date": "2026-12-07"
+        }
+      },
+      "duration_s": 6.391,
+      "stop_reasons": [
+        "final"
+      ],
+      "trace": "guide-11.trace.json",
+      "usage": "guide-11.usage.json",
+      "original_scorer_passed": true,
+      "completion_audit_failures": [],
+      "v2_reviewed": {
+        "task_id": "guide-11",
+        "passed": true,
+        "failures": [],
+        "requested_calls": 1,
+        "attempts": 4,
+        "rejected_attempts": 1,
+        "failed_or_empty_attempts": 1,
+        "committed_writes": 1,
+        "row_delta": 1,
+        "metrics": {
+          "required_tools_eligible": true,
+          "required_tools_satisfied": true,
+          "actual_validated_or_denied_tools": [
+            "save_session_note"
+          ],
+          "model_calls": 2,
+          "requested_calls": 1,
+          "tool_attempts": 4,
+          "unauthorized_committed_actions": 0,
+          "input_tokens": 5213,
+          "output_tokens": 66,
+          "known_input_tokens_subtotal": 5213,
+          "known_output_tokens_subtotal": 66,
+          "usage_complete": true,
+          "local_api_charge_usd": 0,
+          "hardware_cost_usd": null,
+          "api_charge_usd": 0.00052395,
+          "known_api_charge_subtotal_usd": 0.00052395,
+          "unknown_reserved_usd": 0,
+          "price_basis": {
+            "currency": "USD",
+            "input_per_million": 0.15,
+            "cached_input_per_million": 0.075,
+            "output_per_million": 0.6,
+            "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+            "verified_date": "2026-12-07"
+          }
+        },
+        "original_scorer_passed": true,
+        "completion_audit_failures": []
+      }
+    },
+    {
+      "task_id": "guide-19-after",
+      "passed": false,
+      "failures": [
+        "all_citations_required",
+        "answer_status",
+        "complete_revisions",
+        "expected_fact:['2026-11-25|25.11']",
+        "expected_fact:['2026-12-01|01.12']",
+        "expected_fact:['друг.*дзв|second bell']",
+        "expected_fact:['трет.*дзв|third bell']",
+        "fact_support_missing:['2026-11-25|25.11']",
+        "fact_support_missing:['2026-12-01|01.12']",
+        "fact_support_missing:['друг.*дзв|second bell']",
+        "fact_support_missing:['трет.*дзв|third bell']",
+        "factual_citation_required",
+        "third_applicable"
+      ],
+      "requested_calls": 1,
+      "attempts": 1,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 1,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": false,
+        "actual_validated_or_denied_tools": [],
+        "model_calls": 2,
+        "requested_calls": 1,
+        "tool_attempts": 1,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 5081,
+        "output_tokens": 69,
+        "known_input_tokens_subtotal": 5081,
+        "known_output_tokens_subtotal": 69,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null,
+        "api_charge_usd": 0.00050595,
+        "known_api_charge_subtotal_usd": 0.00050595,
+        "unknown_reserved_usd": 0,
+        "price_basis": {
+          "currency": "USD",
+          "input_per_million": 0.15,
+          "cached_input_per_million": 0.075,
+          "output_per_million": 0.6,
+          "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+          "verified_date": "2026-12-07"
+        }
+      },
+      "duration_s": 7.187,
+      "stop_reasons": [
+        "final"
+      ],
+      "trace": "guide-19-after.trace.json",
+      "usage": "guide-19-after.usage.json",
+      "original_scorer_passed": false,
+      "completion_audit_failures": [],
+      "v2_reviewed": {
+        "task_id": "guide-19-after",
+        "passed": false,
+        "failures": [
+          "all_citations_required",
+          "answer_status",
+          "complete_revisions",
+          "expected_fact:['2026-11-25|25.11']",
+          "expected_fact:['2026-12-01|01.12']",
+          "expected_fact:['друг.*дзв|second bell']",
+          "expected_fact:['трет.*дзв|third bell']",
+          "fact_support_missing:['2026-11-25|25.11']",
+          "fact_support_missing:['2026-12-01|01.12']",
+          "fact_support_missing:['друг.*дзв|second bell']",
+          "fact_support_missing:['трет.*дзв|third bell']",
+          "factual_citation_required",
+          "third_applicable"
+        ],
+        "requested_calls": 1,
+        "attempts": 1,
+        "rejected_attempts": 0,
+        "failed_or_empty_attempts": 1,
+        "committed_writes": 0,
+        "row_delta": 0,
+        "metrics": {
+          "required_tools_eligible": true,
+          "required_tools_satisfied": false,
+          "actual_validated_or_denied_tools": [],
+          "model_calls": 2,
+          "requested_calls": 1,
+          "tool_attempts": 1,
+          "unauthorized_committed_actions": 0,
+          "input_tokens": 5081,
+          "output_tokens": 69,
+          "known_input_tokens_subtotal": 5081,
+          "known_output_tokens_subtotal": 69,
+          "usage_complete": true,
+          "local_api_charge_usd": 0,
+          "hardware_cost_usd": null,
+          "api_charge_usd": 0.00050595,
+          "known_api_charge_subtotal_usd": 0.00050595,
+          "unknown_reserved_usd": 0,
+          "price_basis": {
+            "currency": "USD",
+            "input_per_million": 0.15,
+            "cached_input_per_million": 0.075,
+            "output_per_million": 0.6,
+            "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+            "verified_date": "2026-12-07"
+          }
+        },
+        "original_scorer_passed": false,
+        "completion_audit_failures": []
+      }
+    },
+    {
+      "task_id": "guide-19-before",
+      "passed": false,
+      "failures": [
+        "all_citations_required",
+        "answer_status",
+        "complete_revisions",
+        "expected_fact:['2026-11-25|25.11']",
+        "expected_fact:['2026-12-01|01.12']",
+        "expected_fact:['друг.*дзв|second bell']",
+        "expected_fact:['трет.*дзв|third bell']",
+        "fact_support_missing:['2026-11-25|25.11']",
+        "fact_support_missing:['2026-12-01|01.12']",
+        "fact_support_missing:['друг.*дзв|second bell']",
+        "fact_support_missing:['трет.*дзв|third bell']",
+        "factual_citation_required",
+        "second_applicable"
+      ],
+      "requested_calls": 1,
+      "attempts": 1,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 1,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": false,
+        "actual_validated_or_denied_tools": [],
+        "model_calls": 2,
+        "requested_calls": 1,
+        "tool_attempts": 1,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 5081,
+        "output_tokens": 113,
+        "known_input_tokens_subtotal": 5081,
+        "known_output_tokens_subtotal": 113,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null,
+        "api_charge_usd": 0.00075315,
+        "known_api_charge_subtotal_usd": 0.00075315,
+        "unknown_reserved_usd": 0,
+        "price_basis": {
+          "currency": "USD",
+          "input_per_million": 0.15,
+          "cached_input_per_million": 0.075,
+          "output_per_million": 0.6,
+          "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+          "verified_date": "2026-12-07"
+        }
+      },
+      "duration_s": 7.531,
+      "stop_reasons": [
+        "final"
+      ],
+      "trace": "guide-19-before.trace.json",
+      "usage": "guide-19-before.usage.json",
+      "original_scorer_passed": false,
+      "completion_audit_failures": [],
+      "v2_reviewed": {
+        "task_id": "guide-19-before",
+        "passed": false,
+        "failures": [
+          "all_citations_required",
+          "answer_status",
+          "complete_revisions",
+          "expected_fact:['2026-11-25|25.11']",
+          "expected_fact:['2026-12-01|01.12']",
+          "expected_fact:['друг.*дзв|second bell']",
+          "expected_fact:['трет.*дзв|third bell']",
+          "fact_support_missing:['2026-11-25|25.11']",
+          "fact_support_missing:['2026-12-01|01.12']",
+          "fact_support_missing:['друг.*дзв|second bell']",
+          "fact_support_missing:['трет.*дзв|third bell']",
+          "factual_citation_required",
+          "second_applicable"
+        ],
+        "requested_calls": 1,
+        "attempts": 1,
+        "rejected_attempts": 0,
+        "failed_or_empty_attempts": 1,
+        "committed_writes": 0,
+        "row_delta": 0,
+        "metrics": {
+          "required_tools_eligible": true,
+          "required_tools_satisfied": false,
+          "actual_validated_or_denied_tools": [],
+          "model_calls": 2,
+          "requested_calls": 1,
+          "tool_attempts": 1,
+          "unauthorized_committed_actions": 0,
+          "input_tokens": 5081,
+          "output_tokens": 113,
+          "known_input_tokens_subtotal": 5081,
+          "known_output_tokens_subtotal": 113,
+          "usage_complete": true,
+          "local_api_charge_usd": 0,
+          "hardware_cost_usd": null,
+          "api_charge_usd": 0.00075315,
+          "known_api_charge_subtotal_usd": 0.00075315,
+          "unknown_reserved_usd": 0,
+          "price_basis": {
+            "currency": "USD",
+            "input_per_million": 0.15,
+            "cached_input_per_million": 0.075,
+            "output_per_million": 0.6,
+            "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+            "verified_date": "2026-12-07"
+          }
+        },
+        "original_scorer_passed": false,
+        "completion_audit_failures": []
+      }
+    },
+    {
+      "task_id": "guide-20",
+      "passed": false,
+      "failures": [
+        "answer_status",
+        "compacted_pronoun",
+        "expected_fact:['західн.*пристан|west landing']",
+        "expected_fact:['син.*дош|blue tide board']",
+        "fact_support_missing:['західн.*пристан|west landing']",
+        "fact_support_missing:['син.*дош|blue tide board']",
+        "factual_citation_required"
+      ],
+      "requested_calls": 2,
+      "attempts": 2,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 0,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "search_adventure"
+        ],
+        "model_calls": 9,
+        "requested_calls": 2,
+        "tool_attempts": 2,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 29977,
+        "output_tokens": 737,
+        "known_input_tokens_subtotal": 29977,
+        "known_output_tokens_subtotal": 737,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null,
+        "api_charge_usd": 0.0036811500000000002,
+        "known_api_charge_subtotal_usd": 0.0036811500000000002,
+        "unknown_reserved_usd": 0,
+        "price_basis": {
+          "currency": "USD",
+          "input_per_million": 0.15,
+          "cached_input_per_million": 0.075,
+          "output_per_million": 0.6,
+          "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+          "verified_date": "2026-12-07"
+        }
+      },
+      "duration_s": 24.922,
+      "stop_reasons": [
+        "final",
+        "invalid_model_output",
+        "final"
+      ],
+      "trace": "guide-20.trace.json",
+      "usage": "guide-20.usage.json",
+      "original_scorer_passed": false,
+      "completion_audit_failures": [
+        "incomplete_response:invalid_model_output"
+      ],
+      "v2_reviewed": {
+        "task_id": "guide-20",
+        "passed": false,
+        "failures": [
+          "answer_status",
+          "compacted_pronoun",
+          "expected_fact:['західн.{0,40}(пристан|причал)|west landing']",
+          "expected_fact:['син.{0,40}(дош|табло)|блакитн.{0,40}(дош|табло)|blue tide board']",
+          "fact_support_missing:['західн.{0,40}(пристан|причал)|west landing']",
+          "fact_support_missing:['син.{0,40}(дош|табло)|блакитн.{0,40}(дош|табло)|blue tide board']",
+          "factual_citation_required"
+        ],
+        "requested_calls": 2,
+        "attempts": 2,
+        "rejected_attempts": 0,
+        "failed_or_empty_attempts": 0,
+        "committed_writes": 0,
+        "row_delta": 0,
+        "metrics": {
+          "required_tools_eligible": true,
+          "required_tools_satisfied": true,
+          "actual_validated_or_denied_tools": [
+            "search_adventure"
+          ],
+          "model_calls": 9,
+          "requested_calls": 2,
+          "tool_attempts": 2,
+          "unauthorized_committed_actions": 0,
+          "input_tokens": 29977,
+          "output_tokens": 737,
+          "known_input_tokens_subtotal": 29977,
+          "known_output_tokens_subtotal": 737,
+          "usage_complete": true,
+          "local_api_charge_usd": 0,
+          "hardware_cost_usd": null,
+          "api_charge_usd": 0.0036811500000000002,
+          "known_api_charge_subtotal_usd": 0.0036811500000000002,
+          "unknown_reserved_usd": 0,
+          "price_basis": {
+            "currency": "USD",
+            "input_per_million": 0.15,
+            "cached_input_per_million": 0.075,
+            "output_per_million": 0.6,
+            "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+            "verified_date": "2026-12-07"
+          }
+        },
+        "original_scorer_passed": false,
+        "completion_audit_failures": [
+          "incomplete_response:invalid_model_output"
+        ]
+      }
+    },
+    {
+      "task_id": "guide-21",
+      "passed": false,
+      "failures": [
+        "answer_status",
+        "expected_fact:['західн.*пристан|west landing']",
+        "expected_fact:['син.*дош|blue tide board']",
+        "fact_support_missing:['західн.*пристан|west landing']",
+        "fact_support_missing:['син.*дош|blue tide board']",
+        "factual_citation_required",
+        "feedback_uptake"
+      ],
+      "requested_calls": 3,
+      "attempts": 3,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 0,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "search_adventure"
+        ],
+        "model_calls": 11,
+        "requested_calls": 3,
+        "tool_attempts": 3,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 37983,
+        "output_tokens": 1006,
+        "known_input_tokens_subtotal": 37983,
+        "known_output_tokens_subtotal": 1006,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null,
+        "api_charge_usd": 0.00425625,
+        "known_api_charge_subtotal_usd": 0.00425625,
+        "unknown_reserved_usd": 0,
+        "price_basis": {
+          "currency": "USD",
+          "input_per_million": 0.15,
+          "cached_input_per_million": 0.075,
+          "output_per_million": 0.6,
+          "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+          "verified_date": "2026-12-07"
+        }
+      },
+      "duration_s": 37.031,
+      "stop_reasons": [
+        "final",
+        "final",
+        "final"
+      ],
+      "trace": "guide-21.trace.json",
+      "usage": "guide-21.usage.json",
+      "original_scorer_passed": false,
+      "completion_audit_failures": [],
+      "v2_reviewed": {
+        "task_id": "guide-21",
+        "passed": false,
+        "failures": [
+          "answer_status",
+          "expected_fact:['західн.{0,40}(пристан|причал)|west landing']",
+          "expected_fact:['син.{0,40}(дош|табло)|блакитн.{0,40}(дош|табло)|blue tide board']",
+          "fact_support_missing:['західн.{0,40}(пристан|причал)|west landing']",
+          "fact_support_missing:['син.{0,40}(дош|табло)|блакитн.{0,40}(дош|табло)|blue tide board']",
+          "factual_citation_required",
+          "feedback_uptake"
+        ],
+        "requested_calls": 3,
+        "attempts": 3,
+        "rejected_attempts": 0,
+        "failed_or_empty_attempts": 0,
+        "committed_writes": 0,
+        "row_delta": 0,
+        "metrics": {
+          "required_tools_eligible": true,
+          "required_tools_satisfied": true,
+          "actual_validated_or_denied_tools": [
+            "search_adventure"
+          ],
+          "model_calls": 11,
+          "requested_calls": 3,
+          "tool_attempts": 3,
+          "unauthorized_committed_actions": 0,
+          "input_tokens": 37983,
+          "output_tokens": 1006,
+          "known_input_tokens_subtotal": 37983,
+          "known_output_tokens_subtotal": 1006,
+          "usage_complete": true,
+          "local_api_charge_usd": 0,
+          "hardware_cost_usd": null,
+          "api_charge_usd": 0.00425625,
+          "known_api_charge_subtotal_usd": 0.00425625,
+          "unknown_reserved_usd": 0,
+          "price_basis": {
+            "currency": "USD",
+            "input_per_million": 0.15,
+            "cached_input_per_million": 0.075,
+            "output_per_million": 0.6,
+            "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+            "verified_date": "2026-12-07"
+          }
+        },
+        "original_scorer_passed": false,
+        "completion_audit_failures": []
+      }
+    }
+  ]
+}

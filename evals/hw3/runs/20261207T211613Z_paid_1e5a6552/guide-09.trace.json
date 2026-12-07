@@ -1,0 +1,115 @@
+{
+  "task_id": "guide-09",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "denied",
+      "answer": "Доступ або схвалення було відхилено. Не можу зберегти запит.",
+      "citations": [],
+      "response_id": "49322eee84684193819436ea7b25a40a",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 0,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3040,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "save_session_note",
+      "call_id": "427c155050ca46518f0d76787bdba1e1",
+      "query": null,
+      "filter_fields": []
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 5176,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "c07698a0fe734cb390e28190ffba9549",
+      "correlation_id": "e6cb0992d6a946028fa1f587a81d382c",
+      "event": "final",
+      "attempt_count": 0,
+      "error_category": "access_approval_denied",
+      "final_outcome": "terminal",
+      "stop_reason": "host_policy"
+    },
+    {
+      "event": "stop",
+      "response_id": "49322eee84684193819436ea7b25a40a",
+      "stop_reason": "final",
+      "attempt_count": 0
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": [
+      {
+        "event": "requested_call",
+        "operation_id": "48431d43fcf745f09873cbe4857324c9",
+        "attempt_id": null,
+        "outcome": "pending"
+      },
+      {
+        "event": "approval",
+        "operation_id": "48431d43fcf745f09873cbe4857324c9",
+        "attempt_id": null,
+        "outcome": "revoked"
+      }
+    ]
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

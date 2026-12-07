@@ -1,0 +1,115 @@
+{
+  "task_id": "guide-19-too_early",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "На жаль, я не можу надати інформацію про те, коли відчиняють Redwater lost-property chest, оскільки не вдалося знайти відповідні дані. Також немає інформації про відмінності між редакціями.",
+      "citations": [],
+      "response_id": "f90d0304e9ed4ab3a089dbad1e15bb9b",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 6547,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "3586d67758fb4c11bd436707301aa7fc",
+      "filter_fields": [],
+      "query_sha256": "86871f68ac1d14ba14122189a28eac841a162811700b274e26948d464e2197d4"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 14539,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "3f1e5c1539a44402a5141b5a09c03f33",
+      "correlation_id": "e57f812ab88b4a1f8fe704a0903372b3",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "fffcf657697d495bbba84a6d0fc5ea4c",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "3f1e5c1539a44402a5141b5a09c03f33",
+      "correlation_id": "e57f812ab88b4a1f8fe704a0903372b3",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "fffcf657697d495bbba84a6d0fc5ea4c",
+      "error_category": "permanent_failure",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "3f1e5c1539a44402a5141b5a09c03f33",
+      "correlation_id": "e57f812ab88b4a1f8fe704a0903372b3",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "permanent_failure",
+      "final_outcome": "terminal",
+      "stop_reason": "not_transient",
+      "elapsed_s": 2.875
+    },
+    {
+      "event": "stop",
+      "response_id": "f90d0304e9ed4ab3a089dbad1e15bb9b",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

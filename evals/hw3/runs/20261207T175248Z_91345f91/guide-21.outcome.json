@@ -1,0 +1,49 @@
+{
+  "task_id": "guide-21",
+  "passed": false,
+  "failures": [
+    "answer_status",
+    "expected_fact:['західн.*пристан|west landing']",
+    "expected_fact:['син.*дош|blue tide board']",
+    "fact_support_missing:['західн.*пристан|west landing']",
+    "fact_support_missing:['син.*дош|blue tide board']",
+    "factual_citation_required",
+    "feedback_uptake"
+  ],
+  "requested_calls": 4,
+  "attempts": 4,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 2,
+  "committed_writes": 0,
+  "row_delta": 0,
+  "metrics": {
+    "required_tools_eligible": true,
+    "required_tools_satisfied": true,
+    "actual_validated_or_denied_tools": [
+      "search_adventure"
+    ],
+    "model_calls": 9,
+    "requested_calls": 4,
+    "tool_attempts": 4,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 18794,
+    "output_tokens": 1215,
+    "known_input_tokens_subtotal": 18794,
+    "known_output_tokens_subtotal": 1215,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null
+  },
+  "duration_s": 45.687,
+  "stop_reasons": [
+    "final",
+    "search_followup_budget",
+    "final"
+  ],
+  "trace": "guide-21.trace.json",
+  "usage": "guide-21.usage.json",
+  "original_scorer_passed": false,
+  "completion_audit_failures": [
+    "incomplete_response:search_followup_budget"
+  ]
+}

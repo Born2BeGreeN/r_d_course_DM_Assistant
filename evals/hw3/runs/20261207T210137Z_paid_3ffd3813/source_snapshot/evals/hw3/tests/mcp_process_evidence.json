@@ -1,0 +1,323 @@
+{
+  "trace": {
+    "task_id": "guide-11",
+    "mode": "scripted_policy_with_real_mcp",
+    "model": {
+      "tag": "scripted-policy-test",
+      "digest": "not-a-model"
+    },
+    "responses": [
+      {
+        "status": "committed",
+        "answer": "Нотатку збережено.",
+        "citations": [],
+        "response_id": "e2788dc715ee45bd89b8466ed8681c3b",
+        "stop_reason": "final",
+        "seen": [],
+        "complete_rules": [],
+        "campaign": "A",
+        "memory_before": {
+          "summary": {
+            "current_adventure": "Murder in Redwater",
+            "entities": [],
+            "preferences": {}
+          },
+          "recent_count": 0
+        },
+        "attempts": 4,
+        "receipts": [
+          {
+            "contract_version": "3.0.0",
+            "status": "committed",
+            "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+            "principal": "synthetic-eval-dm",
+            "campaign": "A",
+            "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258",
+            "note_id": "f177f6d758de47e9a0d4a9cf988c2150",
+            "committed_at": 1796677291
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "event": "response_start"
+      },
+      {
+        "event": "mcp_stdio_discovery",
+        "tools": [
+          "get_session_note",
+          "save_session_note"
+        ]
+      },
+      {
+        "event": "model_turn",
+        "turn": 1,
+        "tokens_or_estimate": 11510,
+        "usage_label": "conservative_utf8_bytes_estimate",
+        "model": {
+          "tag": "scripted-policy-test",
+          "digest": "not-a-model"
+        }
+      },
+      {
+        "event": "requested",
+        "tool": "save_session_note",
+        "call_id": "c4c095e524fc418a91ba56f4767e7512",
+        "query": null,
+        "filter_fields": []
+      },
+      {
+        "event": "synthetic_approval",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "actor": "synthetic-eval-dm",
+        "campaign": "A",
+        "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258"
+      },
+      {
+        "event": "replay",
+        "same_receipt": true
+      },
+      {
+        "event": "conflicting_replay",
+        "rejected": true
+      },
+      {
+        "event": "model_turn",
+        "turn": 2,
+        "tokens_or_estimate": 24594,
+        "usage_label": "conservative_utf8_bytes_estimate",
+        "model": {
+          "tag": "scripted-policy-test",
+          "digest": "not-a-model"
+        }
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "bbeeb6e2a0344f3182225db9ad9e35f0",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "attempt",
+        "attempt_id": "04cd1d05fc7a4a97b24344ecde7522c2",
+        "attempt_count": 1,
+        "tool": "save_session_note"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "bbeeb6e2a0344f3182225db9ad9e35f0",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "attempt_result",
+        "attempt_id": "04cd1d05fc7a4a97b24344ecde7522c2",
+        "error_category": "transient_transport_failure",
+        "outcome": "unknown_write"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "bbeeb6e2a0344f3182225db9ad9e35f0",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "backoff",
+        "duration_s": 0.1,
+        "error_category": "transient_transport_failure"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "bbeeb6e2a0344f3182225db9ad9e35f0",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "attempt",
+        "attempt_id": "a99a4bc7415a4dafbb1a462ffb163df1",
+        "attempt_count": 2,
+        "tool": "save_session_note"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "bbeeb6e2a0344f3182225db9ad9e35f0",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "attempt_result",
+        "attempt_id": "a99a4bc7415a4dafbb1a462ffb163df1",
+        "error_category": null,
+        "outcome": "validated"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "bbeeb6e2a0344f3182225db9ad9e35f0",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "final",
+        "attempt_count": 2,
+        "error_category": null,
+        "final_outcome": "recovered",
+        "stop_reason": null,
+        "elapsed_s": 1.297
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "88062edb83584df9a05cf9bf573d54e6",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "attempt",
+        "attempt_id": "c4c4d8f39b5c40799a6b136f7151fbd6",
+        "attempt_count": 1,
+        "tool": "save_session_note"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "88062edb83584df9a05cf9bf573d54e6",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "attempt_result",
+        "attempt_id": "c4c4d8f39b5c40799a6b136f7151fbd6",
+        "error_category": null,
+        "outcome": "validated"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "88062edb83584df9a05cf9bf573d54e6",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "final",
+        "attempt_count": 1,
+        "error_category": null,
+        "final_outcome": "succeeded",
+        "stop_reason": null,
+        "elapsed_s": 0.656
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "0b3715f939594ed4a59fa31ef42d6905",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "attempt",
+        "attempt_id": "32faec9ca30d48acb125a9724ff63647",
+        "attempt_count": 1,
+        "tool": "save_session_note"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "0b3715f939594ed4a59fa31ef42d6905",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "attempt_result",
+        "attempt_id": "32faec9ca30d48acb125a9724ff63647",
+        "error_category": "access_approval_denied",
+        "outcome": "failed"
+      },
+      {
+        "run_id": "f4741b530e1e45149e60f4d9963c8a2b",
+        "correlation_id": "0b3715f939594ed4a59fa31ef42d6905",
+        "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+        "event": "final",
+        "attempt_count": 1,
+        "error_category": "access_approval_denied",
+        "final_outcome": "terminal",
+        "stop_reason": "not_transient",
+        "elapsed_s": 0.625
+      },
+      {
+        "event": "stop",
+        "response_id": "e2788dc715ee45bd89b8466ed8681c3b",
+        "stop_reason": "final",
+        "attempt_count": 4
+      }
+    ],
+    "database_before": {
+      "rows": [],
+      "receipts": [],
+      "events": []
+    },
+    "database_after": {
+      "rows": [
+        {
+          "campaign": "A",
+          "note_id": "f177f6d758de47e9a0d4a9cf988c2150",
+          "actor": "synthetic-eval-dm",
+          "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258"
+        }
+      ],
+      "receipts": [
+        {
+          "contract_version": "3.0.0",
+          "status": "committed",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "principal": "synthetic-eval-dm",
+          "campaign": "A",
+          "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258",
+          "note_id": "f177f6d758de47e9a0d4a9cf988c2150",
+          "committed_at": 1796677291
+        }
+      ],
+      "events": [
+        {
+          "event": "requested_call",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": null,
+          "outcome": "pending"
+        },
+        {
+          "event": "approval",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": null,
+          "outcome": "approved"
+        },
+        {
+          "event": "attempt",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "d7947dbefb724a4fb49c7479eafa84fc",
+          "outcome": "started"
+        },
+        {
+          "event": "committed_write",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "d7947dbefb724a4fb49c7479eafa84fc",
+          "outcome": "committed"
+        },
+        {
+          "event": "attempt_result",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "d7947dbefb724a4fb49c7479eafa84fc",
+          "outcome": "committed"
+        },
+        {
+          "event": "attempt",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "2300ae0c421f4a1e90fa05c7f90b564d",
+          "outcome": "started"
+        },
+        {
+          "event": "attempt_result",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "2300ae0c421f4a1e90fa05c7f90b564d",
+          "outcome": "replayed"
+        },
+        {
+          "event": "attempt",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "a3b2072d72664371a39ead6e83b9d33c",
+          "outcome": "started"
+        },
+        {
+          "event": "attempt_result",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "a3b2072d72664371a39ead6e83b9d33c",
+          "outcome": "replayed"
+        },
+        {
+          "event": "attempt",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "84a6a3b12ca547e49eb47c9f3ba826b3",
+          "outcome": "started"
+        },
+        {
+          "event": "attempt_result",
+          "operation_id": "f1365f4954914f8f84dc0e1158bf8030",
+          "attempt_id": "84a6a3b12ca547e49eb47c9f3ba826b3",
+          "outcome": "AUTHORIZATION_BINDING_MISMATCH"
+        }
+      ]
+    },
+    "fixture_review": "reviewed"
+  },
+  "score": {
+    "task_id": "guide-11",
+    "passed": true,
+    "failures": [],
+    "requested_calls": 1,
+    "attempts": 4,
+    "rejected_attempts": 1,
+    "failed_or_empty_attempts": 1,
+    "committed_writes": 1,
+    "row_delta": 1
+  }
+}

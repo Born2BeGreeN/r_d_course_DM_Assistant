@@ -1,0 +1,8 @@
+{
+  "reason": "manual_stop_for_single_system_prompt_transport_fix",
+  "completed_task_ids": [
+    "guide-01"
+  ],
+  "partial_run": true,
+  "inflight_usage": "unknown"
+}

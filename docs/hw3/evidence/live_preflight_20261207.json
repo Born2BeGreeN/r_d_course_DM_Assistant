@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "hw2_search": {
+    "status": "ok",
+    "results": 5,
+    "index_id": "9bc57fcd186681ed38f61639c66d63e7a501c67451606c77860560c8ac000ff4"
+  },
+  "ollama_ps_observation": {
+    "context": 32768,
+    "size": "7.9 GB",
+    "processor": "71%/29% CPU/GPU",
+    "runner": "llamacpp"
+  },
+  "report_history_links": {
+    "verified_local": 94,
+    "verified_original_commit": 94,
+    "missing": 0
+  },
+  "new_reporting_unit_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "bootstrap_inherited_verified": 20
+}

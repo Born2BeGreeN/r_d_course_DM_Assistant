@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "changelog": "Repeat the original request during final formatting; the validation diagnostic is not the user's question. Retain the one-repair and overall limits.",
+  "repair": "Finalize the answer to the ORIGINAL USER REQUEST below, using the verified tool results above. Do not answer this formatting instruction. Return exactly status, answer and citations in JSON. Preserve the substance of your previous answer where supported. Available evidence IDs: {ids}. Validation code: {code}. Do not invent evidence, repeat a write, or change permissions.\nORIGINAL USER REQUEST:\n{request}",
+  "empty_search": "No evidence was returned. If a follow-up remains, reformulate the query once using English source terms and remove guessed exact filters. Otherwise explicitly abstain.",
+  "search_limit": "No further searches are permitted in this response. Finish using only evidence already returned, or abstain."
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "call": 22,
+    "input_tokens": 1505,
+    "output_tokens": 55,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 179.21800000034273,
+      "structured_final": false
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 1.968
+  },
+  {
+    "call": 23,
+    "input_tokens": 2818,
+    "output_tokens": 313,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 174.38999999966472,
+      "structured_final": false
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 7.109
+  },
+  {
+    "call": 24,
+    "input_tokens": 3239,
+    "output_tokens": 28,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 167.28100000042468,
+      "structured_final": false
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 0.875
+  },
+  {
+    "call": 25,
+    "input_tokens": 3310,
+    "output_tokens": 93,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 165.63999999966472,
+      "structured_final": false
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 2.281
+  },
+  {
+    "call": 26,
+    "input_tokens": 2536,
+    "output_tokens": 101,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 163.35900000017136,
+      "structured_final": true
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 3.563
+  }
+]

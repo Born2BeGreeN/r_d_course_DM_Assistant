@@ -1,0 +1,327 @@
+{
+  "task_id": "guide-22",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "answer",
+      "answer": "Квадрат поруч із записом у реєстрі означає вантаж; коло позначає пасажира. Це підтверджується інформацією, що Нелл переправила червоний медичний мішок через річку, і квадрат вказує на вантаж, а коло - на пасажира.",
+      "citations": [
+        {
+          "evidence_id": "published:chunk_c347c9b872119b746e2e133b",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              },
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              }
+            ]
+          },
+          "spans": [
+            "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_1228c01f55eba88ed3110d58",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              }
+            ]
+          },
+          "spans": [
+            "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them to the public freight slips; the inquiry can continue either way."
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "response_id": "a33ee14a8a7c48868fca93b7c5de1aa2",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_1228c01f55eba88ed3110d58",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              }
+            ]
+          },
+          "spans": [
+            "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them to the public freight slips; the inquiry can continue either way."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_c347c9b872119b746e2e133b",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              },
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              }
+            ]
+          },
+          "spans": [
+            "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_865209ac60e8f23f04e33458",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              },
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              }
+            ]
+          },
+          "spans": [
+            "Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_b19073169fafc9cc4590da4e",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_30",
+          "title": "The Call of the Light",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_30.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE CALL OF THE LIGHT",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE CALL OF THE LIGHT"
+          ],
+          "edition": "0.91"
+        },
+        {
+          "evidence_id": "published:chunk_84f7d5349ab13ec7a4d76de2",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_30",
+          "title": "The Call of the Light",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_30.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "RITUAL CHAMBER",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "RITUAL CHAMBER"
+          ],
+          "edition": "0.91"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3041,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "31faf758c7f449a0800dc0f16286031f",
+      "filter_fields": [],
+      "query_sha256": "2980975d2e54031b1efcd306a3ba623ce8b451cb8e2afbb698c1e0d27eb68f68"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 7174,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_STATUS",
+      "turn": 2
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 10444,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "e340dbe5feff43f3b7c48029c2c44554",
+      "correlation_id": "c8107993dd6f4f929e3b7fe04892da71",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "90412bedb3164aafbfbaabbc343a0471",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "e340dbe5feff43f3b7c48029c2c44554",
+      "correlation_id": "c8107993dd6f4f929e3b7fe04892da71",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "90412bedb3164aafbfbaabbc343a0471",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "e340dbe5feff43f3b7c48029c2c44554",
+      "correlation_id": "c8107993dd6f4f929e3b7fe04892da71",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.531
+    },
+    {
+      "event": "stop",
+      "response_id": "a33ee14a8a7c48868fca93b7c5de1aa2",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

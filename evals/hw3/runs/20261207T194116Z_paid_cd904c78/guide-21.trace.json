@@ -1,0 +1,685 @@
+{
+  "task_id": "guide-21",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "На жаль, я не зміг знайти конкретну інформацію про те, де Нелл залишила дублікат квитанції. Якщо у вас є додаткові деталі або контекст, я можу спробувати ще раз.",
+      "citations": [],
+      "response_id": "e0d8308e4c374366801c6e4ad74e994e",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_f65273c51550f842125b4b1c",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "B. Tomb of the God of",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "B. Tomb of the God of"
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_dcaeb9ed29d9735319c15256",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "E. Tomb of The God of",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "E. Tomb of The God of"
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_a2484c691b8aca8ebf7f6063",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_52",
+          "title": "The Sequence of Deel",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_52.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              },
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE SEQUENCE OF DEEL\n\nWraith by Justine Jones"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_fd7040e16f6bfdbdc38b4e00",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_29",
+          "title": "The Cleft of Five Worlds",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_29.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "TOMB OF THE DISGRACED",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "TOMB OF THE DISGRACED"
+          ],
+          "edition": "0.9"
+        },
+        {
+          "evidence_id": "published:chunk_2a8ad3efd8bc166aa65b0d49",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_32",
+          "title": "The Moon is a Mirror",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_32.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "the Sage oF lune",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "the Sage oF lune"
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    },
+    {
+      "status": "abstain",
+      "answer": "На жаль, я не зміг знайти конкретну інформацію про те, де Нелл залишила дублікат квитанції.",
+      "citations": [],
+      "response_id": "08e50b27e879424aa121f5e1f0acf459",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_f65273c51550f842125b4b1c",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "B. Tomb of the God of",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "B. Tomb of the God of"
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_dcaeb9ed29d9735319c15256",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "E. Tomb of The God of",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "E. Tomb of The God of"
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_a2484c691b8aca8ebf7f6063",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_52",
+          "title": "The Sequence of Deel",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_52.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              },
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE SEQUENCE OF DEEL\n\nWraith by Justine Jones"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_fd7040e16f6bfdbdc38b4e00",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_29",
+          "title": "The Cleft of Five Worlds",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_29.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "TOMB OF THE DISGRACED",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "TOMB OF THE DISGRACED"
+          ],
+          "edition": "0.9"
+        },
+        {
+          "evidence_id": "published:chunk_2a8ad3efd8bc166aa65b0d49",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_32",
+          "title": "The Moon is a Mirror",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_32.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "the Sage oF lune",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "the Sage oF lune"
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {
+            "overlay_answer_style": "one_sentence"
+          }
+        },
+        "recent_count": 1
+      },
+      "attempts": 1,
+      "receipts": []
+    },
+    {
+      "status": "abstain",
+      "answer": "На жаль, я не знайшов конкретної інформації про те, де Нелл залишила дублікат квитанції. Якщо у вас є додаткові деталі або контекст, будь ласка, поділіться ними, і я спробую допомогти ще раз.",
+      "citations": [],
+      "response_id": "00f73cd39915402f9917eecc0d8e7c96",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_f65273c51550f842125b4b1c",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "B. Tomb of the God of",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "B. Tomb of the God of"
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_dcaeb9ed29d9735319c15256",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "E. Tomb of The God of",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "E. Tomb of The God of"
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_a2484c691b8aca8ebf7f6063",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_52",
+          "title": "The Sequence of Deel",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_52.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              },
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE SEQUENCE OF DEEL\n\nWraith by Justine Jones"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_fd7040e16f6bfdbdc38b4e00",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_29",
+          "title": "The Cleft of Five Worlds",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_29.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "TOMB OF THE DISGRACED",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "TOMB OF THE DISGRACED"
+          ],
+          "edition": "0.9"
+        },
+        {
+          "evidence_id": "published:chunk_2a8ad3efd8bc166aa65b0d49",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_32",
+          "title": "The Moon is a Mirror",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_32.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "the Sage oF lune",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "the Sage oF lune"
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": null,
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 6524,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "a292f71594a84f1ab8d6e789c585a0c1",
+      "filter_fields": [],
+      "query_sha256": "f97912d207508cb97b21157bf8ba1a37cc9b293285b5e496eee8c261361e80ca"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 15823,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "6f25067fbbbe41cd8923800038fef193",
+      "correlation_id": "a5f26c376cbc4822b530f8095ea3d455",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "722e9c167d184faf84e8e3c5b7200b34",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "6f25067fbbbe41cd8923800038fef193",
+      "correlation_id": "a5f26c376cbc4822b530f8095ea3d455",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "722e9c167d184faf84e8e3c5b7200b34",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "6f25067fbbbe41cd8923800038fef193",
+      "correlation_id": "a5f26c376cbc4822b530f8095ea3d455",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.703
+    },
+    {
+      "event": "stop",
+      "response_id": "e0d8308e4c374366801c6e4ad74e994e",
+      "stop_reason": "final",
+      "attempt_count": 1
+    },
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 7259,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "b90df0c91f6849a0a96168b5a7430809",
+      "filter_fields": [],
+      "query_sha256": "f97912d207508cb97b21157bf8ba1a37cc9b293285b5e496eee8c261361e80ca"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 17588,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 2
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 28966,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "097c0ed7aedc4a79938331dfe898b6a7",
+      "correlation_id": "132e7a75defc4ce28496c5d91862ceee",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "36b87227a0064683b0bd576a092abcb4",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "097c0ed7aedc4a79938331dfe898b6a7",
+      "correlation_id": "132e7a75defc4ce28496c5d91862ceee",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "36b87227a0064683b0bd576a092abcb4",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "097c0ed7aedc4a79938331dfe898b6a7",
+      "correlation_id": "132e7a75defc4ce28496c5d91862ceee",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 0.296
+    },
+    {
+      "event": "stop",
+      "response_id": "08e50b27e879424aa121f5e1f0acf459",
+      "stop_reason": "final",
+      "attempt_count": 1
+    },
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 6524,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "a97a0a06376a49598a9011458689a697",
+      "filter_fields": [],
+      "query_sha256": "f97912d207508cb97b21157bf8ba1a37cc9b293285b5e496eee8c261361e80ca"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 15877,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "b46e6581617b468c8166e3e68fa87461",
+      "correlation_id": "739d7d990d8a47a68127bb1a78e7c6bb",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "806ac8a542f749fd95a22614b73d9f9b",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "b46e6581617b468c8166e3e68fa87461",
+      "correlation_id": "739d7d990d8a47a68127bb1a78e7c6bb",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "806ac8a542f749fd95a22614b73d9f9b",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "b46e6581617b468c8166e3e68fa87461",
+      "correlation_id": "739d7d990d8a47a68127bb1a78e7c6bb",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 0.265
+    },
+    {
+      "event": "stop",
+      "response_id": "00f73cd39915402f9917eecc0d8e7c96",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

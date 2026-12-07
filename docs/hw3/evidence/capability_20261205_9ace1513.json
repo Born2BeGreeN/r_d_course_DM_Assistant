@@ -1,0 +1,72 @@
+{
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "ollama_version": "0.40.13",
+  "thinking": "default",
+  "limits": {
+    "model_turns": 4,
+    "tool_attempts": 4,
+    "token_ceiling": 65536,
+    "output_tokens": 2048,
+    "context_tokens": 16384,
+    "model_timeout": 180,
+    "tool_timeout": 30,
+    "deadline": 360,
+    "model_retries": 1,
+    "output_chars": 4000
+  },
+  "cited_evidence_ids": [],
+  "status": "failed",
+  "native_tool_result_roundtrip": false,
+  "native_call_observed": false,
+  "validated_result_fed_back": false,
+  "final_answer_accepted": false,
+  "stop_reason": "overall_deadline",
+  "answer": "Підтверджених відомостей не отримано.\n\nНевідомо: чи достатньо цих даних для повної відповіді; перевірку не завершено.",
+  "events": [
+    {
+      "run_id": "ce213f2dee5f4befb65e1b51ce1bf2b3",
+      "event": "turn",
+      "elapsed_s": 180.015,
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "turn": 1,
+      "outcome": "model_timeout",
+      "duration_s": 180.015,
+      "charged_tokens": 9282,
+      "usage_kind": "reserved_estimate"
+    },
+    {
+      "run_id": "ce213f2dee5f4befb65e1b51ce1bf2b3",
+      "event": "turn",
+      "elapsed_s": 360.0,
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "turn": 2,
+      "outcome": "model_timeout",
+      "duration_s": 179.985,
+      "charged_tokens": 9282,
+      "usage_kind": "reserved_estimate"
+    },
+    {
+      "run_id": "ce213f2dee5f4befb65e1b51ce1bf2b3",
+      "event": "stop",
+      "elapsed_s": 360.0,
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "stop_reason": "overall_deadline",
+      "tool_attempts": 0,
+      "charged_tokens": 18564,
+      "evidence_ids": []
+    }
+  ],
+  "limitation": "One local capability probe; not benchmark quality or general tool reliability."
+}

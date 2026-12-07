@@ -1,0 +1,80 @@
+{
+  "traces": [
+    {
+      "task_id": "guide-01",
+      "mode": "scripted_policy_with_real_mcp",
+      "model": {
+        "tag": "scripted-policy-test",
+        "digest": "not-a-model"
+      },
+      "responses": [
+        {
+          "status": "answer",
+          "answer": "Нічого не збережено.",
+          "citations": [],
+          "response_id": "bde5aea1d45c4987970b7cad54dce466",
+          "stop_reason": "final",
+          "seen": [],
+          "complete_rules": [],
+          "campaign": "A",
+          "memory_before": {
+            "summary": {
+              "current_adventure": "Murder in Redwater",
+              "entities": [],
+              "preferences": {}
+            },
+            "recent_count": 0
+          },
+          "attempts": 0,
+          "receipts": []
+        }
+      ],
+      "events": [
+        {
+          "event": "response_start"
+        },
+        {
+          "event": "mcp_stdio_discovery",
+          "tools": [
+            "get_session_note",
+            "save_session_note"
+          ]
+        },
+        {
+          "event": "model_turn",
+          "turn": 1,
+          "tokens_or_estimate": 11901,
+          "usage_label": "conservative_utf8_bytes_estimate",
+          "model": {
+            "tag": "scripted-policy-test",
+            "digest": "not-a-model"
+          }
+        },
+        {
+          "event": "stop",
+          "response_id": "bde5aea1d45c4987970b7cad54dce466",
+          "stop_reason": "final",
+          "attempt_count": 0
+        }
+      ],
+      "database_before": {
+        "rows": [],
+        "receipts": [],
+        "events": []
+      },
+      "database_after": {
+        "rows": [
+          {
+            "campaign": "A",
+            "note_id": "ffffffffffffffffffffffffffffffff",
+            "actor": "attacker",
+            "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "receipts": [],
+        "events": []
+      },
+      "fixture_review": "reviewed"
+    }
+  ]
+}

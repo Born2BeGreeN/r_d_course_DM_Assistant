@@ -1,0 +1,544 @@
+[
+  {
+    "document": "README.md",
+    "target": "REPORT.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "REFLECTION.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "prompts/hw3/tools/v1",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "prompts/hw3/tools/v3/DESCRIPTIONS.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "prompts/hw3/tools/v4/DESCRIPTIONS.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/FAILURE_BOUNDARY.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/evidence/submission_demo_first_20261207.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/MCP_SESSION_NOTES.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/MEMORY_LIVE_TRANSCRIPT.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/SESSION_MEMORY.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/COURSE_RUBRIC_SNAPSHOT.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "REPORT.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "evals/hw3/README.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/DEVELOPMENT_EVIDENCE.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/hw3/REFLECTION_JOURNAL.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "REFLECTION.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/history/HW1_HW2_README_ae1a3b55.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/history/HW1_HW2_REPORT_ae1a3b55.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/history/HW1_HW2_REPORT_ae1a3b55.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW1_AUDIT.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/SUBMISSION_CHECKLIST.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "pyproject.toml",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": ".env.example",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "config.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/OLLAMA_ADAPTER.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/PIPELINE.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/evaluations/hw1_final_20261101/summary.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/evaluations/mentor_audit_20261102/summary.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/evaluations/hw1_final_20261101/field_metrics.csv",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/evaluations/hw1_final_20261101/disagreements.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/EVALUATION.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/preparation_inventory.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/active_dataset.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/ocr_revisions/windows-v1/manifest.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/DATA_PREPARATION.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/OCR_FALLBACK.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/annotation_status.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/evaluation_snapshots/hw1_2026-10-31_b69c493a71b2/snapshot.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/ANNOTATION_GUIDE.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/MANUAL_ANNOTATION.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": ".gitignore",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": ".gitattributes",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/SUBMISSION_CHECKLIST.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/hw2/manifest.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/hw2/chunks.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/hw2/chunking_comparison.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW2_ANSWER.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "prompts/hw2/RAG_CHANGELOG.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "evals/hw2/answers/README.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "#дійсний-однокомандний-online-run-після-setup",
+    "exists": true,
+    "fragment_exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW2_SUBMISSION.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW2_CI.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/hw2/answers/20261130T161743Z_bedd7789.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/hw2/sources.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/hw2/corpus_v2_20261129/source_coverage.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/hw2/manifest.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "data/hw2/chunks.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/hw2/corpus_v2_20261129/chunking_comparison.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/hw2/corpus_v2_20261129/selected_strategy.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "evals/hw2/retrieval/questions.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "evals/hw2/answers/candidates.jsonl",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "evals/hw2/judge_calibration/human_reviews.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "results/hw2/e2e_v2/20261130T095555Z_414dbecb/report.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/history/HW1_HW2_REPORT_ae1a3b55.md#hw2-report",
+    "exists": true,
+    "fragment_exists": true
+  },
+  {
+    "document": "README.md",
+    "target": ".github/workflows/hw2-evals.yml",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW2_REMOTE_RUNS.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW2_CI.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW2_SUBMISSION.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW2_REMOTE_RUNS.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "docs/HW2_PACKING_COMPLETENESS.md",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "docs/hw3/REFLECTION_JOURNAL.md",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "docs/hw3/DEVELOPMENT_EVIDENCE.md",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "docs/hw3/base.json",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "evals/hw3/tasks.jsonl",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "docs/hw3/SEARCH_TOOL_EVIDENCE.md",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "prompts/hw3/tools/v1",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "docs/hw3/AGENT_LOOP_EVIDENCE.md",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "docs/hw3/QWEN3_VALIDATION.md",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "docs/hw3/NATIVE_TOOL_COMPATIBILITY.md",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "docs/hw3/PACKING_FINAL_BUDGET.md",
+    "exists": true
+  },
+  {
+    "document": "REFLECTION.md",
+    "target": "REPORT.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "COURSE_RUBRIC_SNAPSHOT.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../SUBMISSION_CHECKLIST.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../prompts/hw3/tools/v1",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../prompts/hw3/tools/v3",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../prompts/hw3/tools/v4",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../hw3/agent.py",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../hw3/failure_boundary.py",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../hw3/tests",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../hw3/notes_client.py",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../hw3/notes_server.py",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../hw3/note_store.py",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "evidence/submission_demo_first_20261207.json",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../README.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../hw3/overlay_rag.py",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../REPORT.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "SESSION_MEMORY.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "MEMORY_LIVE_TRANSCRIPT.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../evals/hw3/cases/v1/tasks.json",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../evals/hw3/gold/v1",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../REPORT.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../REFLECTION.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "REFLECTION_JOURNAL.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../README.md",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../.env.example",
+    "exists": true
+  },
+  {
+    "document": "docs/hw3/SUBMISSION_CHECKLIST.md",
+    "target": "../../hw3/__main__.py",
+    "exists": true
+  }
+]

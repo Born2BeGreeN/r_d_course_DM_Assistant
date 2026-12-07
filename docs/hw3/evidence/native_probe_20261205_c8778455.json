@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "native_call_observed": true,
+  "tool_result_validated": true,
+  "result_fed_back": true,
+  "final_value_verified": true,
+  "events": [
+    {
+      "turn": 1,
+      "duration_s": 43.0,
+      "done_reason": "stop",
+      "native_call_count": 1,
+      "content_chars": 0,
+      "usage": {
+        "prompt_eval_count": 222,
+        "eval_count": 758
+      }
+    },
+    {
+      "turn": 2,
+      "duration_s": 34.172,
+      "done_reason": "stop",
+      "native_call_count": 0,
+      "content_chars": 21,
+      "usage": {
+        "prompt_eval_count": 278,
+        "eval_count": 378
+      }
+    }
+  ],
+  "profile": {
+    "context_tokens": 4096,
+    "output_tokens_per_turn": 1024,
+    "max_model_calls": 2,
+    "timeout_per_call_s": 75,
+    "deadline_s": 150
+  },
+  "validated_arguments": {
+    "key": "alpha"
+  },
+  "synthetic_tool_result": {
+    "key": "alpha",
+    "value": "a2a24544d4874784"
+  },
+  "stop_reason": "verified_roundtrip",
+  "final_answer": "Код: a2a24544d4874784",
+  "elapsed_s": 77.172,
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "ollama_version": "0.40.13",
+  "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+  ],
+  "thinking": {
+    "values": [
+      true
+    ],
+    "default": true
+  },
+  "template_sha256": "2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+  "template": "{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}{{ .System }}\n\n{{ end }}\n{{- if .Tools }}# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}{{ end }}\n{{- if .ToolCalls }}\n{{- range .ToolCalls }}\n<tool_call>\n{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n</tool_call>\n{{- end }}\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n<think>\n{{ end }}\n{{- end }}",
+  "prompt_sha256": "6ad4acbf66d8f07bac01ca7e170b27a2a95a1473a7cb0e367168ce2195dd7322",
+  "probe_version": "1.0.0",
+  "limitation": "Synthetic tool protocol only; not HW2 retrieval or full agent evaluation."
+}

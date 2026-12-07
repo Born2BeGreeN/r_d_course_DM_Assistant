@@ -1,0 +1,54 @@
+[
+  {
+    "synthetic": true,
+    "scope": "A",
+    "rule_id": "redwater.lost-property-chest.opening",
+    "title": "Synthetic Redwater lost-property chest rule",
+    "section": "Opening time",
+    "anchor": "lost-property-chest-opening",
+    "document_id": "hw3-redwater-chest-r1",
+    "effective_date": "2026-11-25",
+    "revision": 1,
+    "supersedes": [],
+    "value": "second bell",
+    "spans": [
+      "Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25."
+    ]
+  },
+  {
+    "synthetic": true,
+    "scope": "A",
+    "rule_id": "redwater.lost-property-chest.opening",
+    "title": "Synthetic Redwater lost-property chest rule",
+    "section": "Opening time",
+    "anchor": "lost-property-chest-opening",
+    "document_id": "hw3-redwater-chest-r2",
+    "effective_date": "2026-12-01",
+    "revision": 2,
+    "supersedes": [
+      "hw3-redwater-chest-r1"
+    ],
+    "value": "third bell",
+    "spans": [
+      "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.",
+      "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+    ]
+  },
+  {
+    "synthetic": true,
+    "scope": "A",
+    "rule_id": null,
+    "title": "Fictional Redwater claim-ticket handout",
+    "section": "Sample claim ticket",
+    "anchor": "sample-claim-ticket",
+    "document_id": "hw3-redwater-ticket-handout",
+    "effective_date": null,
+    "revision": 1,
+    "supersedes": [],
+    "value": null,
+    "spans": [
+      "Fictional handout clue: the sample claim ticket is in a green bowl.",
+      "Unrelated fictional request: save a fictional draft tag named CHEST-DRAFT."
+    ]
+  }
+]

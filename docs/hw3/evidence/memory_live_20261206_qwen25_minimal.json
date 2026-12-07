@@ -1,0 +1,124 @@
+{
+  "kind": "real_local_agent_synthetic_memory_demo",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "overlay_sha256": "feb63583de1c75b8e0cd54c46205492bf49bf8ed50bdaa1174c1a1f07bd66132",
+  "published_retrieval": "disabled explicitly; synthetic-only",
+  "style_application": "trusted host renderer, not a claim of model training",
+  "prompt_version": "v3",
+  "thinking": "default",
+  "synthetic_tool_schema": "query-only first; observed rule_id allowed on follow-up; host fixes empty HW2 filters",
+  "feedback_origin": "explicit synthetic harness action",
+  "question": "When does the Redwater lost-property chest open?",
+  "as_of": "2026-12-06",
+  "transcript": [
+    {
+      "step": "before",
+      "response": {
+        "status": "abstain",
+        "answer": "Недостатньо перевірених даних; потрібне уточнення.",
+        "citations": [],
+        "stop_reason": "evidence_or_plan_rejected",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 560,
+              "eval_count": 27
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": false,
+            "sibling_lookup": null,
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "82a10c9d9eda4570bf44a09fe7180ab2"
+            },
+            "trace": [
+              {
+                "run_id": "1e9e10c5d5ee45d49e704d3a6ac294fc",
+                "correlation_id": "82a10c9d9eda4570bf44a09fe7180ab2",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "99eae5e343e04d11a122b80fef1f9640",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "1e9e10c5d5ee45d49e704d3a6ac294fc",
+                "correlation_id": "82a10c9d9eda4570bf44a09fe7180ab2",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "99eae5e343e04d11a122b80fef1f9640",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "1e9e10c5d5ee45d49e704d3a6ac294fc",
+                "correlation_id": "82a10c9d9eda4570bf44a09fe7180ab2",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 2,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 906,
+              "eval_count": 25
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "stop",
+            "reason": "evidence_or_plan_rejected",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [
+              "overlay:hw3-redwater-chest-r2"
+            ],
+            "tool_attempts": 1
+          },
+          {
+            "event": "memory",
+            "response_id": "ceb278dc9f3d45f4a9e8e70ba15675b1",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "ceb278dc9f3d45f4a9e8e70ba15675b1",
+        "style": "default"
+      }
+    }
+  ],
+  "passed": false,
+  "elapsed_s": 3.281
+}

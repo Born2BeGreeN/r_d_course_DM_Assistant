@@ -1,0 +1,36 @@
+[
+  {
+    "call": 13,
+    "input_tokens": 1287,
+    "output_tokens": 84,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 179.06199999991804
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 2.859
+  },
+  {
+    "call": 14,
+    "input_tokens": 1593,
+    "output_tokens": 130,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 8192,
+      "think": "model_default",
+      "timeout_s": 173.953000000678
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 4.188
+  }
+]

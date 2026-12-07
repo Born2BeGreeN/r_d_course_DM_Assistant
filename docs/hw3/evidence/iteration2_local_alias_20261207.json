@@ -1,0 +1,12 @@
+{
+  "alias": {
+    "tag": "qwen3-hw3:4b",
+    "digest": "3b917c84aa69ec0152101a7e68d54adc171e18ee2590c48e42d8b3f1a620e78f"
+  },
+  "base_after_create": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "creation": "success; reused existing weight layer 3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+  "no_download_or_quantization": true
+}

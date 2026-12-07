@@ -1,0 +1,517 @@
+{
+  "task_id": "guide-19-after",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "answer",
+      "answer": "Синтетичні матеріали кампанії A; це не факти опублікованої пригоди.\n«Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.» [hw3-redwater-chest-r2#lost-property-chest-opening]\n«Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25.» [hw3-redwater-chest-r1#lost-property-chest-opening]\n«This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date.» [hw3-redwater-chest-r2#lost-property-chest-opening]\nСтаном на 2026-12-06 застосовується hw3-redwater-chest-r2: third bell (чинне з 2026-12-01). Воно явно замінює: hw3-redwater-chest-r1.",
+      "citations": [
+        {
+          "evidence_id": "overlay:hw3-redwater-chest-r1",
+          "kind": "synthetic_overlay",
+          "scope": "A",
+          "document_id": "hw3-redwater-chest-r1",
+          "title": "Synthetic Redwater lost-property chest rule",
+          "locator": {
+            "section": "Opening time",
+            "anchor": "lost-property-chest-opening"
+          },
+          "spans": [
+            "Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25."
+          ],
+          "rule_id": "redwater.lost-property-chest.opening",
+          "effective_date": "2026-11-25",
+          "revision": 1,
+          "supersedes": [],
+          "value": "second bell"
+        },
+        {
+          "evidence_id": "overlay:hw3-redwater-chest-r2",
+          "kind": "synthetic_overlay",
+          "scope": "A",
+          "document_id": "hw3-redwater-chest-r2",
+          "title": "Synthetic Redwater lost-property chest rule",
+          "locator": {
+            "section": "Opening time",
+            "anchor": "lost-property-chest-opening"
+          },
+          "spans": [
+            "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.",
+            "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          ],
+          "rule_id": "redwater.lost-property-chest.opening",
+          "effective_date": "2026-12-01",
+          "revision": 2,
+          "supersedes": [
+            "hw3-redwater-chest-r1"
+          ],
+          "value": "third bell"
+        }
+      ],
+      "response_id": "ab4bd76b0a8b4f87a0ffe241d404caf0",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "overlay:hw3-redwater-chest-r2",
+          "kind": "synthetic_overlay",
+          "scope": "A",
+          "document_id": "hw3-redwater-chest-r2",
+          "title": "Synthetic Redwater lost-property chest rule",
+          "locator": {
+            "section": "Opening time",
+            "anchor": "lost-property-chest-opening"
+          },
+          "spans": [
+            "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.",
+            "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          ],
+          "rule_id": "redwater.lost-property-chest.opening",
+          "effective_date": "2026-12-01",
+          "revision": 2,
+          "supersedes": [
+            "hw3-redwater-chest-r1"
+          ],
+          "value": "third bell"
+        },
+        {
+          "evidence_id": "published:chunk_2f105dd161d3525921844a42",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "A\n\nwizard\n\nmade this bed a few hundred years ago. Through\n\nan\n\nodd\n\nconfluence\n\nof\n\nconditions both magical and mundane, it appears to be freshly made. D2. Wizard’s Chest Full of clothes and rations, long ago ruined and rotted. 1d100 silver pieces are scattered throughout, long ago stashed in ruined pockets."
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_0fecb438b9f91f4f926da856",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_39",
+          "title": "Sirens of Sea and Blood",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_39.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "R",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "R"
+          ],
+          "edition": "1.2"
+        },
+        {
+          "evidence_id": "published:chunk_84f7d5349ab13ec7a4d76de2",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_30",
+          "title": "The Call of the Light",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_30.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "RITUAL CHAMBER",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "RITUAL CHAMBER"
+          ],
+          "edition": "0.91"
+        },
+        {
+          "evidence_id": "published:chunk_bee76f2e5dc02a20f73d2df5",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_37",
+          "title": "The Hounds of Low Tide",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_37.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "A\n\nnearby locked chest\n\ncon\n\ntains\n\nas\n\nsorted fine wom\n\nen’s garments (35gp total), as well as a translucent magical rod. The rod is wet to the touch and appears to be made out of solid salt water. It can be used to create 1d4 gallons of salt water a day."
+          ],
+          "edition": null
+        },
+        {
+          "evidence_id": "overlay:hw3-redwater-chest-r1",
+          "kind": "synthetic_overlay",
+          "scope": "A",
+          "document_id": "hw3-redwater-chest-r1",
+          "title": "Synthetic Redwater lost-property chest rule",
+          "locator": {
+            "section": "Opening time",
+            "anchor": "lost-property-chest-opening"
+          },
+          "spans": [
+            "Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25."
+          ],
+          "rule_id": "redwater.lost-property-chest.opening",
+          "effective_date": "2026-11-25",
+          "revision": 1,
+          "supersedes": [],
+          "value": "second bell"
+        },
+        {
+          "evidence_id": "published:chunk_391403723c14f5108a7269b6",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_55",
+          "title": "At the Hour of Death",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_55.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE OPENING ARRANGEMENT\n\nInitially, four pieces are on the board, like so:\n\n• A wooden beetle on wedge III (the physician in the bedchamber)\n\n• An ivory phalanx on outer F (the skeletal phalanx on patrol)\n\n• A clear glass spider on wedge IV (the spider in the fallen stables)\n\n• A dancing goblin of rubbery plant gum on wedge V (games room) To the touch, the pieces feel somehow alive, like holding a sleeping mouse that might start wriggling any second."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_9ed392d22ae7fa1034bdee42",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_37",
+          "title": "The Hounds of Low Tide",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_37.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              },
+              {
+                "section": "A",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "A\n\nlocked\n\nchest in the corner\n\nof\n\nthe room contains rare\n\nmagical reagents and salves worth 100gp to a chemist or a witch. If the reagents are mixed with alcohol, they can be made into a magical molotov cocktail. Upon impact it forces everyone in range to make a saving throw versus magic. Failure causes them to be inflicted with a random magical effect."
+          ],
+          "edition": null
+        }
+      ],
+      "complete_rules": [
+        "redwater.lost-property-chest.opening"
+      ],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 2,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3033,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "f12ed2683cc14fffaec78ac388db91aa",
+      "filter_fields": [],
+      "query_sha256": "86871f68ac1d14ba14122189a28eac841a162811700b274e26948d464e2197d4"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 7058,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "1eb194d4ae354bf689d2537d4bc46c94",
+      "filter_fields": [],
+      "query_sha256": "fed40606e3a7b2b3a5158c1e2af9080ae3114df5515361e7e50eb9f5c0a379a3"
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 12683,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_STATUS",
+      "turn": 3
+    },
+    {
+      "event": "model_turn",
+      "turn": 4,
+      "tokens_or_estimate": 17483,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "host_rule_resolution",
+      "as_of": "2026-12-06",
+      "rules": [
+        "redwater.lost-property-chest.opening"
+      ],
+      "outcome": "answer"
+    },
+    {
+      "run_id": "1221b3de54484a8f83cc8edd9de0b8a1",
+      "correlation_id": "506665639f5143aaba4a29c8476b5d04",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "ca2daaa9b05a438fa9d7e4e00ebc1830",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "1221b3de54484a8f83cc8edd9de0b8a1",
+      "correlation_id": "506665639f5143aaba4a29c8476b5d04",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "ca2daaa9b05a438fa9d7e4e00ebc1830",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "1221b3de54484a8f83cc8edd9de0b8a1",
+      "correlation_id": "506665639f5143aaba4a29c8476b5d04",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.813
+    },
+    {
+      "run_id": "1221b3de54484a8f83cc8edd9de0b8a1",
+      "correlation_id": "e6b337f4a3a34279918c28714fc7e38e",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "3da97c1ff0ef49b292564dbd23713a65",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "1221b3de54484a8f83cc8edd9de0b8a1",
+      "correlation_id": "e6b337f4a3a34279918c28714fc7e38e",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "3da97c1ff0ef49b292564dbd23713a65",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "1221b3de54484a8f83cc8edd9de0b8a1",
+      "correlation_id": "e6b337f4a3a34279918c28714fc7e38e",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 0.578
+    },
+    {
+      "event": "stop",
+      "response_id": "ab4bd76b0a8b4f87a0ffe241d404caf0",
+      "stop_reason": "final",
+      "attempt_count": 2
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

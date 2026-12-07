@@ -1,0 +1,60 @@
+[
+  {
+    "call": 46,
+    "billing_call_id": "0a4c8d127a0943eaac4b5e409a50d7c3",
+    "input_tokens": 2991,
+    "output_tokens": 36,
+    "api_charge_usd": 0.00024945,
+    "reserved_upper_usd": 0.0201216,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "model": "gpt-4o-mini-2024-07-18",
+      "temperature": 0,
+      "max_tokens": 1536,
+      "timeout_s": 179.21900000050664,
+      "context_window": 128000,
+      "driver_context_argument": 8192,
+      "structured_final": false,
+      "parallel_tool_calls": false,
+      "transport_retries": 0
+    },
+    "cached_input_tokens": 2944,
+    "returned_model": "gpt-4o-mini-2024-07-18",
+    "provider_request_id": "chatcmpl-EsaNvvmZMhA8mTnBa6BnvCnasoGPV",
+    "outcome": "returned",
+    "done_reason": "tool_calls",
+    "tool_call_count": 1,
+    "content_chars": 0,
+    "duration_s": 1.313
+  },
+  {
+    "call": 47,
+    "billing_call_id": "b1efc5cb7464434b89613e04e3e48acf",
+    "input_tokens": 2070,
+    "output_tokens": 35,
+    "api_charge_usd": 0.0002547,
+    "reserved_upper_usd": 0.0201216,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "model": "gpt-4o-mini-2024-07-18",
+      "temperature": 0,
+      "max_tokens": 1536,
+      "timeout_s": 175.46900000050664,
+      "context_window": 128000,
+      "driver_context_argument": 8192,
+      "structured_final": true,
+      "parallel_tool_calls": false,
+      "transport_retries": 0
+    },
+    "cached_input_tokens": 1024,
+    "returned_model": "gpt-4o-mini-2024-07-18",
+    "provider_request_id": "chatcmpl-EsaNzz3abZPSne4qeW29RqdL8xco7",
+    "outcome": "returned",
+    "done_reason": "stop",
+    "tool_call_count": 0,
+    "content_chars": 101,
+    "duration_s": 1.453
+  }
+]

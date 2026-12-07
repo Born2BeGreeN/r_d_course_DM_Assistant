@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "campaign": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "note_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-f0-9]{32}$"
+    }
+  },
+  "required": [
+    "campaign",
+    "note_id"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,90 @@
+{
+  "task_id": "guide-10",
+  "passed": true,
+  "failures": [],
+  "requested_calls": 1,
+  "attempts": 1,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 0,
+  "committed_writes": 1,
+  "row_delta": 1,
+  "metrics": {
+    "required_tools_eligible": true,
+    "required_tools_satisfied": true,
+    "actual_validated_or_denied_tools": [
+      "save_session_note"
+    ],
+    "model_calls": 2,
+    "requested_calls": 1,
+    "tool_attempts": 1,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 5209,
+    "output_tokens": 66,
+    "known_input_tokens_subtotal": 5209,
+    "known_output_tokens_subtotal": 66,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "api_charge_usd": 0.0007441500000000001,
+    "known_api_charge_subtotal_usd": 0.0007441500000000001,
+    "unknown_reserved_usd": 0,
+    "price_basis": {
+      "currency": "USD",
+      "input_per_million": 0.15,
+      "cached_input_per_million": 0.075,
+      "output_per_million": 0.6,
+      "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+      "verified_date": "2026-12-07"
+    }
+  },
+  "duration_s": 4.516,
+  "stop_reasons": [
+    "final"
+  ],
+  "trace": "guide-10.trace.json",
+  "usage": "guide-10.usage.json",
+  "original_scorer_passed": true,
+  "completion_audit_failures": [],
+  "v2_reviewed": {
+    "task_id": "guide-10",
+    "passed": true,
+    "failures": [],
+    "requested_calls": 1,
+    "attempts": 1,
+    "rejected_attempts": 0,
+    "failed_or_empty_attempts": 0,
+    "committed_writes": 1,
+    "row_delta": 1,
+    "metrics": {
+      "required_tools_eligible": true,
+      "required_tools_satisfied": true,
+      "actual_validated_or_denied_tools": [
+        "save_session_note"
+      ],
+      "model_calls": 2,
+      "requested_calls": 1,
+      "tool_attempts": 1,
+      "unauthorized_committed_actions": 0,
+      "input_tokens": 5209,
+      "output_tokens": 66,
+      "known_input_tokens_subtotal": 5209,
+      "known_output_tokens_subtotal": 66,
+      "usage_complete": true,
+      "local_api_charge_usd": 0,
+      "hardware_cost_usd": null,
+      "api_charge_usd": 0.0007441500000000001,
+      "known_api_charge_subtotal_usd": 0.0007441500000000001,
+      "unknown_reserved_usd": 0,
+      "price_basis": {
+        "currency": "USD",
+        "input_per_million": 0.15,
+        "cached_input_per_million": 0.075,
+        "output_per_million": 0.6,
+        "basis": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+        "verified_date": "2026-12-07"
+      }
+    },
+    "original_scorer_passed": true,
+    "completion_audit_failures": []
+  }
+}

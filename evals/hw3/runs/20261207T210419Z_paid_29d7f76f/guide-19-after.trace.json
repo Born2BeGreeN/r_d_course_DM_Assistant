@@ -1,0 +1,407 @@
+{
+  "task_id": "guide-19-after",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Неповний результат: знайдені уривки ще не утворюють повної відповіді. «THE OPENING ARRANGEMENT\n\nInitially, four pieces are on the board, like so:\n\n• A wooden beetle on wedge III (the physician in the bedchamber)\n\n• An ivory phalanx on outer F (the skeletal phalanx on patrol)\n\n• A clear glass spider on wedge IV (the spider in the fallen stables)\n\n• A dancing goblin of rubbery plant gum on wedge V (games room) To the to» [published:chunk_391403723c14f5108a7269b6] «UPSTREAM TO» [published:chunk_1a82e002f0f066e3f04752fd] Застосовність і решта запитаних деталей залишаються невідомими.",
+      "citations": [
+        {
+          "evidence_id": "published:chunk_391403723c14f5108a7269b6",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_55",
+          "title": "At the Hour of Death",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_55.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE OPENING ARRANGEMENT\n\nInitially, four pieces are on the board, like so:\n\n• A wooden beetle on wedge III (the physician in the bedchamber)\n\n• An ivory phalanx on outer F (the skeletal phalanx on patrol)\n\n• A clear glass spider on wedge IV (the spider in the fallen stables)\n\n• A dancing goblin of rubbery plant gum on wedge V (games room) To the touch, the pieces feel somehow alive, like holding a sleeping mouse that might start wriggling any second."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_1a82e002f0f066e3f04752fd",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_43",
+          "title": "Do it for the Beast",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_43.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "UPSTREAM TO",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "UPSTREAM TO"
+          ],
+          "edition": "1.2"
+        }
+      ],
+      "response_id": "606f7f26038844c7b4f33b98aab0af96",
+      "stop_reason": "search_followup_budget",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_391403723c14f5108a7269b6",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_55",
+          "title": "At the Hour of Death",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_55.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              },
+              {
+                "section": "THE OPENING ARRANGEMENT",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE OPENING ARRANGEMENT\n\nInitially, four pieces are on the board, like so:\n\n• A wooden beetle on wedge III (the physician in the bedchamber)\n\n• An ivory phalanx on outer F (the skeletal phalanx on patrol)\n\n• A clear glass spider on wedge IV (the spider in the fallen stables)\n\n• A dancing goblin of rubbery plant gum on wedge V (games room) To the touch, the pieces feel somehow alive, like holding a sleeping mouse that might start wriggling any second."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_1a82e002f0f066e3f04752fd",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_43",
+          "title": "Do it for the Beast",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_43.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "UPSTREAM TO",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "UPSTREAM TO"
+          ],
+          "edition": "1.2"
+        },
+        {
+          "evidence_id": "published:chunk_e83de04f3456ca77b7bf2f4f",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_41",
+          "title": "Can't Sleep—Clowns Will Eat Me",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_41.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "INN",
+                "anchor": null
+              },
+              {
+                "section": "INN",
+                "anchor": null
+              },
+              {
+                "section": "INN",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "INN\n\nCopyright © 2018 Stephanie Bryant & Michael Prescott — CC-BY-NC 4.0 — cbna — More at http://blog.trilemma.com\n\nv1.0 pg. 1/2"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_9b47bc1e43780e045fa1c334",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_39",
+          "title": "Sirens of Sea and Blood",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_39.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "by Kira Magrann | art Michael Prescott | editing Andrew Young",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "by Kira Magrann | art Michael Prescott | editing Andrew Young"
+          ],
+          "edition": "1.2"
+        },
+        {
+          "evidence_id": "published:chunk_f55225ab3da695f21ce7d709",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_30",
+          "title": "The Call of the Light",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_30.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "R NEARBY",
+                "anchor": null
+              },
+              {
+                "section": "R NEARBY",
+                "anchor": null
+              },
+              {
+                "section": "R NEARBY",
+                "anchor": null
+              },
+              {
+                "section": "R NEARBY",
+                "anchor": null
+              },
+              {
+                "section": "R NEARBY",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "R NEARBY\n\no is entombed in will emerge at a ople’s need. [mis-\n\ndfather’s time, a o the tower and a helm that let ird. [true] moaning he tower n [true] the full oden down r. The m and in his\n\nwarriors ny came e t .\n\ner has urn- ower; is tall ne arm, s short, with [misleading]"
+          ],
+          "edition": "0.91"
+        }
+      ],
+      "complete_rules": [
+        "hw3-redwater-chest-r1"
+      ],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 2,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3153,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "edc141192c8c413189c103cfda44087c",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "5d67709d42a8eed9a65eb69a9e7d04bb89d43d461674025783992f9a46c7dca9"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 6374,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "bec7dab80bcd4221bf4c39708f476fd1",
+      "filter_fields": [],
+      "query_sha256": "5d67709d42a8eed9a65eb69a9e7d04bb89d43d461674025783992f9a46c7dca9"
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 10654,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "5c40d59e1f09499f89e28c5f68072ecb",
+      "correlation_id": "5c1e7e5759984523923ad3bad87cdcce",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "c9dc6413055747b5b4cb06da893e9446",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "5c40d59e1f09499f89e28c5f68072ecb",
+      "correlation_id": "5c1e7e5759984523923ad3bad87cdcce",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "c9dc6413055747b5b4cb06da893e9446",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "5c40d59e1f09499f89e28c5f68072ecb",
+      "correlation_id": "5c1e7e5759984523923ad3bad87cdcce",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "run_id": "5c40d59e1f09499f89e28c5f68072ecb",
+      "correlation_id": "d4a0d6b3fd994669a0e711b23d82ef61",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "7affdecd7608411aa85e0accf0437acd",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "5c40d59e1f09499f89e28c5f68072ecb",
+      "correlation_id": "d4a0d6b3fd994669a0e711b23d82ef61",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "7affdecd7608411aa85e0accf0437acd",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "5c40d59e1f09499f89e28c5f68072ecb",
+      "correlation_id": "d4a0d6b3fd994669a0e711b23d82ef61",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.688
+    },
+    {
+      "event": "stop",
+      "response_id": "606f7f26038844c7b4f33b98aab0af96",
+      "stop_reason": "search_followup_budget",
+      "attempt_count": 2
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

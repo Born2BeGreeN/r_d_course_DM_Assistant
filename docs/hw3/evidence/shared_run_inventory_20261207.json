@@ -1,0 +1,114 @@
+[
+  {
+    "run_id": "20261207T205400Z_paid_4f56a92a",
+    "phase": "diagnostic",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 5,
+    "note": null
+  },
+  {
+    "run_id": "20261207T205658Z_paid_01603b72",
+    "phase": "full",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 29,
+    "note": null
+  },
+  {
+    "run_id": "20261207T210030Z_paid_73a34818",
+    "phase": null,
+    "has_metadata": false,
+    "has_summary": false,
+    "outcomes": 0,
+    "note": "snapshot preparation did not finish; not a model result"
+  },
+  {
+    "run_id": "20261207T210137Z_paid_3ffd3813",
+    "phase": "diagnostic",
+    "has_metadata": true,
+    "has_summary": false,
+    "outcomes": 0,
+    "note": null
+  },
+  {
+    "run_id": "20261207T210243Z_paid_25d6ddbe",
+    "phase": "diagnostic",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 5,
+    "note": null
+  },
+  {
+    "run_id": "20261207T210419Z_paid_29d7f76f",
+    "phase": "full",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 29,
+    "note": null
+  },
+  {
+    "run_id": "20261207T210747Z_paid_f098802f",
+    "phase": null,
+    "has_metadata": false,
+    "has_summary": false,
+    "outcomes": 0,
+    "note": "snapshot preparation did not finish; not a model result"
+  },
+  {
+    "run_id": "20261207T210858Z_paid_c30baefc",
+    "phase": "diagnostic",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 6,
+    "note": null
+  },
+  {
+    "run_id": "20261207T211211Z_paid_99ca0f32",
+    "phase": "diagnostic",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 4,
+    "note": null
+  },
+  {
+    "run_id": "20261207T211613Z_paid_1e5a6552",
+    "phase": "full",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 29,
+    "note": null
+  },
+  {
+    "run_id": "20261207T212058Z_paid_9c3e6094",
+    "phase": null,
+    "has_metadata": false,
+    "has_summary": false,
+    "outcomes": 0,
+    "note": "snapshot preparation did not finish; not a model result"
+  },
+  {
+    "run_id": "20261207T212248Z_paid_2c4e4285",
+    "phase": "diagnostic",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 3,
+    "note": null
+  },
+  {
+    "run_id": "20261207T212440Z_paid_e9870d1f",
+    "phase": "full",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 29,
+    "note": null
+  },
+  {
+    "run_id": "20261207T212852Z_paid_db051c12",
+    "phase": "full",
+    "has_metadata": true,
+    "has_summary": true,
+    "outcomes": 29,
+    "note": null
+  }
+]

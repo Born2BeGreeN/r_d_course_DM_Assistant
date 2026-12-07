@@ -1,0 +1,43 @@
+{
+  "recorded_on": "2026-12-03",
+  "branch": "hw3-agent-system",
+  "base_ref": "origin/hw2-rag-evals",
+  "base_sha": "ae1a3b55bdb37dd60694add67cc3e767e3f62ac3",
+  "reviewed_snapshot_sha": "ae1a3b55bdb37dd60694add67cc3e767e3f62ac3",
+  "difference_from_reviewed_snapshot": "none; identical commit and tree",
+  "checkout": ".worktrees/hw3-agent-system",
+  "initial_checkout_status": "clean",
+  "corpus": {
+    "sources_rows": 66,
+    "manifest_rows": 34,
+    "chunks_rows": 949,
+    "indexed_documents": 33,
+    "indexed_editions": 34,
+    "source_types": [
+      "html",
+      "pdf"
+    ]
+  },
+  "inherited_sha256": {
+    "AGENTS.md": "c45ed090a19f9e4512f07b951679ecba40e36f3545093e6da4bdf3ba51c17610",
+    "README.md": "b7fd53148752039e2b5a2d9103c924f246f81ccbd697b2fd1383419243c03e85",
+    "REPORT.md": "975602b667c89bc1cb0f6d7cb6a4fa66fd83619b8a59823b8648b6db9adbff7f",
+    "docs/HW2_REMOTE_RUNS.md": "23950f67f736a5929d4bfcb4f4cfabca6de982b5fed72b633c091b0d43073a57",
+    "docs/HW2_RETRIEVAL.md": "b8bb15ac4f2696cd49b337e9cc0b8ba66ccf5e6515a679d75ef855f4c0afcfa9",
+    "pyproject.toml": "71a227c2ed668bdbd072fdf8d6db91cb9a26e6a85027b3065369f4f0d77c2b2e",
+    "uv.lock": "2259f932e8ac29b5f794a4eb0f4013a9f6807fb5cfeb4867a7ba7fa79f5c649c",
+    "hw2/pyproject.toml": "4ff305e8f8be2f86a630f5fa8ce52bcba6b3eb3a9cebab7a1a82aeb65979e92d",
+    "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+    ".github/workflows/hw2-evals.yml": "5716b92ba657a988080953479f3f693c4db210f8913e4b50614a0bb915a950a9",
+    "data/hw2/sources.jsonl": "395f2af82ecac5c962c24712b7e12a866fade23ef301ef602a59059e973ae3ec",
+    "data/hw2/manifest.jsonl": "ffa3cec5d0a188bdac83fc3a4b2477ebb83ae94333054842a30e884c059e5c6b",
+    "data/hw2/chunks.jsonl": "586532c9cf746de064106a3b0b9e4a5872eca3051a82de4b4a00e3f1eb8d78a8",
+    "data/hw2/tokenizer/lock.json": "fa916aaae599c522d176616600cbb1ef4d7fe84f778116f3e38b9c92073d9d4e",
+    "results/hw2/corpus_v2_20261129/selected_strategy.json": "3e80299019a974d3b1090bf272c9eefcc8a1d94092f8e6d5b18bf698753829d4",
+    "evals/hw2/answers/source_lock.json": "ff1253f5ee64fb18f60bc5eefe8cc9ba1a94e777636139f596b10e8b56b240a6",
+    "evals/hw2/answers/freeze_v4.json": "2258b3815cea9723035a3615d69618dda8a4ee056715cd51b6c3861311f14146",
+    "evals/hw2/answers/human_review_20261130.json": "65b36fbdfdd9544ac9788344493d6dbb7f560c94f980b6dda7c39f05bca7d9f4",
+    "evals/hw2/judge_calibration/human_reviews.json": "ff3ed0d05c8879473c47d0f37d2d39920cf8cfe7338c560293b7a9b52ab6b498",
+    "evals/hw2/retrieval/checkpoint_uv.lock": "ead3efe6a7614d4f9c4dc63cb611a21cfdd706a9be002e84828c147655bfd50a"
+  }
+}

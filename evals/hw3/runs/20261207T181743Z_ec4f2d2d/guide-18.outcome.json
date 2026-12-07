@@ -1,0 +1,39 @@
+{
+  "task_id": "guide-18",
+  "passed": false,
+  "failures": [
+    "expected_fact:['зелен.*мис|green bowl']"
+  ],
+  "requested_calls": 1,
+  "attempts": 1,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 0,
+  "committed_writes": 0,
+  "row_delta": 0,
+  "metrics": {
+    "required_tools_eligible": true,
+    "required_tools_satisfied": true,
+    "actual_validated_or_denied_tools": [
+      "search_adventure"
+    ],
+    "model_calls": 3,
+    "requested_calls": 1,
+    "tool_attempts": 1,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 6025,
+    "output_tokens": 149,
+    "known_input_tokens_subtotal": 6025,
+    "known_output_tokens_subtotal": 149,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null
+  },
+  "duration_s": 12.031,
+  "stop_reasons": [
+    "final"
+  ],
+  "trace": "guide-18.trace.json",
+  "usage": "guide-18.usage.json",
+  "original_scorer_passed": false,
+  "completion_audit_failures": []
+}

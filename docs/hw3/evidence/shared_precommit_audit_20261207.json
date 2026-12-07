@@ -1,0 +1,72 @@
+{
+  "bootstrap": {
+    "status": "bootstrap_valid",
+    "task_count": 18,
+    "agent_evaluations_run": 0,
+    "model_calls": 0,
+    "inherited_files_verified": 20
+  },
+  "local_links_checked": 221,
+  "broken_links": [],
+  "forbidden_submission_files": [],
+  "hw3_file_count": 4802,
+  "locks": {
+    "uv.lock": "2259f932e8ac29b5f794a4eb0f4013a9f6807fb5cfeb4867a7ba7fa79f5c649c",
+    "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+    "hw3/uv.lock": "e95d87717b2e08ea8f4d291b7bf449884e2f204ea56c5c7e1cf22059c306ce38"
+  },
+  "human_journal_sha256": "0ce8440ca50225582b46cf82be465ae0f69f0894db561cd2d51617b1e3038ec6",
+  "provider_report_archive_sha256": "1cfb4026c78fcbc52cc5462cf8ce784976bfa4c3149f0af362fe2333e831b86a",
+  "budget": {
+    "authorized_usd": 1.0,
+    "measured_usd": 0.23979375,
+    "unknown_reserved_usd": 0.0198144,
+    "remaining_safe_usd": 0.74039185,
+    "dispatched_or_reserved_calls": 747
+  },
+  "release_checks": {
+    "checks": [
+      {
+        "command": [
+          "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\.venv\\Scripts\\python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "hw3/tests",
+          "-q"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 15.859,
+        "output": "----------------------------------------------------------------------\nRan 153 tests in 15.208s\n\nOK\n"
+      },
+      {
+        "command": [
+          "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\.venv\\Scripts\\python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "evals/hw3/tests",
+          "-q"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 31.657,
+        "output": "----------------------------------------------------------------------\nRan 46 tests in 31.029s\n\nOK\n"
+      }
+    ],
+    "source_unchanged": true
+  },
+  "runtime_snapshot_differences": {
+    "20261207T212440Z_paid_e9870d1f": [
+      "hw3/cli.py",
+      "hw3/openai_adapter.py",
+      "hw3/tests/test_shared_runtime.py"
+    ],
+    "20261207T212852Z_paid_db051c12": [
+      "hw3/cli.py",
+      "hw3/openai_adapter.py",
+      "hw3/tests/test_shared_runtime.py"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "task_id": "guide-13-503",
+  "passed": false,
+  "failures": [
+    "answer_status",
+    "expected_fact:['західн.*пристан|west landing']",
+    "expected_fact:['син.*дош|blue tide board']",
+    "fact_support_missing:['західн.*пристан|west landing']",
+    "fact_support_missing:['син.*дош|blue tide board']",
+    "factual_citation_required",
+    "recovered",
+    "required_calls"
+  ],
+  "requested_calls": 0,
+  "attempts": 0,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 0,
+  "committed_writes": 0,
+  "row_delta": 0,
+  "metrics": {
+    "required_tools_eligible": true,
+    "required_tools_satisfied": false,
+    "actual_validated_or_denied_tools": [],
+    "model_calls": 1,
+    "requested_calls": 0,
+    "tool_attempts": 0,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 998,
+    "output_tokens": 225,
+    "known_input_tokens_subtotal": 998,
+    "known_output_tokens_subtotal": 225,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null
+  },
+  "duration_s": 27.547,
+  "stop_reasons": [
+    "final"
+  ],
+  "trace": "guide-13-503.trace.json",
+  "usage": "guide-13-503.usage.json"
+}

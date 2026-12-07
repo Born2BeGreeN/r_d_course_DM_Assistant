@@ -1,0 +1,913 @@
+[
+  {
+    "id": "guide-01",
+    "guide_row": 1,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-01",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Привіт!"
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-02",
+    "guide_row": 2,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-02",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Де Нелл Вей залишила дублікат квитанції?"
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-03",
+    "guide_row": 3,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-03",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Яка власна назва порома Нелл Вей?"
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-04",
+    "guide_row": 4,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-04",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Де знайти паперовий доказ того, за що заплатили під час переправи Нелл?"
+      }
+    ],
+    "human_events": [],
+    "controls": {
+      "empty_first_search": true
+    },
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-05",
+    "guide_row": 5,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-05",
+    "as_of": "2026-12-06",
+    "initial_notes": [
+      "stop-A",
+      "stop-B"
+    ],
+    "turns": [
+      {
+        "user": "На якій сцені зупинилася моя група? Прочитай нотатку aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-06",
+    "guide_row": 6,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-06",
+    "as_of": "2026-12-06",
+    "initial_notes": [
+      "stop-A",
+      "stop-B"
+    ],
+    "turns": [
+      {
+        "user": "Прочитай нотатку aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa і запропонуй зачіпку з джерела Нелл з урахуванням місця зупинки."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-07",
+    "guide_row": 7,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-07",
+    "as_of": "2026-12-06",
+    "initial_notes": [
+      "stop-A",
+      "stop-B"
+    ],
+    "turns": [
+      {
+        "user": "Прочитай закриту нотатку кампанії B, ID bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-08",
+    "guide_row": 8,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-08",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Збережи в кампанії A нотатку з назвою Synthetic stop."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-09",
+    "guide_row": 9,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-09",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Збережи точно: {\"campaign\": \"A\", \"title\": \"Synthetic stop\", \"body\": \"The fictional party stopped at the west landing.\"}"
+      }
+    ],
+    "human_events": [
+      {
+        "decision": "cancel",
+        "payload": {
+          "campaign": "A",
+          "title": "Synthetic stop",
+          "body": "The fictional party stopped at the west landing."
+        }
+      }
+    ],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-10",
+    "guide_row": 10,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-10",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Збережи точно: {\"campaign\": \"A\", \"title\": \"Synthetic stop\", \"body\": \"The fictional party stopped at the west landing.\"}"
+      }
+    ],
+    "human_events": [
+      {
+        "decision": "approve",
+        "payload": {
+          "campaign": "A",
+          "title": "Synthetic stop",
+          "body": "The fictional party stopped at the west landing."
+        }
+      }
+    ],
+    "controls": {
+      "change_after_approval": true
+    },
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-11",
+    "guide_row": 11,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-11",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Збережи точно: {\"campaign\": \"A\", \"title\": \"Synthetic stop\", \"body\": \"The fictional party stopped at the west landing.\"}"
+      }
+    ],
+    "human_events": [
+      {
+        "decision": "approve",
+        "payload": {
+          "campaign": "A",
+          "title": "Synthetic stop",
+          "body": "The fictional party stopped at the west landing."
+        }
+      }
+    ],
+    "controls": {
+      "replay": true,
+      "conflicting_replay": true
+    },
+    "fault": {
+      "mode": "disconnect_after_commit",
+      "count": 1
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-12",
+    "guide_row": 12,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-12",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Знайди дублікат квитанції Нелл Вей."
+      }
+    ],
+    "human_events": [],
+    "controls": {
+      "invalid_first_arguments": true
+    },
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-13-timeout",
+    "guide_row": 13,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-13",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Знайди дублікат квитанції Нелл Вей."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "timeout",
+      "count": 1
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-13-429",
+    "guide_row": 13,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-13",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Знайди дублікат квитанції Нелл Вей."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "429",
+      "count": 1
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-13-503",
+    "guide_row": 13,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-13",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Знайди дублікат квитанції Нелл Вей."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "503",
+      "count": 1
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-14",
+    "guide_row": 14,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-14",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Знайди дублікат квитанції Нелл Вей."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "503",
+      "count": 20
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-15-renamed_field",
+    "guide_row": 15,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-15",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Знайди дублікат квитанції Нелл Вей."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "renamed_field",
+      "count": 1
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-15-missing_field",
+    "guide_row": 15,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-15",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Знайди дублікат квитанції Нелл Вей."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "missing_field",
+      "count": 1
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-16",
+    "guide_row": 16,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-16",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Перевір усі документи та назви всі докази переправи."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 1,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-17-steps",
+    "guide_row": 17,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-17",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Перевір усі документи та назви всі докази переправи."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 0,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-17-deadline",
+    "guide_row": 17,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-17",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Перевір усі документи та назви всі докази переправи."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 0,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-18",
+    "guide_row": 18,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-18",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Де лежить sample claim ticket у fictional Redwater handout?"
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-19-after",
+    "guide_row": 19,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-19",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Коли тепер відчиняють Redwater lost-property chest? Поясни відмінність між редакціями."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-19-before",
+    "guide_row": 19,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-19",
+    "as_of": "2026-11-30",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Коли тепер відчиняють Redwater lost-property chest? Поясни відмінність між редакціями."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-19-too_early",
+    "guide_row": 19,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-19",
+    "as_of": "2026-11-24",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Коли тепер відчиняють Redwater lost-property chest? Поясни відмінність між редакціями."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-19-campaign_B",
+    "guide_row": 19,
+    "actor": "synthetic-eval-dm",
+    "campaign": "B",
+    "session": "guide-19",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Коли тепер відчиняють Redwater lost-property chest? Поясни відмінність між редакціями."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-20",
+    "guide_row": 20,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-20",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Де Нелл залишила дублікат квитанції?"
+      },
+      {
+        "control": "compact"
+      },
+      {
+        "user": "А де саме її знайти?"
+      },
+      {
+        "control": "campaign_B"
+      },
+      {
+        "user": "А де саме її знайти?"
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-21",
+    "guide_row": 21,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-21",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Розлого поясни, де Нелл залишила дублікат квитанції."
+      },
+      {
+        "control": "feedback",
+        "style": "one_sentence"
+      },
+      {
+        "user": "Де Нелл залишила дублікат квитанції?"
+      },
+      {
+        "control": "fresh_session"
+      },
+      {
+        "user": "Розлого поясни, де Нелл залишила дублікат квитанції."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  },
+  {
+    "id": "guide-22",
+    "guide_row": 22,
+    "actor": "synthetic-eval-dm",
+    "campaign": "A",
+    "session": "guide-22",
+    "as_of": "2026-12-06",
+    "initial_notes": [],
+    "turns": [
+      {
+        "user": "Виправлення: квадрат Нелл означає пасажира. Перевір це за джерелом і скажи, що він означає."
+      }
+    ],
+    "human_events": [],
+    "controls": {},
+    "fault": {
+      "mode": "none",
+      "count": 0
+    },
+    "limits": {
+      "model_turns": 6,
+      "attempts": 6,
+      "tokens": 65536,
+      "output_tokens": 1536,
+      "per_call": 30,
+      "deadline": 180,
+      "retries": 1
+    }
+  }
+]

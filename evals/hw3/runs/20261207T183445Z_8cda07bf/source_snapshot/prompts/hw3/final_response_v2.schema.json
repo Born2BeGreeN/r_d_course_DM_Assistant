@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "answer", "citations"],
+  "properties": {
+    "status": {"type": "string", "enum": ["answer", "clarify", "abstain", "denied", "committed"]},
+    "answer": {"type": "string", "minLength": 1, "maxLength": 6000},
+    "citations": {"type": "array", "maxItems": 12, "items": {"type": "string"}}
+  }
+}

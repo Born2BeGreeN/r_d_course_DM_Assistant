@@ -1,0 +1,12 @@
+{
+  "status": "incomplete_diagnostic",
+  "reason": "Stopped after repeated 180-second pre-tool model timeouts; 32768 context differed from successful documented 4096 probes and spilled onto CPU. New full repeats use explicit context=4096.",
+  "completed_task_artifacts": [
+    "guide-01.outcome.json",
+    "guide-02.outcome.json",
+    "guide-03.outcome.json"
+  ],
+  "all_planned_tasks": 29,
+  "not_completed_are_not_passes": true,
+  "superseded_or_deleted_artifacts": false
+}

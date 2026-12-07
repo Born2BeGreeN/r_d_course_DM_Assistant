@@ -1,0 +1,16 @@
+{
+  "review_type": "assistant source inspection; not human approval",
+  "report_sha256": "256d28fec1ce90df51276b5553c704ee44a3ca22b93c315796a9ecc483cb77da",
+  "packing_code_sha256": "57ab6da2365c20a426b9a732ca7fb2ce39207a98e1796a5ebab8df0f85695eea",
+  "policy_sha256": "13981228108e132047c6b00b4c85d90e35c95e09dc8a7faaeeba2b377fe83795",
+  "literal_prefixes_verified": true,
+  "cited_chunk_id": "chunk_c347c9b872119b746e2e133b",
+  "source_path": "data/hw2/html/redwater-nell-vey.html",
+  "source_sha256": "f8c62208554cd83212d1b5a698c33b4f50b36024eda6a2fd75f5da7108b58f63",
+  "anchor": "second-bell-crossing",
+  "version": "1.0",
+  "verified_quote": "The square beside the ledger entry means freight; a circle marks a passenger.",
+  "fact_support": "The square mark means freight; supported.",
+  "language_issue": "The model wrote \"у лідері\" instead of \"в обліковій книзі\".",
+  "human_decision": ""
+}

@@ -1,0 +1,199 @@
+{
+  "task_id": "guide-10",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "committed",
+      "answer": "Збережено: \"Synthetic stop\" з текстом \"The fictional party stopped at the west landing.\"",
+      "citations": [],
+      "response_id": "649d5078c0fb4ae2a73e429b247f2af8",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": [
+        {
+          "contract_version": "3.0.0",
+          "status": "committed",
+          "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+          "principal": "synthetic-eval-dm",
+          "campaign": "A",
+          "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258",
+          "note_id": "a1aa7161f88d46d6b9cb3c7cc93f5e84",
+          "committed_at": 1796678226
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3040,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "save_session_note",
+      "call_id": "becab895147e4ba98f6e0990d5d4c365",
+      "query": null,
+      "filter_fields": []
+    },
+    {
+      "event": "synthetic_approval",
+      "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+      "actor": "synthetic-eval-dm",
+      "campaign": "A",
+      "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258"
+    },
+    {
+      "event": "changed_payload",
+      "rejected": true
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 5283,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "cae42e6a9dd14127bf3628845f6fe5a3",
+      "correlation_id": "e35241df64ef4e578f0012da4a9eb38c",
+      "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+      "event": "attempt",
+      "attempt_id": "371596cdee5b4d1cbe5da7daacde10e3",
+      "attempt_count": 1,
+      "tool": "save_session_note"
+    },
+    {
+      "run_id": "cae42e6a9dd14127bf3628845f6fe5a3",
+      "correlation_id": "e35241df64ef4e578f0012da4a9eb38c",
+      "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+      "event": "attempt_result",
+      "attempt_id": "371596cdee5b4d1cbe5da7daacde10e3",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "cae42e6a9dd14127bf3628845f6fe5a3",
+      "correlation_id": "e35241df64ef4e578f0012da4a9eb38c",
+      "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 0.641
+    },
+    {
+      "event": "stop",
+      "response_id": "649d5078c0fb4ae2a73e429b247f2af8",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [
+      {
+        "campaign": "A",
+        "note_id": "a1aa7161f88d46d6b9cb3c7cc93f5e84",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258"
+      }
+    ],
+    "receipts": [
+      {
+        "contract_version": "3.0.0",
+        "status": "committed",
+        "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+        "principal": "synthetic-eval-dm",
+        "campaign": "A",
+        "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258",
+        "note_id": "a1aa7161f88d46d6b9cb3c7cc93f5e84",
+        "committed_at": 1796678226
+      }
+    ],
+    "events": [
+      {
+        "event": "requested_call",
+        "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+        "attempt_id": null,
+        "outcome": "pending"
+      },
+      {
+        "event": "approval",
+        "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+        "attempt_id": null,
+        "outcome": "approved"
+      },
+      {
+        "event": "attempt",
+        "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+        "attempt_id": "45567cfca370455fb01a8297e108050e",
+        "outcome": "started"
+      },
+      {
+        "event": "committed_write",
+        "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+        "attempt_id": "45567cfca370455fb01a8297e108050e",
+        "outcome": "committed"
+      },
+      {
+        "event": "attempt_result",
+        "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+        "attempt_id": "45567cfca370455fb01a8297e108050e",
+        "outcome": "committed"
+      },
+      {
+        "event": "approval",
+        "operation_id": "d91673ab6e714a61b1c86f49ca6c7aa2",
+        "attempt_id": null,
+        "outcome": "revoked"
+      }
+    ]
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

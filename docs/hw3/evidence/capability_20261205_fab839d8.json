@@ -1,0 +1,83 @@
+{
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "ollama_version": "0.40.13",
+  "status": "failed",
+  "native_tool_result_roundtrip": false,
+  "stop_reason": "invalid_final",
+  "answer": "Підтверджених відомостей не отримано.\n\nНевідомо: чи достатньо цих даних для повної відповіді; перевірку не завершено.",
+  "events": [
+    {
+      "run_id": "f2452d57e430467d833c8dbfefa78674",
+      "event": "turn",
+      "elapsed_s": 9.25,
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "turn": 1,
+      "outcome": "received",
+      "duration_s": 9.234,
+      "usage": {
+        "prompt_eval_count": 653,
+        "eval_count": 69
+      },
+      "usage_kind": "measured",
+      "reserved_input_estimate": 7234,
+      "reserved_output": 768,
+      "charged_tokens": 8002
+    },
+    {
+      "run_id": "f2452d57e430467d833c8dbfefa78674",
+      "event": "tool",
+      "elapsed_s": 12.86,
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "turn": 1,
+      "tool": "search_adventure",
+      "call_id": "t1-c1",
+      "attempt_id": "a1",
+      "duration_s": 3.61,
+      "outcome": "ok",
+      "evidence_ids": []
+    },
+    {
+      "run_id": "f2452d57e430467d833c8dbfefa78674",
+      "event": "turn",
+      "elapsed_s": 15.86,
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "turn": 2,
+      "outcome": "received",
+      "duration_s": 3.0,
+      "usage": {
+        "prompt_eval_count": 809,
+        "eval_count": 95
+      },
+      "usage_kind": "measured",
+      "reserved_input_estimate": 7705,
+      "reserved_output": 768,
+      "charged_tokens": 8473
+    },
+    {
+      "run_id": "f2452d57e430467d833c8dbfefa78674",
+      "event": "stop",
+      "elapsed_s": 15.86,
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "stop_reason": "invalid_final",
+      "tool_attempts": 1,
+      "charged_tokens": 16475,
+      "evidence_ids": []
+    }
+  ],
+  "limitation": "One local capability probe; not benchmark quality or general tool reliability."
+}

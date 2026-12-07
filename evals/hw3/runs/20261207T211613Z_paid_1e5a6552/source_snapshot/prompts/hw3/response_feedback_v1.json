@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "changelog": "Bounded final-envelope repair and search feedback; no facts or benchmark answers.",
+  "repair": "Host validation: {code}. Correct the final JSON envelope or obtain the missing evidence within the remaining budget. Available evidence IDs: {ids}. Never invent facts, repeat a write, or change permissions.",
+  "empty_search": "No evidence was returned. If a follow-up remains, reformulate the query once using English source terms and remove guessed exact filters. Otherwise explicitly abstain.",
+  "search_limit": "No further searches are permitted in this response. Finish using only evidence already returned, or abstain."
+}

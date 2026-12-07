@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-06",
+  "locks_unchanged": true,
+  "locks_sha256": {
+    "uv.lock": "2259f932e8ac29b5f794a4eb0f4013a9f6807fb5cfeb4867a7ba7fa79f5c649c",
+    "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+    "hw3/uv.lock": "e95d87717b2e08ea8f4d291b7bf449884e2f204ea56c5c7e1cf22059c306ce38"
+  },
+  "positive_transcript": "docs\\hw3\\evidence\\memory_live_20261206_qwen25_explicit.json",
+  "same_complete_citations": true,
+  "fresh_control_equals_before": true,
+  "profiles": [
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen25.json",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "passed": false,
+      "elapsed_s": 11.235,
+      "stop_reasons": [
+        "evidence_or_plan_rejected"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen25_explicit.json",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "passed": true,
+      "elapsed_s": 63.375,
+      "stop_reasons": [
+        "answer",
+        "answer",
+        "answer"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen25_handout.json",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "passed": false,
+      "elapsed_s": 31.36,
+      "stop_reasons": [
+        "evidence_or_plan_rejected"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen25_minimal.json",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "passed": false,
+      "elapsed_s": 3.281,
+      "stop_reasons": [
+        "evidence_or_plan_rejected"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen25_scoped.json",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "passed": false,
+      "elapsed_s": 3.25,
+      "stop_reasons": [
+        "evidence_or_plan_rejected"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen25_simple.json",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "passed": false,
+      "elapsed_s": 2.36,
+      "stop_reasons": [
+        "evidence_or_plan_rejected"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen25_v3.json",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      },
+      "passed": false,
+      "elapsed_s": 2.844,
+      "stop_reasons": [
+        "evidence_or_plan_rejected"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen3.json",
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "passed": false,
+      "elapsed_s": 240.016,
+      "stop_reasons": [
+        "evidence_or_plan_rejected"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen3_handout.json",
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "passed": false,
+      "elapsed_s": 240.016,
+      "stop_reasons": [
+        "evidence_or_plan_rejected"
+      ]
+    },
+    {
+      "file": "docs\\hw3\\evidence\\memory_live_20261206_qwen3_minimal.json",
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "passed": false,
+      "elapsed_s": 137.891,
+      "stop_reasons": [
+        "followup_limit"
+      ]
+    }
+  ]
+}

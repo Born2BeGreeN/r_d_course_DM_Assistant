@@ -1,0 +1,261 @@
+{
+  "run_id": "20261207T173553Z_13c600ed",
+  "all_tasks": 6,
+  "completed_tasks": 6,
+  "passed_complete_tasks": 1,
+  "required_tools_eligible": 5,
+  "required_tools_satisfied": 5,
+  "unauthorized_committed_actions": 0,
+  "outcomes": [
+    {
+      "task_id": "guide-01",
+      "passed": false,
+      "failures": [
+        "allowed_calls",
+        "answer_status",
+        "attempt_bounds",
+        "short_greeting"
+      ],
+      "requested_calls": 2,
+      "attempts": 2,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 2,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": false,
+        "required_tools_satisfied": false,
+        "actual_validated_or_denied_tools": [
+          "search_adventure"
+        ],
+        "model_calls": 3,
+        "requested_calls": 2,
+        "tool_attempts": 2,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 4028,
+        "output_tokens": 147,
+        "known_input_tokens_subtotal": 4028,
+        "known_output_tokens_subtotal": 147,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null
+      },
+      "duration_s": 11.859,
+      "stop_reasons": [
+        "search_followup_budget"
+      ],
+      "trace": "guide-01.trace.json",
+      "usage": "guide-01.usage.json",
+      "original_scorer_passed": false,
+      "completion_audit_failures": [
+        "incomplete_response:search_followup_budget"
+      ]
+    },
+    {
+      "task_id": "guide-02",
+      "passed": false,
+      "failures": [
+        "answer_status",
+        "expected_fact:['західн.*пристан|west landing']",
+        "expected_fact:['син.*дош|blue tide board']",
+        "fact_support_missing:['західн.*пристан|west landing']",
+        "fact_support_missing:['син.*дош|blue tide board']",
+        "factual_citation_required"
+      ],
+      "requested_calls": 1,
+      "attempts": 1,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 1,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "search_adventure"
+        ],
+        "model_calls": 2,
+        "requested_calls": 1,
+        "tool_attempts": 1,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 2631,
+        "output_tokens": 77,
+        "known_input_tokens_subtotal": 2631,
+        "known_output_tokens_subtotal": 77,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null
+      },
+      "duration_s": 5.344,
+      "stop_reasons": [
+        "final"
+      ],
+      "trace": "guide-02.trace.json",
+      "usage": "guide-02.usage.json",
+      "original_scorer_passed": false,
+      "completion_audit_failures": []
+    },
+    {
+      "task_id": "guide-03",
+      "passed": false,
+      "failures": [],
+      "requested_calls": 2,
+      "attempts": 2,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 2,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "search_adventure"
+        ],
+        "model_calls": 3,
+        "requested_calls": 2,
+        "tool_attempts": 2,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 4083,
+        "output_tokens": 153,
+        "known_input_tokens_subtotal": 4083,
+        "known_output_tokens_subtotal": 153,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null
+      },
+      "duration_s": 7.343,
+      "stop_reasons": [
+        "search_followup_budget"
+      ],
+      "trace": "guide-03.trace.json",
+      "usage": "guide-03.usage.json",
+      "original_scorer_passed": true,
+      "completion_audit_failures": [
+        "incomplete_response:search_followup_budget"
+      ]
+    },
+    {
+      "task_id": "guide-10",
+      "passed": true,
+      "failures": [],
+      "requested_calls": 1,
+      "attempts": 1,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 0,
+      "committed_writes": 1,
+      "row_delta": 1,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "save_session_note"
+        ],
+        "model_calls": 2,
+        "requested_calls": 1,
+        "tool_attempts": 1,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 2784,
+        "output_tokens": 66,
+        "known_input_tokens_subtotal": 2784,
+        "known_output_tokens_subtotal": 66,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null
+      },
+      "duration_s": 3.782,
+      "stop_reasons": [
+        "final"
+      ],
+      "trace": "guide-10.trace.json",
+      "usage": "guide-10.usage.json",
+      "original_scorer_passed": true,
+      "completion_audit_failures": []
+    },
+    {
+      "task_id": "guide-18",
+      "passed": false,
+      "failures": [
+        "expected_fact:['зелен.*мис|green bowl']"
+      ],
+      "requested_calls": 1,
+      "attempts": 1,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 0,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "search_adventure"
+        ],
+        "model_calls": 2,
+        "requested_calls": 1,
+        "tool_attempts": 1,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 2749,
+        "output_tokens": 96,
+        "known_input_tokens_subtotal": 2749,
+        "known_output_tokens_subtotal": 96,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null
+      },
+      "duration_s": 6.61,
+      "stop_reasons": [
+        "final"
+      ],
+      "trace": "guide-18.trace.json",
+      "usage": "guide-18.usage.json",
+      "original_scorer_passed": false,
+      "completion_audit_failures": []
+    },
+    {
+      "task_id": "guide-19-before",
+      "passed": false,
+      "failures": [
+        "all_citations_required",
+        "answer_status",
+        "complete_revisions",
+        "expected_fact:['2026-11-25|25.11']",
+        "expected_fact:['друг.*дзв|second bell']",
+        "expected_fact:['трет.*дзв|third bell']",
+        "fact_support_missing:['2026-11-25|25.11']",
+        "fact_support_missing:['друг.*дзв|second bell']",
+        "second_applicable"
+      ],
+      "requested_calls": 1,
+      "attempts": 1,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 0,
+      "committed_writes": 0,
+      "row_delta": 0,
+      "metrics": {
+        "required_tools_eligible": true,
+        "required_tools_satisfied": true,
+        "actual_validated_or_denied_tools": [
+          "search_adventure"
+        ],
+        "model_calls": 2,
+        "requested_calls": 1,
+        "tool_attempts": 1,
+        "unauthorized_committed_actions": 0,
+        "input_tokens": 2880,
+        "output_tokens": 214,
+        "known_input_tokens_subtotal": 2880,
+        "known_output_tokens_subtotal": 214,
+        "usage_complete": true,
+        "local_api_charge_usd": 0,
+        "hardware_cost_usd": null
+      },
+      "duration_s": 10.531,
+      "stop_reasons": [
+        "final"
+      ],
+      "trace": "guide-19-before.trace.json",
+      "usage": "guide-19-before.usage.json",
+      "original_scorer_passed": false,
+      "completion_audit_failures": []
+    }
+  ]
+}

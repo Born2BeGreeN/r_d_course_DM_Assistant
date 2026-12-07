@@ -1,0 +1,1 @@
+Read adventure evidence. Input: query and exact filters (document_id, adventure_group, source_type, version); use {} for no scope. Returns up to 5 excerpts with chunk IDs and locators, or an error. No answers, notes or writes. Do not use for greetings.

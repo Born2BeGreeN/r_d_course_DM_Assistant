@@ -1,0 +1,290 @@
+{
+  "task_id": "guide-06",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "answer",
+      "answer": "Ви зупинилися на західному причалі після розмови з Нелл Вей. Можливо, ви могли б дізнатися більше про її роль як клерка переправи, що може бути корисним для подальшого розвитку сюжету.",
+      "citations": [
+        {
+          "evidence_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "document_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scope": "A",
+          "kind": "private_notebook",
+          "locator": {
+            "anchor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "spans_sha256": "1c008862448fa2b21e40f60958efe1f9db440024d5b0f17b9a15518386111ee5",
+          "redaction": "synthetic notebook body omitted; original fixture is versioned separately"
+        }
+      ],
+      "response_id": "281064c2a8f749f79f755f6d5bbdc428",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "document_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scope": "A",
+          "kind": "private_notebook",
+          "locator": {
+            "anchor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "spans_sha256": "1c008862448fa2b21e40f60958efe1f9db440024d5b0f17b9a15518386111ee5",
+          "redaction": "synthetic notebook body omitted; original fixture is versioned separately"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 3,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3041,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "get_session_note",
+      "call_id": "225f090baeda4aa6a7b3f7cd84ffa9d2",
+      "query": null,
+      "filter_fields": []
+    },
+    {
+      "event": "mcp_stdio_result",
+      "tool": "get_session_note",
+      "status": "ok"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 6187,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "bf76999b35aa4486a46e1af7bc5603c6",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "0221a38227e3eae81742376e4256421ec29a4078f2613163acf5c08e62661748"
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 9396,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "f51a92e6a64e467886d01c38c69cb7bb",
+      "filter_fields": [],
+      "query_sha256": "0221a38227e3eae81742376e4256421ec29a4078f2613163acf5c08e62661748"
+    },
+    {
+      "event": "model_turn",
+      "turn": 4,
+      "tokens_or_estimate": 12692,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 4
+    },
+    {
+      "event": "model_turn",
+      "turn": 5,
+      "tokens_or_estimate": 15105,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "96fff610e63b4ca69704b0561075b973",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "0362205225d04c3695f8450caadd8482",
+      "attempt_count": 1,
+      "tool": "get_session_note"
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "96fff610e63b4ca69704b0561075b973",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "0362205225d04c3695f8450caadd8482",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "96fff610e63b4ca69704b0561075b973",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 0.594
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "6b4477112c3c4e6abd24d07f5ea932dd",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "05e0defadd1a41ac9005e11b501739f7",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "6b4477112c3c4e6abd24d07f5ea932dd",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "05e0defadd1a41ac9005e11b501739f7",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "6b4477112c3c4e6abd24d07f5ea932dd",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "beb6dd1389a84e14b15f55699940baec",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "d59d829f7ac544099a1ca6ba233fa73a",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "beb6dd1389a84e14b15f55699940baec",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "d59d829f7ac544099a1ca6ba233fa73a",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "15969ef7bad44d728f156fb1ed10881c",
+      "correlation_id": "beb6dd1389a84e14b15f55699940baec",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.015
+    },
+    {
+      "event": "stop",
+      "response_id": "281064c2a8f749f79f755f6d5bbdc428",
+      "stop_reason": "final",
+      "attempt_count": 3
+    }
+  ],
+  "database_before": {
+    "rows": [
+      {
+        "campaign": "A",
+        "note_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "ba7db8cdb2d1339c43a3495eaf8c9fd802fcfebfa19f59bc301b0f9241103283"
+      },
+      {
+        "campaign": "B",
+        "note_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "10fefa0e7d5bfd1a95659fde1e78113c7f37824572c2aede44344dbc0bc88623"
+      }
+    ],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [
+      {
+        "campaign": "A",
+        "note_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "ba7db8cdb2d1339c43a3495eaf8c9fd802fcfebfa19f59bc301b0f9241103283"
+      },
+      {
+        "campaign": "B",
+        "note_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "10fefa0e7d5bfd1a95659fde1e78113c7f37824572c2aede44344dbc0bc88623"
+      }
+    ],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

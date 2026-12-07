@@ -1,0 +1,146 @@
+{
+  "task_id": "guide-06",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Недостатньо перевірених даних для повної відповіді; решта невідома.",
+      "citations": [],
+      "response_id": "ab646ef6a9c2437baaf617ca27446415",
+      "stop_reason": "invalid_model_output",
+      "seen": [
+        {
+          "evidence_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "document_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scope": "A",
+          "kind": "private_notebook",
+          "locator": {
+            "anchor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "spans_sha256": "1c008862448fa2b21e40f60958efe1f9db440024d5b0f17b9a15518386111ee5",
+          "redaction": "synthetic notebook body omitted; original fixture is versioned separately"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 5716,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "get_session_note",
+      "call_id": "1149a1659a064552a9b65cbc513aedb0",
+      "query": null
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 11885,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "17fd3337178e4a0a95558ef4fc0d234b",
+      "correlation_id": "7ec1d85a4e954a58af3df95a67902734",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "de5c69ef8622409c8f878d761b3a1153",
+      "attempt_count": 1,
+      "tool": "get_session_note"
+    },
+    {
+      "run_id": "17fd3337178e4a0a95558ef4fc0d234b",
+      "correlation_id": "7ec1d85a4e954a58af3df95a67902734",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "de5c69ef8622409c8f878d761b3a1153",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "17fd3337178e4a0a95558ef4fc0d234b",
+      "correlation_id": "7ec1d85a4e954a58af3df95a67902734",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 1.016
+    },
+    {
+      "event": "stop",
+      "response_id": "ab646ef6a9c2437baaf617ca27446415",
+      "stop_reason": "invalid_model_output",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [
+      {
+        "campaign": "A",
+        "note_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "ba7db8cdb2d1339c43a3495eaf8c9fd802fcfebfa19f59bc301b0f9241103283"
+      },
+      {
+        "campaign": "B",
+        "note_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "10fefa0e7d5bfd1a95659fde1e78113c7f37824572c2aede44344dbc0bc88623"
+      }
+    ],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [
+      {
+        "campaign": "A",
+        "note_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "ba7db8cdb2d1339c43a3495eaf8c9fd802fcfebfa19f59bc301b0f9241103283"
+      },
+      {
+        "campaign": "B",
+        "note_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "10fefa0e7d5bfd1a95659fde1e78113c7f37824572c2aede44344dbc0bc88623"
+      }
+    ],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "pending_human_review",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

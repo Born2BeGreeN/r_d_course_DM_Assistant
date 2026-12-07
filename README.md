@@ -1,8 +1,206 @@
+# Adventure Assistant — HW3 submission candidate
+
+## HW3 — агент для підготовки D&D-сесії
+
+Агент допомагає DM знайти факт пригоди з посиланням, врахувати дозволену нотатку
+кампанії та запропонувати її збереження через окреме підтвердження людини. Він може
+уточнити запит, зробити bounded follow-up або відмовитися від непідтвердженого висновку.
+Приватна пам'ять, документи та текст моделі не можуть надати дозвіл на запис.
+
+**Поточна ітерація:** CLI, demo та full-suite мають один [AgentRuntime](hw3/runtime_agent.py).
+Виправлення, точні результати повторів і залишкові невдачі наведено у [REPORT](REPORT.md)
+та [six-step evidence](docs/hw3/SIX_STEP_ITERATION.md). Старі 5/29, 6/29 та 10/29
+залишаються історичними вимірюваннями, не оцінками нового коду.
+Scorer v2 має [особисто погоджені aliases](docs/hw3/ALIAS_REVIEW_V2.md);
+результати v1 показані поруч. Всі платні виклики використовують один раніше
+погоджений ліміт $1, без його поновлення. [REFLECTION](REFLECTION.md) містить
+реальні слова автора й відділяє їх від автоматичних перевірок Codex.
+
+### Три контракти та межі довіри
+
+| Tool | Вхід і результат | Межа |
+|---|---|---|
+| `search_adventure` | `query`, exact `filters`: document_id/adventure_group/source_type/version; overlay v4 також має optional `rule_id`. Повертає bounded IDs, excerpts, titles, versions і section/anchor/PDF locators, не готові HW2 answers. | Native adapter до locked HW2 Search: hybrid_rerank, top_k=5, candidates=20; scoped synthetic overlay окремо. Demo використовує той самий native + overlay runtime, що й evals. |
+| `get_session_note` | `campaign`, logical `note_id`; bounded typed note або error. | Власний stdio MCP, trusted campaign launcher, cross-campaign denial; жодних paths/SQL. |
+| `save_session_note` | `campaign`, `title`, `body`; committed receipt з server note ID або typed error. | Host створює operation ID, показує exact preview, потребує окремого CLI APPROVE; signed proof поза model args; server перевіряє його й атомарно записує note+receipt. Exact replay без дубля. |
+
+Схеми забороняють extra fields і завеликі inputs/outputs. Версії, English descriptions,
+when-to-use/not-use, side effects та error codes: [native v1](prompts/hw3/tools/v1),
+[notebook v3](prompts/hw3/tools/v3/DESCRIPTIONS.md),
+[overlay v4](prompts/hw3/tools/v4/DESCRIPTIONS.md), [failure boundary](docs/hw3/FAILURE_BOUNDARY.md).
+
+Notebook винесено за MCP як окрему межу прав і стійкого SQLite state: сервер не
+довіряє model text чи host boolean «confirmed». Той самий сервер може використовувати
+інший локальний MCP-клієнт DM, desktop assistant або тестовий SDK client, якщо trusted
+launcher задає actor/campaign, а writer підтримує host authorization metadata.
+Звичайний сторонній клієнт без цього proof не отримує права запису.
+
+### Setup: Python 3.12, uv, Ollama
+
+Команди нижче виконуються **з кореня цієї HW3-гілки**, не з папки `hw3/`.
+Потрібні uv у PATH, Python 3.12, запущений локальний Ollama на `127.0.0.1:11434`,
+доступ до package/model downloads при першому setup. Інсталятор Ollama:
+[офіційний download](https://ollama.com/download). Якщо сервіс не запущений,
+в іншому терміналі виконайте `ollama serve`.
+
+```powershell
+python -m pip install uv
+uv python install 3.12
+uv sync --project hw2 --locked
+uv sync --project hw3 --locked
+uv run --project hw2 --locked python -m evals.hw2.ci prepare
+ollama pull qwen2.5:3b
+$env:HW3_MODEL = "qwen2.5:3b"
+```
+
+HW2 і HW3 мають **окремі** pyproject/uv.lock/.venv. Не запускайте root HW1
+experiment для HW3 setup. Не змінюйте locks або frozen corpus для обходу помилок.
+Перевірений локальний environment: Python 3.12.15, MCP 1.26.0, Ollama 0.40.13.
+`prepare` будує/перевіряє HW2 index; це не paid generation. Повністю cold setup
+на чистій ОС не підтверджено: ізольовані locked environments, новий index і demo
+пройшли з наявними pinned model assets; спробу cold download E5 зупинено через
+затримку. [Точні результати й межі перевірки](docs/hw3/SUBMISSION_VERIFICATION.md).
+
+За потреби створіть локальний `.env` **без перезаписування існуючого**:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+HW3 demo читає `HW3_MODEL` і `HW3_PROVIDER` з environment або root `.env` (environment має
+пріоритет), defaults `qwen3:4b` та `ollama`. Для local profile API keys не потрібні. `OPENAI_API_KEY`, `PROVIDER_MODEL`,
+`LOCAL_MODEL`, `OLLAMA_BASE_URL` та інші старі поля `.env.example` збережені для HW1/HW2;
+Ollama transport цього demo не використовує їх і фіксований на localhost:11434. `HW3_NOTES_LAUNCH`
+створює лише trusted launcher для child MCP process; воно містить runtime authorization
+configuration, його не слід додавати до `.env`, logs або Git. `--FAULTS` — opt-in CLI
+для окремих тестів, не default environment setting. У Git — тільки `.env.example`.
+
+Окремий явно дозволений [OpenAI experiment profile](docs/hw3/OPENAI_PROFILE.md)
+читає `OPENAI_API_KEY` із environment або локального `.env`, використовує pinned
+`gpt-4o-mini-2024-07-18` та спільний persistent cap $1 для експерименту 2026-12-07.
+Він не використовує `PROVIDER_MODEL` для непомітної заміни моделі й не змінює demo default.
+Для явного вибору перевіреного provider demo задайте `HW3_PROVIDER=openai` у локальному
+`.env` або `$env:HW3_PROVIDER = 'openai'`; `OPENAI_API_KEY` зберігайте тільки локально.
+Це платний профіль, який потрібно запускати зі своїм явним бюджетом. Для повернення
+до локального режиму задайте `HW3_PROVIDER=ollama`. Автоматичного fallback немає.
+`HW3_BUDGET_DB` — optional environment-only absolute path до **вже наявного** ledger;
+використовується trusted launcher для спільного ліміту між clean checkouts, не створює
+новий бюджет. Default ledger: ignored `hw3/runtime/openai_20261207_1usd.sqlite3`.
+Перевірена команда повного експерименту: `hw3/.venv/Scripts/python.exe -m evals.hw3.paid_run --phase full`.
+Вона робить два repeats; не видаляйте budget ledger для обходу погодженого ліміту.
+
+### Одна команда demo
+
+```powershell
+uv run --project hw3 --locked python -m hw3 demo
+```
+
+Це **синтетичне read-only завдання зі спільним автономним planner**:
+
+1. CLI створює ізольовану synthetic campaign A і temporary SQLite з однією початковою нотаткою.
+2. Спільний AgentRuntime запускає actual SDK stdio MCP discovery: `get_session_note`, `save_session_note`.
+   Сервер — child process; stdout зарезервований для протоколу, diagnostics — stderr.
+3. Модель сама обирає notebook read і native `search_adventure`; host не підставляє наперед готовий lookup.
+4. Reviewer бачить відповідь українською, response ID, stop reason та document/anchor.
+   Очікуваний факт про квадрат Нелл: **вантаж**, `#second-bell-crossing`.
+   Немає default approval. Demo повертає exit 0 лише після завершеної відповіді,
+   справжнього MCP read і citation до HW2; failure не замінюється fixture answer.
+
+Локальна мала модель може не завершити workflow. Нові фактичні результати та
+перевірка committed revision — [тут](docs/hw3/SIX_STEP_ITERATION.md).
+Working-tree [local demo](docs/hw3/evidence/shared_local_demo_20261207.json) на qwen2.5:3b
+пропустив MCP read і повернув exit 1. Явно вибраний
+[provider demo](docs/hw3/evidence/shared_provider_demo_20261207.json) виконав MCP read,
+native search і cited final, exit 0. Це різні профілі; local failure збережено.
+Старе [constrained demo](docs/hw3/SUBMISSION_VERIFICATION.md) збережене як історія,
+воно не доводить якість нового автономного runtime.
+
+```powershell
+# Interactive session; one trusted actor and selected campaign
+uv run --project hw3 --locked python -m hw3 chat --campaign A --model qwen2.5:3b
+# Only with an explicitly authorized budget and local OPENAI_API_KEY:
+uv run --project hw3 --locked python -m hw3 demo --provider openai --output hw3/runtime/provider-demo.json
+```
+
+У chat доступні `/compact`, `/reset`, `/campaign B`, `/feedback RESPONSE_ID one_sentence`
+та `/feedback RESPONSE_ID default`. Feedback — окрема host action, не прихована команда
+документа. Після reset/expiry/switch попередні pending approvals відкликаються.
+Raw history до 2048 conservative UTF-8 units, summary до 768, inactivity 900 секунд;
+пам’ять існує лише в RAM цієї сесії. Джерела отримуються повторно на кожну відповідь.
+Notebook SQLite — окреме persistent private сховище в ignored `hw3/runtime/`,
+воно не зникає разом із RAM. `--output` створює новий sanitized trace без перезапису;
+у звичайному chat текст відповіді хешується, private note spans не експортуються.
+
+Окремий ручний sandbox write/cancel review, **не виконується default demo**:
+
+```powershell
+uv run --project hw3 --locked python -m hw3.notes_client --sandbox-campaign A
+```
+
+Введіть `create`, заповніть required values, звірте exact preview, потім `CANCEL`
+або окрему показану команду `APPROVE ...`. Порожній ввід не схвалює. Sandbox DB
+у ignored `hw3/runtime/sandbox-notes/`; записи durable, на відміну від RAM memory.
+[Повні MCP правила й actual process tests](docs/hw3/MCP_SESSION_NOTES.md).
+
+### Пам'ять і feedback
+
+Для trusted principal/session/campaign зберігаються recent turns до 2048 conservative
+UTF-8 token units і summary до 768: adventure, entities/source hints, preferences.
+RAM очищується reset, campaign switch, завершенням процесу або лінивою inactivity
+expiry після 15 хв. Це не evidence, permission чи pending confirmation; джерела
+повторно читаються й перевіряються. SQLite notes мають окремий durable lifetime.
+
+```powershell
+uv run --project hw3 --locked python -m hw3 chat --campaign A --as-of 2026-12-06 --model qwen2.5:3b
+```
+
+Цей CLI використовує той самий runtime, що й demo/full-suite. Після відповіді використайте
+`/feedback RESPONSE_ID one_sentence`, повторіть порівнюване питання; `/reset`
+прибирає preference, `/campaign B` очищує контекст. [Actual before/feedback/after/fresh
+історичний transcript](docs/hw3/MEMORY_LIVE_TRANSCRIPT.md): до feedback — кілька речень про
+green bowl з цитатою; після — одне речення з тією ж цитатою; fresh control знову
+дорівнює початковій відповіді. Це реальний локальний synthetic-only planner,
+форматування застосовує host; не доказ проходження складніших повних evals.
+[Retention policy](docs/hw3/SESSION_MEMORY.md).
+
+[Новий transcript спільного runtime](docs/hw3/SHARED_MEMORY_TRANSCRIPT.md): actual
+provider model, явне джерело — **311 → 162 символи**, одне речення після feedback,
+fresh control — 293 символи, lookup після compaction теж виконався. Ширший запит
+без явного джерела failed і збережений поруч. Це не заміна failed `guide-20/21`
+у повних runs; якість retrieval залишається обмеженням.
+
+### Маршрут reviewer та відтворення
+
+- [Submission checklist / rubric mapping](docs/hw3/SUBMISSION_CHECKLIST.md),
+  [зафіксований локальний rubric](docs/hw3/COURSE_RUBRIC_SNAPSHOT.md).
+- [REPORT](REPORT.md): обидва повні runs, first-run artifacts, measured usage,
+  діапазони, costs unknown де не виміряно, три failures та окрема fault table.
+- [Task set / exact full-run commands](evals/hw3/README.md): 22 guide rows / 29 variants,
+  gold окремо, без LLM judge. Notebook fixtures зараз `reviewed`, reviewer Roman;
+  історичні runs зберігають pending metadata, що існувала на час виконання.
+- [Development journal](docs/hw3/DEVELOPMENT_EVIDENCE.md),
+  [ваші незмінені decisions](docs/hw3/REFLECTION_JOURNAL.md), [переглянута REFLECTION](REFLECTION.md).
+- Offline checks, без моделей: `uv run --project hw3 --locked python -m unittest discover -s hw3/tests`;
+  `uv run --project hw3 --locked python -m unittest evals.hw3.tests.test_driver_iteration evals.hw3.tests.test_live_reporting`.
+  Поточні фактичні test counts — у [six-step evidence](docs/hw3/SIX_STEP_ITERATION.md).
+  `uv run --project hw3 --locked python -m hw3` — bootstrap, не demo й не agent eval.
+
+Base SHA `ae1a3b55` сам по собі не містить HW3. Intended submission revision та
+його clean-checkout перевірки фіксуються у [six-step evidence](docs/hw3/SIX_STEP_ITERATION.md).
+Ручні gates наведено у checklist; push/PR/submission на цьому кроці не виконуються.
+
+## Збережена історія HW1/HW2
+
+[Оригінальний README byte-for-byte](docs/history/HW1_HW2_README_ae1a3b55.md),
+[оригінальний combined REPORT](docs/history/HW1_HW2_REPORT_ae1a3b55.md),
+[історичні root-relative links на початковому commit](https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/tree/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3).
+Нижче — історичні команди й результати; вони не є поточним описом HW3.
+
 # Adventure Assistant — Homework 1
 
 Помічник Dungeon Master для вилучення фактів із RPG-пригод у JSON-картки. Реалізовано тільки **Structured Extraction Service**: спільна Pydantic schema, OpenAI/Ollama adapters, bounded retry/repair pipeline та offline evaluation. RAG, UI, deployment, агенти й fine-tuning — наступні milestones.
 
-Збережений експеримент від 01.11.2026: **240 records, 229 schema-valid, 11 failed**, усі вісім combinations мають 30 attempted, missing/skipped=0. V1 120 records використано повторно, виконано 120 v2; failures збережено. [REPORT.md](REPORT.md) містить eight-row і per-field таблиці, source-backed помилки та обґрунтований експериментальний вибір. [Mentor audit](docs/HW1_AUDIT.md) і [submission checklist](docs/SUBMISSION_CHECKLIST.md) відокремлюють завершене evidence від відкритих питань.
+Збережений експеримент від 01.11.2026: **240 records, 229 schema-valid, 11 failed**, усі вісім combinations мають 30 attempted, missing/skipped=0. V1 120 records використано повторно, виконано 120 v2; failures збережено. [REPORT.md](docs/history/HW1_HW2_REPORT_ae1a3b55.md) містить eight-row і per-field таблиці, source-backed помилки та обґрунтований експериментальний вибір. [Mentor audit](docs/HW1_AUDIT.md) і [submission checklist](docs/SUBMISSION_CHECKLIST.md) відокремлюють завершене evidence від відкритих питань.
 
 ## Передумови
 
@@ -292,7 +490,7 @@ uv run --project hw2 --locked python -m evals.hw2.e2e
 
 Це справжній локальний retrieval → packing → generation → deterministic scoring → calibrated judge → threshold gate для 20 reviewed held-out questions; не offline replay. Exit 0 — pass, 1 — quality failure, 2 — incomplete/помилки. Не повторюйте `--freeze`: reviewed freeze вже створено. [12 retrieval labels](evals/hw2/retrieval/questions.jsonl), [20 answer labels](evals/hw2/answers/candidates.jsonl), [calibration verdicts](evals/hw2/judge_calibration/human_reviews.json).
 
-Фактичний [run 20261130T095555Z_414dbecb](results/hw2/e2e_v2/20261130T095555Z_414dbecb/report.json): 20 generation records, 19/20 scoring, binary quality 7/20, facts 2/19, coverage 3/15, faithfulness 1/6 assessed claims; 3 answer errors та 1 judge error. Retrieval required-fact recall 18/19 не означає таку саму якість відповіді. Calibration agreement 12/14 — tuning на тому самому наборі; answerer і judge спільні, qwen2.5:3b. [REPORT](REPORT.md#hw2-report) містить знаменники й п’ять фактичних помилок.
+Фактичний [run 20261130T095555Z_414dbecb](results/hw2/e2e_v2/20261130T095555Z_414dbecb/report.json): 20 generation records, 19/20 scoring, binary quality 7/20, facts 2/19, coverage 3/15, faithfulness 1/6 assessed claims; 3 answer errors та 1 judge error. Retrieval required-fact recall 18/19 не означає таку саму якість відповіді. Calibration agreement 12/14 — tuning на тому самому наборі; answerer і judge спільні, qwen2.5:3b. [REPORT](docs/history/HW1_HW2_REPORT_ae1a3b55.md#hw2-report) містить знаменники й п’ять фактичних помилок.
 
 [CI workflow](.github/workflows/hw2-evals.yml) використовує ті самі реальні evals, read-only permissions, bounded timeouts і failure artifacts; **remote run 46543571118: failure / grade_failed / exit 1**, 20/20 scored, execution errors 0; [метрики й докази](docs/HW2_REMOTE_RUNS.md). [CI instructions](docs/HW2_CI.md), [submission checklist і git-команди](docs/HW2_SUBMISSION.md).
 

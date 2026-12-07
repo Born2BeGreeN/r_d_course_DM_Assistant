@@ -1,0 +1,1 @@
+Read a session note by its logical note_id in the explicitly selected campaign. Use only when a note ID is known; ask if it is missing. Do not pass paths, SQL, another campaign, or authorization. Returns a bounded title and body or a typed error. No note mutations. NOT_FOUND does not disclose other campaigns' notes.

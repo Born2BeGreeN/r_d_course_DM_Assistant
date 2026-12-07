@@ -1,0 +1,8 @@
+{
+  "version": "3.0.0",
+  "changelog": "One evidence-driven follow-up reminder, explicit status semantics and original-request finalization. Receipt IDs are not evidence citations.",
+  "repair": "Answer the ORIGINAL USER REQUEST below using the verified results above. Return JSON with status, answer and citations. Do not answer these formatting instructions. status=answer for a completed response including a greeting; clarify only for missing user inputs; abstain for unsupported facts; denied for access/cancellation; committed only for a verified receipt. citations are source evidence IDs, NOT note IDs, operation IDs or receipts. Available citation IDs: {ids}. If none, use []. Keep short original English source phrases in parentheses when translating location names or unfamiliar terms. Validation code: {code}. Never repeat a write.\nORIGINAL USER REQUEST:\n{request}",
+  "empty_search": "No evidence was returned. If a follow-up remains, reformulate once and remove guessed exact filters; otherwise abstain.",
+  "followup": "The evidence is incomplete. One search follow-up remains: reformulate an empty search with filters={}, or request scoped version siblings using a returned rule_id. Incomplete rule IDs: {rules}. Use a native search call, not a prose promise. Original request: {request}",
+  "search_limit": "No further searches are permitted. Finish with supported findings or abstain."
+}

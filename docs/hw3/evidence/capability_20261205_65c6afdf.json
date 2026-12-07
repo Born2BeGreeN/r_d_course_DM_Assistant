@@ -1,0 +1,80 @@
+{
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "ollama_version": "0.40.13",
+  "thinking": "default",
+  "prompt_version": "v2",
+  "limits": {
+    "model_turns": 3,
+    "tool_attempts": 2,
+    "token_ceiling": 32768,
+    "output_tokens": 1024,
+    "context_tokens": 16384,
+    "model_timeout": 90,
+    "tool_timeout": 30,
+    "deadline": 210,
+    "model_retries": 0,
+    "output_chars": 4000
+  },
+  "cited_evidence_ids": [],
+  "status": "failed",
+  "native_tool_result_roundtrip": false,
+  "native_call_observed": false,
+  "validated_result_fed_back": false,
+  "final_answer_accepted": false,
+  "stop_reason": "model_output_limit",
+  "answer": "Підтверджених відомостей не отримано.\n\nНевідомо: чи достатньо цих даних для повної відповіді; перевірку не завершено.",
+  "events": [
+    {
+      "run_id": "0a90c201b7b146619b74a0d3db3e5687",
+      "event": "turn",
+      "elapsed_s": 61.563,
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "turn": 1,
+      "outcome": "received",
+      "duration_s": 61.563,
+      "usage": {
+        "prompt_eval_count": 484,
+        "eval_count": 1024
+      },
+      "usage_kind": "measured",
+      "reserved_input_estimate": 6233,
+      "reserved_output": 1024,
+      "charged_tokens": 7257
+    },
+    {
+      "run_id": "0a90c201b7b146619b74a0d3db3e5687",
+      "event": "stop",
+      "elapsed_s": 61.563,
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "stop_reason": "model_output_limit",
+      "tool_attempts": 0,
+      "charged_tokens": 7257,
+      "evidence_ids": [],
+      "prompt_version": "v2",
+      "prompt_sha256": "e2e8d193d934d0b2d19cd20f89e53476a0f4c49f76ac8cdd131473f9df408185",
+      "tools_sha256": "cb72e2595697dd913d022b06dd2a6d23f5b32df15caf54cffc3e5f450225a921",
+      "limits": {
+        "model_turns": 3,
+        "tool_attempts": 2,
+        "token_ceiling": 32768,
+        "output_tokens": 1024,
+        "context_tokens": 16384,
+        "model_timeout": 90,
+        "tool_timeout": 30,
+        "deadline": 210,
+        "model_retries": 0,
+        "output_chars": 4000
+      }
+    }
+  ],
+  "limitation": "One local capability probe; not benchmark quality or general tool reliability."
+}

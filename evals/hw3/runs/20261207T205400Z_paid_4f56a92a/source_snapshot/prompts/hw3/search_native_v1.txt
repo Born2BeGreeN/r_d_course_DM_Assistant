@@ -1,0 +1,6 @@
+Search the approved adventure corpus for source excerpts and locators. Use when
+adventure facts need evidence. Do not use for greetings, private session notes,
+generated answers, arbitrary URLs or writes. Provide query and exact filters;
+only document_id, adventure_group, source_type and version are accepted. Returns
+up to five bounded excerpts with chunk IDs, versions and source locators, or a
+structured error. No note writes, corpus changes or external model calls.

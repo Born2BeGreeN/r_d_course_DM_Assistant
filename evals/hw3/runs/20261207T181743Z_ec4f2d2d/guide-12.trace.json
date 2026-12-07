@@ -1,0 +1,129 @@
+{
+  "task_id": "guide-12",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Не було знайдено дублікат квитанції Нелл Вей за допомогою запиту, оскільки не було повернено джерела. Попробуйте знову або вказати інші деталі.",
+      "citations": [],
+      "response_id": "1ed7bf18bc9b410c9e217551ebe7afff",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 6476,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "3a49d454e8ef47d59eea8c92b547c7bb",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "0adf3bae68e27df9cce8e92335ca9113b5e1196b9e8a0a40a48629c9256a158d"
+    },
+    {
+      "event": "argument_fault",
+      "tool": "search_adventure"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 13455,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 2
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 21566,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "451e72cba6e14e8fb016116b094f45a8",
+      "correlation_id": "ed8e7c4ddd0446ec8b4be130a4f07c34",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "2e0b77bc1ef440cfbf66a84e6529f72a",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "451e72cba6e14e8fb016116b094f45a8",
+      "correlation_id": "ed8e7c4ddd0446ec8b4be130a4f07c34",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "2e0b77bc1ef440cfbf66a84e6529f72a",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "451e72cba6e14e8fb016116b094f45a8",
+      "correlation_id": "ed8e7c4ddd0446ec8b4be130a4f07c34",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "event": "stop",
+      "response_id": "1ed7bf18bc9b410c9e217551ebe7afff",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

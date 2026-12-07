@@ -1,0 +1,31 @@
+[
+  {
+    "call": 19,
+    "billing_call_id": "3634e0c7d19a43c3afdf422cc30188ce",
+    "input_tokens": 3119,
+    "output_tokens": 40,
+    "api_charge_usd": 0.00026145,
+    "reserved_upper_usd": 0.0201216,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "model": "gpt-4o-mini-2024-07-18",
+      "temperature": 0,
+      "max_tokens": 1536,
+      "timeout_s": 179.375,
+      "context_window": 128000,
+      "driver_context_argument": 8192,
+      "structured_final": true,
+      "parallel_tool_calls": false,
+      "transport_retries": 0
+    },
+    "cached_input_tokens": 3072,
+    "returned_model": "gpt-4o-mini-2024-07-18",
+    "provider_request_id": "chatcmpl-EsaBYfLPdthCPMbALBmW2so4hbugL",
+    "outcome": "returned",
+    "done_reason": "stop",
+    "tool_call_count": 0,
+    "content_chars": 112,
+    "duration_s": 1.703
+  }
+]

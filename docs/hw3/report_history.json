@@ -1,0 +1,577 @@
+{
+  "source": "REPORT.md",
+  "archive": "docs/history/HW1_HW2_REPORT_ae1a3b55.md",
+  "sha256": "975602b667c89bc1cb0f6d7cb6a4fa66fd83619b8a59823b8648b6db9adbff7f",
+  "byte_count": 63997,
+  "byte_identical": true,
+  "original_commit": "ae1a3b55bdb37dd60694add67cc3e767e3f62ac3",
+  "original_report_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/REPORT.md",
+  "scope": "Combined HW1 history and HW2 report, including remote-run appendix",
+  "link_note": "Archive bytes unchanged: relative links retain original repository-root meaning; use original commit permalinks below.",
+  "links": [
+    {
+      "original_target": "results/evaluations/hw1_final_20261101/summary.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/evaluations/hw1_final_20261101/summary.json"
+    },
+    {
+      "original_target": "results/final/hw1_20261101/summary.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/final/hw1_20261101/summary.json"
+    },
+    {
+      "original_target": "results/final/hw1_20261101/final_integrity.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/final/hw1_20261101/final_integrity.json"
+    },
+    {
+      "original_target": "docs/HW1_REQUIREMENTS.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/HW1_REQUIREMENTS.md"
+    },
+    {
+      "original_target": "data/preparation_inventory.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/preparation_inventory.json"
+    },
+    {
+      "original_target": "data/preparation_pilot.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/preparation_pilot.json"
+    },
+    {
+      "original_target": "data/selection.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/selection.json"
+    },
+    {
+      "original_target": "data/ocr_revisions/windows-v1/manifest.jsonl",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/ocr_revisions/windows-v1/manifest.jsonl"
+    },
+    {
+      "original_target": "data/texts/pdf_09543af12d2426e814f5_p005-015.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/texts/pdf_09543af12d2426e814f5_p005-015.txt"
+    },
+    {
+      "original_target": "data/texts/pdf_ed1f6f3fe3a8590a550a_p001-006.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/texts/pdf_ed1f6f3fe3a8590a550a_p001-006.txt"
+    },
+    {
+      "original_target": "data/texts/pdf_7a2ed7e7a7d2d48c4045_p002-008.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/texts/pdf_7a2ed7e7a7d2d48c4045_p002-008.txt"
+    },
+    {
+      "original_target": "data/texts/pdf_5dcfc61ef86267e75e59_p001-007.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/texts/pdf_5dcfc61ef86267e75e59_p001-007.txt"
+    },
+    {
+      "original_target": "data/texts/pdf_5e5c8a49a5768666500a_p001-011.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/texts/pdf_5e5c8a49a5768666500a_p001-011.txt"
+    },
+    {
+      "original_target": "docs/DATA_PREPARATION.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/DATA_PREPARATION.md"
+    },
+    {
+      "original_target": "data/preparation_diagnostics.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/preparation_diagnostics.json"
+    },
+    {
+      "original_target": "docs/OCR_FALLBACK.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/OCR_FALLBACK.md"
+    },
+    {
+      "original_target": "data/ocr_batch.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/ocr_batch.json"
+    },
+    {
+      "original_target": "data/ocr_review.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/ocr_review.json"
+    },
+    {
+      "original_target": "data/active_dataset.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/active_dataset.json"
+    },
+    {
+      "original_target": "data/ocr_revisions/windows-v1/validation.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/ocr_revisions/windows-v1/validation.json"
+    },
+    {
+      "original_target": "data/evaluation_snapshots/hw1_2026-10-31_b69c493a71b2/snapshot.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/evaluation_snapshots/hw1_2026-10-31_b69c493a71b2/snapshot.json"
+    },
+    {
+      "original_target": "data/annotation_status.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/annotation_status.json"
+    },
+    {
+      "original_target": "data/splits.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/splits.json"
+    },
+    {
+      "original_target": "data/golden/",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/golden/"
+    },
+    {
+      "original_target": "docs/adventure_card.schema.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/adventure_card.schema.json"
+    },
+    {
+      "original_target": "src/schema.py",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/src/schema.py"
+    },
+    {
+      "original_target": "docs/ANNOTATION_GUIDE.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/ANNOTATION_GUIDE.md"
+    },
+    {
+      "original_target": "src/evaluate.py",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/src/evaluate.py"
+    },
+    {
+      "original_target": "docs/EVALUATION.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/EVALUATION.md"
+    },
+    {
+      "original_target": "config.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/config.json"
+    },
+    {
+      "original_target": "results/final/hw1_20261101/experiment_metadata.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/final/hw1_20261101/experiment_metadata.json"
+    },
+    {
+      "original_target": "results/final/hw1_20261101/hardware_verified.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/final/hw1_20261101/hardware_verified.json"
+    },
+    {
+      "original_target": "prompts/v1.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/prompts/v1.txt"
+    },
+    {
+      "original_target": "prompts/v2.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/prompts/v2.txt"
+    },
+    {
+      "original_target": "prompts/CHANGELOG.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/prompts/CHANGELOG.md"
+    },
+    {
+      "original_target": "prompts/repair_v1.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/prompts/repair_v1.txt"
+    },
+    {
+      "original_target": "results/runs/hw1_baseline_20261101_v1_ab/run.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/runs/hw1_baseline_20261101_v1_ab/run.json"
+    },
+    {
+      "original_target": "results/runs/hw1_final_20261101_v2_ab/run.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/runs/hw1_final_20261101_v2_ab/run.json"
+    },
+    {
+      "original_target": "results/final/hw1_20261101/evaluator_compatibility_fix.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/final/hw1_20261101/evaluator_compatibility_fix.json"
+    },
+    {
+      "original_target": "results/final/hw1_20261101/matrix_records.jsonl",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/final/hw1_20261101/matrix_records.jsonl"
+    },
+    {
+      "original_target": "results/evaluations/hw1_final_20261101/field_metrics.csv",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/evaluations/hw1_final_20261101/field_metrics.csv"
+    },
+    {
+      "original_target": "results/final/hw1_20261101/preflight.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/final/hw1_20261101/preflight.json"
+    },
+    {
+      "original_target": "results/evaluations/hw1_final_20261101/disagreements.jsonl",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/evaluations/hw1_final_20261101/disagreements.jsonl"
+    },
+    {
+      "original_target": "data/golden/pdf_09543af12d2426e814f5_p005-015.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/golden/pdf_09543af12d2426e814f5_p005-015.json"
+    },
+    {
+      "original_target": "results/runs/hw1_final_20261101_v2_ab/jobs/610da290368aea215a9ef38c250d9c9520c83c0501b795ecdbca49bda61cd05c/result.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/runs/hw1_final_20261101_v2_ab/jobs/610da290368aea215a9ef38c250d9c9520c83c0501b795ecdbca49bda61cd05c/result.json"
+    },
+    {
+      "original_target": "data/golden/pdf_ed1f6f3fe3a8590a550a_p001-006.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/golden/pdf_ed1f6f3fe3a8590a550a_p001-006.json"
+    },
+    {
+      "original_target": "results/runs/hw1_final_20261101_v2_ab/jobs/5a5bad1af7ec618555a25d423b0e84600e354814909efe8c861ebc2b467d5d42/result.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/runs/hw1_final_20261101_v2_ab/jobs/5a5bad1af7ec618555a25d423b0e84600e354814909efe8c861ebc2b467d5d42/result.json"
+    },
+    {
+      "original_target": "results/runs/hw1_baseline_20261101_v1_ab/jobs/200158f84134d52e9944cb073f0cada918319af059aa57f294c2a42f7a3e9736/result.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/runs/hw1_baseline_20261101_v1_ab/jobs/200158f84134d52e9944cb073f0cada918319af059aa57f294c2a42f7a3e9736/result.json"
+    },
+    {
+      "original_target": "results/runs/hw1_baseline_20261101_v1_ab/jobs/ff26c9f549490d3adbb84b8aeb8774f0d0e29ab1982e25b886fb4bcc1229810b/result.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/runs/hw1_baseline_20261101_v1_ab/jobs/ff26c9f549490d3adbb84b8aeb8774f0d0e29ab1982e25b886fb4bcc1229810b/result.json"
+    },
+    {
+      "original_target": "docs/HW1_BASELINE_CHECKPOINT.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/HW1_BASELINE_CHECKPOINT.md"
+    },
+    {
+      "original_target": "docs/PROGRESS.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/PROGRESS.md"
+    },
+    {
+      "original_target": "data/hw2/sources.jsonl",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/hw2/sources.jsonl"
+    },
+    {
+      "original_target": "data/hw2/manifest.jsonl",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/hw2/manifest.jsonl"
+    },
+    {
+      "original_target": "data/hw2/chunks.jsonl",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/data/hw2/chunks.jsonl"
+    },
+    {
+      "original_target": "results/hw2/corpus_v2_20261129/source_coverage.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/corpus_v2_20261129/source_coverage.json"
+    },
+    {
+      "original_target": "results/hw2/corpus_v2_20261129/promotion.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/corpus_v2_20261129/promotion.json"
+    },
+    {
+      "original_target": "results/hw2/corpus_v2_20261129/chunking_comparison.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/corpus_v2_20261129/chunking_comparison.json"
+    },
+    {
+      "original_target": "README.md#hw2-quickstart",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/README.md"
+    },
+    {
+      "original_target": "results/hw2/corpus_v2_20261129/selected_strategy.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/corpus_v2_20261129/selected_strategy.json"
+    },
+    {
+      "original_target": "results/hw2/corpus_v2_20261129/version_checks.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/corpus_v2_20261129/version_checks.json"
+    },
+    {
+      "original_target": "prompts/hw2/answer_v4.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/prompts/hw2/answer_v4.txt"
+    },
+    {
+      "original_target": "prompts/hw2/verify_v3.txt",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/prompts/hw2/verify_v3.txt"
+    },
+    {
+      "original_target": "prompts/hw2/RAG_CHANGELOG.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/prompts/hw2/RAG_CHANGELOG.md"
+    },
+    {
+      "original_target": "results/hw2/ci_validation_20261130/retrieval.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/ci_validation_20261130/retrieval.json"
+    },
+    {
+      "original_target": "results/hw2/checkpoint_20261125/report.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/checkpoint_20261125/report.json"
+    },
+    {
+      "original_target": "evals/hw2/answers/freeze.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/evals/hw2/answers/freeze.json"
+    },
+    {
+      "original_target": "results/hw2/e2e_v2/20261130T095555Z_414dbecb/report.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/e2e_v2/20261130T095555Z_414dbecb/report.json"
+    },
+    {
+      "original_target": "docs/HW2_FINAL_RUN_20261130.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/HW2_FINAL_RUN_20261130.md"
+    },
+    {
+      "original_target": "results/hw2/e2e_v2/20261130T095555Z_414dbecb/offline_consistency.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/e2e_v2/20261130T095555Z_414dbecb/offline_consistency.json"
+    },
+    {
+      "original_target": "evals/hw2/policies/thresholds_v1.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/evals/hw2/policies/thresholds_v1.json"
+    },
+    {
+      "original_target": "results/hw2/calibration_v2/20261128T134311Z_f30f85f6/report.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/calibration_v2/20261128T134311Z_f30f85f6/report.json"
+    },
+    {
+      "original_target": "evals/hw2/judge_calibration/human_reviews.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/evals/hw2/judge_calibration/human_reviews.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261130T095608Z_74df28cd.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261130T095608Z_74df28cd.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261130T095650Z_aed4b79b.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261130T095650Z_aed4b79b.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261130T095734Z_95096986.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261130T095734Z_95096986.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261130T095837Z_7d4a027b.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261130T095837Z_7d4a027b.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261130T095958Z_99c3a309.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261130T095958Z_99c3a309.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261130T161743Z_bedd7789.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261130T161743Z_bedd7789.json"
+    },
+    {
+      "original_target": "docs/HW2_SUBMISSION.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/HW2_SUBMISSION.md"
+    },
+    {
+      "original_target": ".github/workflows/hw2-evals.yml",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/.github/workflows/hw2-evals.yml"
+    },
+    {
+      "original_target": "docs/HW2_CI.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/HW2_CI.md"
+    },
+    {
+      "original_target": "results/hw2/e2e_v4/20261201T001806Z_f44f099a/report.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/e2e_v4/20261201T001806Z_f44f099a/report.json"
+    },
+    {
+      "original_target": "results/hw2/remote/46543571118/provenance.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/remote/46543571118/provenance.json"
+    },
+    {
+      "original_target": "results/hw2/remote/46543571118/consistency.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/remote/46543571118/consistency.json"
+    },
+    {
+      "original_target": "results/hw2/remote/46543571118/gate.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/remote/46543571118/gate.json"
+    },
+    {
+      "original_target": "results/hw2/remote/46543571118/retrieval.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/remote/46543571118/retrieval.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261201T001919Z_52a72bf2.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261201T001919Z_52a72bf2.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261201T002606Z_97abdb7e.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261201T002606Z_97abdb7e.json"
+    },
+    {
+      "original_target": "results/hw2/answers/20261201T004509Z_4d929528.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/answers/20261201T004509Z_4d929528.json"
+    },
+    {
+      "original_target": "results/hw2/e2e_v2/20261130T170739Z_4e37eef2/report.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/e2e_v2/20261130T170739Z_4e37eef2/report.json"
+    },
+    {
+      "original_target": "results/hw2/remote/46469141829/provenance.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/remote/46469141829/provenance.json"
+    },
+    {
+      "original_target": "results/hw2/remote/46469141829/retrieval.json",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/results/hw2/remote/46469141829/retrieval.json"
+    },
+    {
+      "original_target": "docs/HW2_EXECUTION_REPAIR.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/HW2_EXECUTION_REPAIR.md"
+    },
+    {
+      "original_target": "docs/HW2_PACKING_COMPLETENESS.md",
+      "exists_from_original_root": true,
+      "exists_at_original_commit": true,
+      "original_commit_permalink": "https://github.com/Born2BeGreeN/r_d_course_DM_Assistant/blob/ae1a3b55bdb37dd60694add67cc3e767e3f62ac3/docs/HW2_PACKING_COMPLETENESS.md"
+    }
+  ]
+}

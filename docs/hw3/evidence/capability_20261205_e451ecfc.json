@@ -1,0 +1,51 @@
+{
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "ollama_version": "0.40.13",
+  "thinking": "off",
+  "status": "failed",
+  "native_tool_result_roundtrip": false,
+  "native_call_observed": false,
+  "validated_result_fed_back": false,
+  "final_answer_accepted": false,
+  "stop_reason": "model_output_limit",
+  "answer": "Підтверджених відомостей не отримано.\n\nНевідомо: чи достатньо цих даних для повної відповіді; перевірку не завершено.",
+  "events": [
+    {
+      "run_id": "727105dd99164a0a978b826c0db0b6bf",
+      "event": "turn",
+      "elapsed_s": 83.625,
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "turn": 1,
+      "outcome": "received",
+      "duration_s": 83.625,
+      "usage": {
+        "prompt_eval_count": 655,
+        "eval_count": 768
+      },
+      "usage_kind": "measured",
+      "reserved_input_estimate": 7234,
+      "reserved_output": 768,
+      "charged_tokens": 8002
+    },
+    {
+      "run_id": "727105dd99164a0a978b826c0db0b6bf",
+      "event": "stop",
+      "elapsed_s": 83.625,
+      "model": {
+        "tag": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "stop_reason": "model_output_limit",
+      "tool_attempts": 0,
+      "charged_tokens": 8002,
+      "evidence_ids": []
+    }
+  ],
+  "limitation": "One local capability probe; not benchmark quality or general tool reliability."
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "call": 1,
+    "input_tokens": 984,
+    "output_tokens": 497,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 32768,
+      "think": "model_default",
+      "timeout_s": 179.15599999949336
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 49.281
+  }
+]

@@ -1,0 +1,10 @@
+[project]
+name = "adventure-assistant-hw3"
+version = "0.1.0"
+description = "Offline bootstrap for the D&D Adventure Assistant agent system"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mcp==1.26.0"]
+
+[tool.uv]
+package = false

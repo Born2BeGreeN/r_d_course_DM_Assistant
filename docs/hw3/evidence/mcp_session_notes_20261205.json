@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-05",
+  "kind": "offline_tests_with_real_stdio_mcp_and_temporary_sqlite",
+  "python": "3.12.15",
+  "mcp_sdk": "1.26.0",
+  "tests_run": 75,
+  "failures": 0,
+  "errors": 0,
+  "bootstrap": {
+    "status": "bootstrap_valid",
+    "task_count": 18,
+    "agent_evaluations_run": 0,
+    "model_calls": 0,
+    "inherited_files_verified": 20
+  },
+  "model_calls": 0,
+  "human_approval": "simulated only in tests",
+  "process_boundary": {
+    "campaign_isolation": {
+      "A_and_B_real_sqlite_notes": 2,
+      "cross_reads": "denied or not_found",
+      "cross_write_and_receipt": "denied"
+    },
+    "roundtrip": {
+      "transport": "SDK stdio subprocess",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ],
+      "lost_response": "simulated at host after actual MCP call committed",
+      "restart_replay_identical": true,
+      "notes": 1,
+      "receipts": 1,
+      "committed_writes": 1,
+      "sanitized_events": [
+        {
+          "event": "requested_call",
+          "outcome": "pending"
+        },
+        {
+          "event": "approval",
+          "outcome": "approved"
+        },
+        {
+          "event": "attempt",
+          "outcome": "started"
+        },
+        {
+          "event": "committed_write",
+          "outcome": "committed"
+        },
+        {
+          "event": "attempt_result",
+          "outcome": "committed"
+        },
+        {
+          "event": "attempt",
+          "outcome": "started"
+        },
+        {
+          "event": "attempt_result",
+          "outcome": "replayed"
+        }
+      ]
+    }
+  },
+  "locks_sha256": {
+    "uv.lock": "2259f932e8ac29b5f794a4eb0f4013a9f6807fb5cfeb4867a7ba7fa79f5c649c",
+    "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+    "hw3/uv.lock": "e95d87717b2e08ea8f4d291b7bf449884e2f204ea56c5c7e1cf22059c306ce38"
+  },
+  "database_lifecycle": "temporary directory per MCP test; removed after test",
+  "production_session_data_used": false
+}

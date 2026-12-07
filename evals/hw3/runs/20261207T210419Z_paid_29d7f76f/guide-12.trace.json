@@ -1,0 +1,373 @@
+{
+  "task_id": "guide-12",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Неповний результат: знайдені уривки ще не утворюють повної відповіді. «Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026» [published:chunk_865209ac60e8f23f04e33458] «Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold tea» [published:chunk_194d8536fff494c9dffde280] Застосовність і решта запитаних деталей залишаються невідомими.",
+      "citations": [
+        {
+          "evidence_id": "published:chunk_865209ac60e8f23f04e33458",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              },
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              }
+            ]
+          },
+          "spans": [
+            "Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_194d8536fff494c9dffde280",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              }
+            ]
+          },
+          "spans": [
+            "Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold teacup.\n\n“Oh, I remember that crossing. Now, are you asking how many fares I took, or how many boots got wet?”\n\nPlay Nell as exact about her work and loose about everything else. She calls the cooper “the barrel fellow” even when he is standing right there."
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "response_id": "1bb2f86304154103bd3a29afc3f799c2",
+      "stop_reason": "search_followup_budget",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_865209ac60e8f23f04e33458",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              },
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              }
+            ]
+          },
+          "spans": [
+            "Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_194d8536fff494c9dffde280",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              }
+            ]
+          },
+          "spans": [
+            "Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold teacup.\n\n“Oh, I remember that crossing. Now, are you asking how many fares I took, or how many boots got wet?”\n\nPlay Nell as exact about her work and loose about everything else. She calls the cooper “the barrel fellow” even when he is standing right there."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_a2484c691b8aca8ebf7f6063",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_52",
+          "title": "The Sequence of Deel",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_52.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              },
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE SEQUENCE OF DEEL\n\nWraith by Justine Jones"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_0120d0bc844118da0d0ed99c",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_30",
+          "title": "The Call of the Light",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_30.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "OF WOE",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "OF WOE"
+          ],
+          "edition": "0.91"
+        },
+        {
+          "evidence_id": "published:chunk_f772aa2bf626229d8bf166f3",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_26",
+          "title": "The Lenses of Heaven",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_26.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE LENSES OF HEAVEN",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE LENSES OF HEAVEN"
+          ],
+          "edition": "1.1"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 2,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3142,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "4b3f4fc5b6b041a6b5eb36271b68fc29",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "9e13206829b01e5fd40389417baae4604f58642b7018feb62ddd6f511f87e4c1"
+    },
+    {
+      "event": "argument_fault",
+      "tool": "search_adventure"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 6347,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "9dbf6c10c38a4f9caf7c82d470b4cd74",
+      "filter_fields": [],
+      "query_sha256": "9e13206829b01e5fd40389417baae4604f58642b7018feb62ddd6f511f87e4c1"
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 10431,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "7ddd312b867c485aa253f6f97e4c3514",
+      "correlation_id": "9d9d007ffd104b5bb6fd2f0862a21bd2",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "2762f306898f42f4b0362f22ee2feb8c",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "7ddd312b867c485aa253f6f97e4c3514",
+      "correlation_id": "9d9d007ffd104b5bb6fd2f0862a21bd2",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "2762f306898f42f4b0362f22ee2feb8c",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "7ddd312b867c485aa253f6f97e4c3514",
+      "correlation_id": "9d9d007ffd104b5bb6fd2f0862a21bd2",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "run_id": "7ddd312b867c485aa253f6f97e4c3514",
+      "correlation_id": "e73c69376f484ef4a617a2d11dc58d4b",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "fcc3678609f048f3a62329c84ca9abbd",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "7ddd312b867c485aa253f6f97e4c3514",
+      "correlation_id": "e73c69376f484ef4a617a2d11dc58d4b",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "fcc3678609f048f3a62329c84ca9abbd",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "7ddd312b867c485aa253f6f97e4c3514",
+      "correlation_id": "e73c69376f484ef4a617a2d11dc58d4b",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.563
+    },
+    {
+      "event": "stop",
+      "response_id": "1bb2f86304154103bd3a29afc3f799c2",
+      "stop_reason": "search_followup_budget",
+      "attempt_count": 2
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

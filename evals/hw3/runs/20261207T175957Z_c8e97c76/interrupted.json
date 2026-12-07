@@ -1,0 +1,10 @@
+{
+  "reason": "manual_stop_after_deadline_failure; template-only change did not resolve latency",
+  "completed_task_ids": [
+    "guide-01",
+    "guide-02"
+  ],
+  "inflight_task": "guide-10",
+  "inflight_usage_and_write_outcome": "unknown; synthetic temporary database only",
+  "partial_run": true
+}

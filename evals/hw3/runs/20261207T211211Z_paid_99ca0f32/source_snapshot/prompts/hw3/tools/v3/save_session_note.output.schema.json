@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "status",
+        "operation_id",
+        "principal",
+        "campaign",
+        "payload_sha256",
+        "note_id",
+        "committed_at"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "3.0.0"
+        },
+        "status": {
+          "const": "committed"
+        },
+        "operation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "campaign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "payload_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "note_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "committed_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 253402300799
+        }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "3.0.0"
+        },
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "INVALID_INPUT",
+                "INPUT_TOO_LARGE",
+                "NOT_FOUND",
+                "ACCESS_DENIED",
+                "INVALID_AUTHORIZATION",
+                "AUTHORIZATION_BINDING_MISMATCH",
+                "AUTHORIZATION_EXPIRED",
+                "AUTHORIZATION_REVOKED",
+                "OPERATION_CONFLICT",
+                "STORAGE_UNAVAILABLE",
+                "INVALID_OUTPUT",
+                "UNKNOWN_TOOL"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

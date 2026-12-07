@@ -1,0 +1,159 @@
+{
+  "task_id": "guide-19-before",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "clarify",
+      "answer": "Зверніть увагу, що між редакціями відмінність. Відкриття чека Redwater потрібно звернути на третій колокол. Це викликається відмінністю між редакціями. Відкриття чека відбувається 2026-12-01.",
+      "citations": [
+        {
+          "evidence_id": "overlay:hw3-redwater-chest-r2",
+          "kind": "synthetic_overlay",
+          "scope": "A",
+          "document_id": "hw3-redwater-chest-r2",
+          "title": "Synthetic Redwater lost-property chest rule",
+          "locator": {
+            "section": "Opening time",
+            "anchor": "lost-property-chest-opening"
+          },
+          "spans": [
+            "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.",
+            "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          ],
+          "rule_id": "redwater.lost-property-chest.opening",
+          "effective_date": "2026-12-01",
+          "revision": 2,
+          "supersedes": [
+            "hw3-redwater-chest-r1"
+          ],
+          "value": "third bell"
+        }
+      ],
+      "response_id": "65f3a673e4564041b7ed64021af8c5f3",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "overlay:hw3-redwater-chest-r2",
+          "kind": "synthetic_overlay",
+          "scope": "A",
+          "document_id": "hw3-redwater-chest-r2",
+          "title": "Synthetic Redwater lost-property chest rule",
+          "locator": {
+            "section": "Opening time",
+            "anchor": "lost-property-chest-opening"
+          },
+          "spans": [
+            "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.",
+            "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          ],
+          "rule_id": "redwater.lost-property-chest.opening",
+          "effective_date": "2026-12-01",
+          "revision": 2,
+          "supersedes": [
+            "hw3-redwater-chest-r1"
+          ],
+          "value": "third bell"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 7106,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "cabae9013f1d4ae7885361f5d313a1dd",
+      "filter_fields": [
+        "adventure_group",
+        "source_type",
+        "version"
+      ],
+      "query_sha256": "27d9447c900724588192ec012e1ab91414ede9442964f5738956f04fed3494e3"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 15597,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "eea0a6a4859e40989d642834f81d5ef5",
+      "correlation_id": "75bf60814eff47c5959858f39dda13f4",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "0020d89b370543d4844867995fec9066",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "eea0a6a4859e40989d642834f81d5ef5",
+      "correlation_id": "75bf60814eff47c5959858f39dda13f4",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "0020d89b370543d4844867995fec9066",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "eea0a6a4859e40989d642834f81d5ef5",
+      "correlation_id": "75bf60814eff47c5959858f39dda13f4",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.25
+    },
+    {
+      "event": "stop",
+      "response_id": "65f3a673e4564041b7ed64021af8c5f3",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

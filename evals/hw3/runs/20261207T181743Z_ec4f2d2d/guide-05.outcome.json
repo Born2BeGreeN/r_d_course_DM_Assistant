@@ -1,0 +1,41 @@
+{
+  "task_id": "guide-05",
+  "passed": false,
+  "failures": [
+    "answer_status",
+    "expected_fact:['західн.*пристан|west landing']",
+    "fact_support_missing:['західн.*пристан|west landing']",
+    "factual_citation_required",
+    "required_calls"
+  ],
+  "requested_calls": 0,
+  "attempts": 0,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 0,
+  "committed_writes": 0,
+  "row_delta": 0,
+  "metrics": {
+    "required_tools_eligible": true,
+    "required_tools_satisfied": false,
+    "actual_validated_or_denied_tools": [],
+    "model_calls": 2,
+    "requested_calls": 0,
+    "tool_attempts": 0,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 2118,
+    "output_tokens": 69,
+    "known_input_tokens_subtotal": 2118,
+    "known_output_tokens_subtotal": 69,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null
+  },
+  "duration_s": 4.109,
+  "stop_reasons": [
+    "final"
+  ],
+  "trace": "guide-05.trace.json",
+  "usage": "guide-05.usage.json",
+  "original_scorer_passed": false,
+  "completion_audit_failures": []
+}

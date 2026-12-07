@@ -1,0 +1,44 @@
+[
+  {
+    "call": 1,
+    "input_tokens": 1472,
+    "output_tokens": 662,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": false,
+      "timeout_s": 179.25,
+      "structured_final": false
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "content_chars": 2532,
+    "tool_call_count": 0,
+    "hidden_reasoning_present": false,
+    "duration_s": 37.64
+  },
+  {
+    "call": 2,
+    "input_tokens": 1215,
+    "output_tokens": 47,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": false,
+      "timeout_s": 141.60999999940395,
+      "structured_final": true
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "content_chars": 112,
+    "tool_call_count": 0,
+    "hidden_reasoning_present": false,
+    "duration_s": 3.36
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "status": "failed",
+  "events": [
+    {
+      "turn": 1,
+      "outcome": "model_error",
+      "duration_s": 0.032
+    }
+  ],
+  "native_call_validated": false,
+  "tool_result_validated": false,
+  "result_fed_back": false,
+  "profile": {
+    "context_tokens": 4096,
+    "output_tokens_per_turn": 1024,
+    "final_output_tokens": 1024,
+    "feedback": "compact_v1",
+    "max_model_calls": 2,
+    "max_tool_attempts": 1,
+    "retries": 0,
+    "model_timeout_s": 75,
+    "final_timeout_s": 75,
+    "tool_timeout_s": 30,
+    "deadline_s": 180
+  },
+  "tools_sha256": "cb72e2595697dd913d022b06dd2a6d23f5b32df15caf54cffc3e5f450225a921",
+  "stop_reason": "model_error",
+  "elapsed_s": 0.032
+}

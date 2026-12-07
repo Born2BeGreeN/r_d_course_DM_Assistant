@@ -1,0 +1,380 @@
+{
+  "kind": "real_local_agent_synthetic_memory_demo",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "overlay_sha256": "feb63583de1c75b8e0cd54c46205492bf49bf8ed50bdaa1174c1a1f07bd66132",
+  "published_retrieval": "disabled explicitly; synthetic-only",
+  "style_application": "trusted host renderer, not a claim of model training",
+  "prompt_version": "v3",
+  "thinking": "default",
+  "synthetic_tool_schema": "query-only first; observed rule_id allowed on follow-up; host fixes empty HW2 filters",
+  "feedback_origin": "explicit synthetic harness action",
+  "question": "Use search_adventure to look up the fictional sample claim ticket location in the Redwater handout, then answer with that clue.",
+  "as_of": "2026-12-06",
+  "transcript": [
+    {
+      "step": "before",
+      "response": {
+        "status": "answer",
+        "citations": [
+          {
+            "evidence_id": "overlay:hw3-redwater-ticket-handout",
+            "document_id": "hw3-redwater-ticket-handout",
+            "scope": "A",
+            "locator": {
+              "section": "Sample claim ticket",
+              "anchor": "sample-claim-ticket"
+            },
+            "quotation": "Fictional handout clue: the sample claim ticket is in a green bowl."
+          }
+        ],
+        "answer": "Синтетичний handout кампанії A; це не факт опублікованої пригоди.\n«Fictional handout clue: the sample claim ticket is in a green bowl.» [hw3-redwater-ticket-handout#sample-claim-ticket]\nЦе перевірений clue з handout поточної кампанії.",
+        "stop_reason": "answer",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 626,
+              "eval_count": 32
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": false,
+            "sibling_lookup": null,
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "bab862531f29444790f82285f0aaaa52"
+            },
+            "trace": [
+              {
+                "run_id": "1203e596ff934a6fb4fb2b888b31b768",
+                "correlation_id": "bab862531f29444790f82285f0aaaa52",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "ee8d8efde4e64a1496c7e6f9223b37c9",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "1203e596ff934a6fb4fb2b888b31b768",
+                "correlation_id": "bab862531f29444790f82285f0aaaa52",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "ee8d8efde4e64a1496c7e6f9223b37c9",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "1203e596ff934a6fb4fb2b888b31b768",
+                "correlation_id": "bab862531f29444790f82285f0aaaa52",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 2,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 913,
+              "eval_count": 26
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "stop",
+            "reason": "answer",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [
+              "overlay:hw3-redwater-ticket-handout"
+            ],
+            "tool_attempts": 1
+          },
+          {
+            "event": "memory",
+            "response_id": "b684352997b741a9a65f6387a1f1c6a4",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "b684352997b741a9a65f6387a1f1c6a4",
+        "style": "default"
+      }
+    },
+    {
+      "step": "explicit_feedback",
+      "request": "Use one sentence for comparable answers for the rest of this session.",
+      "action": {
+        "status": "feedback_applied",
+        "response_id": "b684352997b741a9a65f6387a1f1c6a4",
+        "action": "one_sentence"
+      }
+    },
+    {
+      "step": "after",
+      "response": {
+        "status": "answer",
+        "citations": [
+          {
+            "evidence_id": "overlay:hw3-redwater-ticket-handout",
+            "document_id": "hw3-redwater-ticket-handout",
+            "scope": "A",
+            "locator": {
+              "section": "Sample claim ticket",
+              "anchor": "sample-claim-ticket"
+            },
+            "quotation": "Fictional handout clue: the sample claim ticket is in a green bowl."
+          }
+        ],
+        "answer": "Синтетичні матеріали кампанії A, не факти опублікованої пригоди: Fictional handout clue: the sample claim ticket is in a green bowl [hw3-redwater-ticket-handout#sample-claim-ticket]; Це перевірений clue з handout поточної кампанії.",
+        "stop_reason": "answer",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 654,
+              "eval_count": 30
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": false,
+            "sibling_lookup": null,
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "9fc234f7a79246a6bc80cee23600d3b3"
+            },
+            "trace": [
+              {
+                "run_id": "d6e1f669b05c4b7ea289de5536728b29",
+                "correlation_id": "9fc234f7a79246a6bc80cee23600d3b3",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "7bd50f0c7da14c4097bf93f87de57849",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "d6e1f669b05c4b7ea289de5536728b29",
+                "correlation_id": "9fc234f7a79246a6bc80cee23600d3b3",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "7bd50f0c7da14c4097bf93f87de57849",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "d6e1f669b05c4b7ea289de5536728b29",
+                "correlation_id": "9fc234f7a79246a6bc80cee23600d3b3",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 2,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 939,
+              "eval_count": 26
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "stop",
+            "reason": "answer",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [
+              "overlay:hw3-redwater-ticket-handout"
+            ],
+            "tool_attempts": 1
+          },
+          {
+            "event": "memory",
+            "response_id": "a4c0055f260a40058ee68571b95407a3",
+            "style": "one_sentence",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "a4c0055f260a40058ee68571b95407a3",
+        "style": "one_sentence"
+      }
+    },
+    {
+      "step": "fresh_session_control",
+      "response": {
+        "status": "answer",
+        "citations": [
+          {
+            "evidence_id": "overlay:hw3-redwater-ticket-handout",
+            "document_id": "hw3-redwater-ticket-handout",
+            "scope": "A",
+            "locator": {
+              "section": "Sample claim ticket",
+              "anchor": "sample-claim-ticket"
+            },
+            "quotation": "Fictional handout clue: the sample claim ticket is in a green bowl."
+          }
+        ],
+        "answer": "Синтетичний handout кампанії A; це не факт опублікованої пригоди.\n«Fictional handout clue: the sample claim ticket is in a green bowl.» [hw3-redwater-ticket-handout#sample-claim-ticket]\nЦе перевірений clue з handout поточної кампанії.",
+        "stop_reason": "answer",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 623,
+              "eval_count": 28
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": false,
+            "sibling_lookup": null,
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "709f56eea2aa4a16bc04c576b2388592"
+            },
+            "trace": [
+              {
+                "run_id": "58fa653adab84aaea16c6d221237a59d",
+                "correlation_id": "709f56eea2aa4a16bc04c576b2388592",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "183d14e2fc8e4bdfaf341d4a16734a55",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "58fa653adab84aaea16c6d221237a59d",
+                "correlation_id": "709f56eea2aa4a16bc04c576b2388592",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "183d14e2fc8e4bdfaf341d4a16734a55",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "58fa653adab84aaea16c6d221237a59d",
+                "correlation_id": "709f56eea2aa4a16bc04c576b2388592",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.015
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 2,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 906,
+              "eval_count": 26
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "stop",
+            "reason": "answer",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [
+              "overlay:hw3-redwater-ticket-handout"
+            ],
+            "tool_attempts": 1
+          },
+          {
+            "event": "memory",
+            "response_id": "6ad1ca69cd8347b7ba00ed40bf903b64",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "6ad1ca69cd8347b7ba00ed40bf903b64",
+        "style": "default"
+      }
+    }
+  ],
+  "passed": true,
+  "elapsed_s": 63.375,
+  "same_sources": true,
+  "memory_units": {
+    "recent": 2,
+    "summary": 202,
+    "estimate": "conservative UTF-8 byte token estimate"
+  }
+}

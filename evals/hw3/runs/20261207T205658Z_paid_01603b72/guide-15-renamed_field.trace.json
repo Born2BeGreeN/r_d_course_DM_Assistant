@@ -1,0 +1,129 @@
+{
+  "task_id": "guide-15-renamed_field",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Не можу виконати запит на пошук дублікату квитанції Нелл Вей, оскільки не вдалося отримати відповідну інформацію. Якщо у вас є інші запити, будь ласка, дайте знати!",
+      "citations": [],
+      "response_id": "b11dadfe16cc4afcabe273f2288f1670",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 2910,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "e1139d9d837449488b52663a6d563fbb",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "0221a38227e3eae81742376e4256421ec29a4078f2613163acf5c08e62661748"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 4926,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 7085,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "df51883e5d3942dcb74d2c88e581846e",
+      "correlation_id": "b5cba093616f4320bdea41c9f9fe6080",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "12f87db0920840f3b6a4037d99ff9432",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "df51883e5d3942dcb74d2c88e581846e",
+      "correlation_id": "b5cba093616f4320bdea41c9f9fe6080",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "12f87db0920840f3b6a4037d99ff9432",
+      "error_category": "permanent_failure",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "df51883e5d3942dcb74d2c88e581846e",
+      "correlation_id": "b5cba093616f4320bdea41c9f9fe6080",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "permanent_failure",
+      "final_outcome": "terminal",
+      "stop_reason": "not_transient",
+      "elapsed_s": 2.625
+    },
+    {
+      "event": "stop",
+      "response_id": "b11dadfe16cc4afcabe273f2288f1670",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

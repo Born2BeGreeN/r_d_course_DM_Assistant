@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "command": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "hw3/tests",
+        "-q"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 16.282,
+      "output": "----------------------------------------------------------------------\nRan 151 tests in 15.648s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw3-agent-system\\hw3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evals/hw3/tests",
+        "-q"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 32.875,
+      "output": "----------------------------------------------------------------------\nRan 46 tests in 32.222s\n\nOK\n"
+    }
+  ],
+  "source_unchanged": true,
+  "mode": "offline_tests_with_actual_stdio_processes_no_model_calls"
+}

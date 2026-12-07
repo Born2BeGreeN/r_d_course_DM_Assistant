@@ -1,0 +1,7 @@
+{
+  "model": "qwen3:4b-instruct",
+  "status": "download_cancelled_on_explicit_user_request",
+  "inference_runs": 0,
+  "user_decision": "Finish on installed models and report limitations",
+  "partial_download_cache": "left in Ollama cache; no existing model blobs deleted"
+}

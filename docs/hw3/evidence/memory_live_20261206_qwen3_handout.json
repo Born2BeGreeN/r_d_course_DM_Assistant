@@ -1,0 +1,49 @@
+{
+  "kind": "real_local_agent_synthetic_memory_demo",
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "overlay_sha256": "feb63583de1c75b8e0cd54c46205492bf49bf8ed50bdaa1174c1a1f07bd66132",
+  "published_retrieval": "disabled explicitly; synthetic-only",
+  "style_application": "trusted host renderer, not a claim of model training",
+  "prompt_version": "v3",
+  "thinking": "off",
+  "synthetic_tool_schema": "query-only first; observed rule_id allowed on follow-up; host fixes empty HW2 filters",
+  "feedback_origin": "explicit synthetic harness action",
+  "question": "Use search_adventure to look up the fictional sample claim ticket location in the Redwater handout, then answer with that clue.",
+  "as_of": "2026-12-06",
+  "transcript": [
+    {
+      "step": "before",
+      "response": {
+        "status": "abstain",
+        "answer": "Недостатньо перевірених даних; потрібне уточнення.",
+        "citations": [],
+        "stop_reason": "evidence_or_plan_rejected",
+        "events": [
+          {
+            "event": "stop",
+            "reason": "evidence_or_plan_rejected",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [],
+            "tool_attempts": 0
+          },
+          {
+            "event": "memory",
+            "response_id": "856f0ba5d3714a9f8c2db92be2f37b31",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "856f0ba5d3714a9f8c2db92be2f37b31",
+        "style": "default"
+      }
+    }
+  ],
+  "passed": false,
+  "elapsed_s": 240.016
+}

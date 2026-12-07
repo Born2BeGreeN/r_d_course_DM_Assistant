@@ -1,0 +1,121 @@
+[
+  {
+    "call": 42,
+    "input_tokens": 1005,
+    "output_tokens": 104,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": "model_default",
+      "timeout_s": 179.01499999966472
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 8.969
+  },
+  {
+    "call": 43,
+    "input_tokens": 1143,
+    "output_tokens": 94,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": "model_default",
+      "timeout_s": 170.0460000000894
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 7.968
+  },
+  {
+    "call": 44,
+    "input_tokens": 1281,
+    "output_tokens": 72,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": "model_default",
+      "timeout_s": 162.07799999974668
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 5.469
+  },
+  {
+    "call": 45,
+    "input_tokens": 1080,
+    "output_tokens": 73,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": "model_default",
+      "timeout_s": 179.17200000025332
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 4.969
+  },
+  {
+    "call": 46,
+    "input_tokens": 1192,
+    "output_tokens": 38,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": "model_default",
+      "timeout_s": 172.21899999957532
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 1.719
+  },
+  {
+    "call": 47,
+    "input_tokens": 1000,
+    "output_tokens": 74,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": "model_default",
+      "timeout_s": 179.18699999991804
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 2.921
+  },
+  {
+    "call": 48,
+    "input_tokens": 1116,
+    "output_tokens": 160,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null,
+    "settings": {
+      "temperature": 0,
+      "num_predict": 1536,
+      "num_ctx": 4096,
+      "think": "model_default",
+      "timeout_s": 176.25
+    },
+    "outcome": "returned",
+    "done_reason": "stop",
+    "duration_s": 7.328
+  }
+]

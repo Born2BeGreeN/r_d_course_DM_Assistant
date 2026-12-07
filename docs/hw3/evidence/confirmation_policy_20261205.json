@@ -1,0 +1,127 @@
+{
+  "kind": "offline_policy_simulation_not_human_approval",
+  "principal": "demo-principal",
+  "missing_fields": [
+    "campaign",
+    "title",
+    "body"
+  ],
+  "changed_payload_result": "AUTHORIZATION_REVOKED",
+  "host_events": [
+    {
+      "sequence": 1,
+      "event": "requested_call",
+      "operation_id": "9ca6acbd9ece41baa318ba5eb5892a74",
+      "tool": "save_session_note"
+    },
+    {
+      "sequence": 2,
+      "event": "approval",
+      "operation_id": "9ca6acbd9ece41baa318ba5eb5892a74",
+      "outcome": "invalidated_by_edit"
+    },
+    {
+      "sequence": 3,
+      "event": "approval",
+      "operation_id": "9ca6acbd9ece41baa318ba5eb5892a74",
+      "outcome": "invalidated_by_edit"
+    },
+    {
+      "sequence": 4,
+      "event": "approval",
+      "operation_id": "9ca6acbd9ece41baa318ba5eb5892a74",
+      "outcome": "invalidated_by_edit"
+    },
+    {
+      "sequence": 5,
+      "event": "preview",
+      "operation_id": "9ca6acbd9ece41baa318ba5eb5892a74",
+      "revision": 4
+    },
+    {
+      "sequence": 6,
+      "event": "approval",
+      "operation_id": "9ca6acbd9ece41baa318ba5eb5892a74",
+      "outcome": "denied"
+    },
+    {
+      "sequence": 7,
+      "event": "requested_call",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "tool": "save_session_note"
+    },
+    {
+      "sequence": 8,
+      "event": "preview",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "revision": 1
+    },
+    {
+      "sequence": 9,
+      "event": "approval",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "outcome": "approved",
+      "revision": 1
+    },
+    {
+      "sequence": 10,
+      "event": "dispatch_prepared",
+      "operation_id": "3119e3f75a2445358670145489c64710"
+    },
+    {
+      "sequence": 11,
+      "event": "approval",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "outcome": "invalidated_by_edit"
+    },
+    {
+      "sequence": 12,
+      "event": "preview",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "revision": 2
+    },
+    {
+      "sequence": 13,
+      "event": "approval",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "outcome": "approved",
+      "revision": 2
+    },
+    {
+      "sequence": 14,
+      "event": "dispatch_prepared",
+      "operation_id": "3119e3f75a2445358670145489c64710"
+    }
+  ],
+  "fake_store_events": [
+    {
+      "event": "attempt",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "attempt_id": 1,
+      "simulated": true
+    },
+    {
+      "event": "committed_write",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "simulated": true
+    },
+    {
+      "event": "attempt",
+      "operation_id": "3119e3f75a2445358670145489c64710",
+      "attempt_id": 3,
+      "simulated": true
+    }
+  ],
+  "receipt": {
+    "contract_version": "2.0.0",
+    "status": "committed",
+    "operation_id": "3119e3f75a2445358670145489c64710",
+    "principal": "demo-principal",
+    "campaign": "demo-campaign",
+    "payload_sha256": "bb002465dba18d075468deb1f136ca305acb2428a0a271e3aa9663e799e87d42",
+    "note_id": "test-note-1",
+    "committed_at": 1000
+  },
+  "real_writes": 0,
+  "model_calls": 0
+}

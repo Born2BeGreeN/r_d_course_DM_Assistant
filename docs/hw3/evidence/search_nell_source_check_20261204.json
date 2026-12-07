@@ -1,0 +1,13 @@
+{
+  "checked_on": "2026-12-04",
+  "source_path": "data/hw2/html/redwater-nell-vey.html",
+  "source_sha256": "f8c62208554cd83212d1b5a698c33b4f50b36024eda6a2fd75f5da7108b58f63",
+  "chunk_id": "chunk_c347c9b872119b746e2e133b",
+  "version": "1.0",
+  "section": "The second-bell crossing",
+  "anchor": "second-bell-crossing",
+  "verified_quote": "The square beside the ledger entry means freight; a circle marks a passenger.",
+  "excerpt_equals_frozen_chunk": true,
+  "raw_source_hash_matches_chunk": true,
+  "result_sha256": "05495795ed106f7539d4c11443d81650a6e2cebcab11f47496f7ab43babad925"
+}

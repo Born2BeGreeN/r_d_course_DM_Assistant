@@ -1,0 +1,15 @@
+﻿{
+    "checked_on":  "2026-12-05",
+    "model":  "qwen3:4b",
+    "capabilities":  [
+                         "completion",
+                         "tools",
+                         "thinking"
+                     ],
+    "thinking":  {
+                     "values":  [
+                                    true
+                                ],
+                     "default":  true
+                 }
+}

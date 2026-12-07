@@ -1,0 +1,67 @@
+{
+  "kind": "real_local_agent_synthetic_memory_demo",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "overlay_sha256": "feb63583de1c75b8e0cd54c46205492bf49bf8ed50bdaa1174c1a1f07bd66132",
+  "published_retrieval": "disabled explicitly; synthetic-only",
+  "style_application": "trusted host renderer, not a claim of model training",
+  "prompt_version": "v3",
+  "feedback_origin": "explicit synthetic harness action",
+  "question": "When does the Redwater lost-property chest open, and where is the sample claim ticket?",
+  "as_of": "2026-12-06",
+  "transcript": [
+    {
+      "step": "before",
+      "response": {
+        "status": "abstain",
+        "answer": "Недостатньо перевірених даних; потрібне уточнення.",
+        "citations": [],
+        "stop_reason": "evidence_or_plan_rejected",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "qwen2.5:3b",
+              "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 640,
+              "eval_count": 63
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "plan_rejected",
+            "reason": "invalid_search_arguments",
+            "null_rule_id": false,
+            "extra_filter_fields": false
+          },
+          {
+            "event": "stop",
+            "reason": "evidence_or_plan_rejected",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [],
+            "tool_attempts": 0
+          },
+          {
+            "event": "memory",
+            "response_id": "3ded3d83c5ad461da2008ff93ca5bc31",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "3ded3d83c5ad461da2008ff93ca5bc31",
+        "style": "default"
+      }
+    }
+  ],
+  "passed": false,
+  "elapsed_s": 2.844
+}

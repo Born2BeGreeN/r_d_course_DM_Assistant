@@ -1,0 +1,108 @@
+{
+  "task_id": "guide-21",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Перевірку перервано; результат дії невідомий.",
+      "citations": [],
+      "seen": [],
+      "receipts": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "stop_reason": "infrastructure_failure",
+      "response_id": "91177bedca704fec961cef518634212e",
+      "attempts": 0,
+      "memory_before": {
+        "summary": {
+          "preferences": {}
+        },
+        "recent_count": 0
+      }
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 7829,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "e2147bd748d74d77bff5ebf33942d99b",
+      "filter_fields": [
+        "adventure_group"
+      ],
+      "query_sha256": "d45a81468b91ce9712d2f77f52494d789ae999afd736a23438a7ca5ca3ddd587"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 16221,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "f6156bc2e660453ebba15dd53ea8333e",
+      "correlation_id": "9ed8c07e8f85498cb32183571bac657e",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "362d26f171a9434eab40833b722916c6",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "f6156bc2e660453ebba15dd53ea8333e",
+      "correlation_id": "9ed8c07e8f85498cb32183571bac657e",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "362d26f171a9434eab40833b722916c6",
+      "error_category": "no_evidence",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "f6156bc2e660453ebba15dd53ea8333e",
+      "correlation_id": "9ed8c07e8f85498cb32183571bac657e",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "no_evidence",
+      "final_outcome": "terminal",
+      "stop_reason": "not_transient",
+      "elapsed_s": 1.656
+    },
+    {
+      "event": "stop",
+      "stop_reason": "infrastructure_failure"
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "status",
+    "operation_id",
+    "principal",
+    "campaign",
+    "payload_sha256",
+    "note_id",
+    "committed_at"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "2.0.0"
+    },
+    "status": {
+      "const": "committed"
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "principal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "campaign": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "payload_sha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "note_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "committed_at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 253402300799
+    }
+  }
+}

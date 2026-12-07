@@ -1,0 +1,124 @@
+{
+  "task_id": "guide-15-renamed_field",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Не вдалося знайти дублікат квитанції Нелл Вей через технічну помилку.",
+      "citations": [],
+      "response_id": "7320246412ae415e8c7110ac246b3394",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3035,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "7d05148991914c438d439151c2411292",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "9e13206829b01e5fd40389417baae4604f58642b7018feb62ddd6f511f87e4c1"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 5150,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "f109c7b9ada349f29c7e3b3aca6b2c97",
+      "correlation_id": "d7a7c3fd005a40a68ab124267b757071",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "1e4d5cca43394cdc94bead585643acdb",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "f109c7b9ada349f29c7e3b3aca6b2c97",
+      "correlation_id": "d7a7c3fd005a40a68ab124267b757071",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "1e4d5cca43394cdc94bead585643acdb",
+      "error_category": "permanent_failure",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "f109c7b9ada349f29c7e3b3aca6b2c97",
+      "correlation_id": "d7a7c3fd005a40a68ab124267b757071",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "permanent_failure",
+      "final_outcome": "terminal",
+      "stop_reason": "not_transient",
+      "elapsed_s": 2.328
+    },
+    {
+      "event": "stop",
+      "response_id": "7320246412ae415e8c7110ac246b3394",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

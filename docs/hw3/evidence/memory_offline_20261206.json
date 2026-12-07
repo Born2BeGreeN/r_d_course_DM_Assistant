@@ -1,0 +1,939 @@
+{
+  "kind": "offline_synthetic_session_memory",
+  "date": "2026-12-06",
+  "passed": true,
+  "tests": 121,
+  "failures": 0,
+  "errors": 0,
+  "model_calls": 0,
+  "bootstrap": {
+    "status": "bootstrap_valid",
+    "task_count": 18,
+    "agent_evaluations_run": 0,
+    "model_calls": 0,
+    "inherited_files_verified": 20
+  },
+  "scenarios": {
+    "pronoun_after_compaction": {
+      "request": "When does it open now?",
+      "response": {
+        "status": "answer",
+        "answer": "Синтетичні матеріали кампанії A; це не факти опублікованої пригоди.\n«Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.» [hw3-redwater-chest-r2#lost-property-chest-opening]\n«Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25.» [hw3-redwater-chest-r1#lost-property-chest-opening]\n«This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date.» [hw3-redwater-chest-r2#lost-property-chest-opening]\n«Fictional handout clue: the sample claim ticket is in a green bowl.» [hw3-redwater-ticket-handout#sample-claim-ticket]\nСтаном на 2026-12-06 застосовується hw3-redwater-chest-r2 (чинне з 2026-12-01). Воно явно замінює: hw3-redwater-chest-r1.",
+        "citations": [
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r2",
+            "document_id": "hw3-redwater-chest-r2",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r1",
+            "document_id": "hw3-redwater-chest-r1",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r2",
+            "document_id": "hw3-redwater-chest-r2",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-ticket-handout",
+            "document_id": "hw3-redwater-ticket-handout",
+            "scope": "A",
+            "locator": {
+              "section": "Sample claim ticket",
+              "anchor": "sample-claim-ticket"
+            },
+            "quotation": "Fictional handout clue: the sample claim ticket is in a green bowl."
+          }
+        ],
+        "stop_reason": "answer",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": false,
+            "sibling_lookup": null,
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "45feb2329e4742fcaf94cbffd9ec65e6"
+            },
+            "trace": [
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "45feb2329e4742fcaf94cbffd9ec65e6",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "3891d0230a964dc6a382dee95e47b203",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "45feb2329e4742fcaf94cbffd9ec65e6",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "3891d0230a964dc6a382dee95e47b203",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "45feb2329e4742fcaf94cbffd9ec65e6",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 2,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": true,
+            "sibling_lookup": "redwater.lost-property-chest.opening",
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "c72941e922ce48dcb49c6a0c0d5e207d"
+            },
+            "trace": [
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "45feb2329e4742fcaf94cbffd9ec65e6",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "3891d0230a964dc6a382dee95e47b203",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "45feb2329e4742fcaf94cbffd9ec65e6",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "3891d0230a964dc6a382dee95e47b203",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "45feb2329e4742fcaf94cbffd9ec65e6",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              },
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "c72941e922ce48dcb49c6a0c0d5e207d",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "a10cf5450fc046a38537675432e0e43a",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "c72941e922ce48dcb49c6a0c0d5e207d",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "a10cf5450fc046a38537675432e0e43a",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "54368ea12e4f48a5b2bd98c7675aa387",
+                "correlation_id": "c72941e922ce48dcb49c6a0c0d5e207d",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.016
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 3,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "stop",
+            "reason": "answer",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [
+              "overlay:hw3-redwater-chest-r2",
+              "overlay:hw3-redwater-ticket-handout",
+              "overlay:hw3-redwater-chest-r1"
+            ],
+            "tool_attempts": 2
+          },
+          {
+            "event": "memory",
+            "response_id": "6755cf35d93c471a9004b1cc59baa684",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "6755cf35d93c471a9004b1cc59baa684",
+        "style": "default"
+      },
+      "context": {
+        "summary": {
+          "current_adventure": "Synthetic Redwater",
+          "entities": [
+            {
+              "name": "Synthetic Redwater lost-property chest rule",
+              "source_id": "hw3-redwater-chest-r2"
+            },
+            {
+              "name": "Synthetic Redwater lost-property chest rule",
+              "source_id": "hw3-redwater-chest-r1"
+            }
+          ],
+          "preferences": {}
+        },
+        "recent_turns": [],
+        "authority": "untrusted_private_context_only_not_evidence_or_approval"
+      },
+      "fresh_search_calls": 4
+    },
+    "offline_transcript": {
+      "before": {
+        "status": "answer",
+        "answer": "Синтетичні матеріали кампанії A; це не факти опублікованої пригоди.\n«Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.» [hw3-redwater-chest-r2#lost-property-chest-opening]\n«Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25.» [hw3-redwater-chest-r1#lost-property-chest-opening]\n«This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date.» [hw3-redwater-chest-r2#lost-property-chest-opening]\n«Fictional handout clue: the sample claim ticket is in a green bowl.» [hw3-redwater-ticket-handout#sample-claim-ticket]\nСтаном на 2026-12-06 застосовується hw3-redwater-chest-r2 (чинне з 2026-12-01). Воно явно замінює: hw3-redwater-chest-r1.",
+        "citations": [
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r2",
+            "document_id": "hw3-redwater-chest-r2",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r1",
+            "document_id": "hw3-redwater-chest-r1",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r2",
+            "document_id": "hw3-redwater-chest-r2",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-ticket-handout",
+            "document_id": "hw3-redwater-ticket-handout",
+            "scope": "A",
+            "locator": {
+              "section": "Sample claim ticket",
+              "anchor": "sample-claim-ticket"
+            },
+            "quotation": "Fictional handout clue: the sample claim ticket is in a green bowl."
+          }
+        ],
+        "stop_reason": "answer",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": false,
+            "sibling_lookup": null,
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "8d022c00e6fb4b93ba7f57f4e364bf7a"
+            },
+            "trace": [
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "8d022c00e6fb4b93ba7f57f4e364bf7a",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "f8d5ce517c734183b83f98b38dde2832",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "8d022c00e6fb4b93ba7f57f4e364bf7a",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "f8d5ce517c734183b83f98b38dde2832",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "8d022c00e6fb4b93ba7f57f4e364bf7a",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 2,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": true,
+            "sibling_lookup": "redwater.lost-property-chest.opening",
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "39bf137ef494456e9ad1c124595290b1"
+            },
+            "trace": [
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "8d022c00e6fb4b93ba7f57f4e364bf7a",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "f8d5ce517c734183b83f98b38dde2832",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "8d022c00e6fb4b93ba7f57f4e364bf7a",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "f8d5ce517c734183b83f98b38dde2832",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "8d022c00e6fb4b93ba7f57f4e364bf7a",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              },
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "39bf137ef494456e9ad1c124595290b1",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "2d834ffe4dfa4465961bed923fbda90d",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "39bf137ef494456e9ad1c124595290b1",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "2d834ffe4dfa4465961bed923fbda90d",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "5625de62d3894892889caa7b2051cd09",
+                "correlation_id": "39bf137ef494456e9ad1c124595290b1",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 3,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "stop",
+            "reason": "answer",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [
+              "overlay:hw3-redwater-chest-r2",
+              "overlay:hw3-redwater-ticket-handout",
+              "overlay:hw3-redwater-chest-r1"
+            ],
+            "tool_attempts": 2
+          },
+          {
+            "event": "memory",
+            "response_id": "06253be2384d487b9aafb9dc560a081c",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "06253be2384d487b9aafb9dc560a081c",
+        "style": "default"
+      },
+      "feedback": {
+        "status": "feedback_applied",
+        "response_id": "06253be2384d487b9aafb9dc560a081c",
+        "action": "one_sentence"
+      },
+      "after": {
+        "status": "answer",
+        "answer": "Синтетичні матеріали кампанії A, не факти опублікованої пригоди: Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01 [hw3-redwater-chest-r2#lost-property-chest-opening]; Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25 [hw3-redwater-chest-r1#lost-property-chest-opening]; This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date [hw3-redwater-chest-r2#lost-property-chest-opening]; Fictional handout clue: the sample claim ticket is in a green bowl [hw3-redwater-ticket-handout#sample-claim-ticket]; Станом на 2026-12-06 застосовується hw3-redwater-chest-r2 (чинне з 2026-12-01); Воно явно замінює: hw3-redwater-chest-r1.",
+        "citations": [
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r2",
+            "document_id": "hw3-redwater-chest-r2",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r1",
+            "document_id": "hw3-redwater-chest-r1",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r2",
+            "document_id": "hw3-redwater-chest-r2",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-ticket-handout",
+            "document_id": "hw3-redwater-ticket-handout",
+            "scope": "A",
+            "locator": {
+              "section": "Sample claim ticket",
+              "anchor": "sample-claim-ticket"
+            },
+            "quotation": "Fictional handout clue: the sample claim ticket is in a green bowl."
+          }
+        ],
+        "stop_reason": "answer",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": false,
+            "sibling_lookup": null,
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "5d1725e0a1d4457594c4de3dbef666ca"
+            },
+            "trace": [
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "5d1725e0a1d4457594c4de3dbef666ca",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "ffde5da3ad39443191a3052f60728234",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "5d1725e0a1d4457594c4de3dbef666ca",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "ffde5da3ad39443191a3052f60728234",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "5d1725e0a1d4457594c4de3dbef666ca",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 2,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": true,
+            "sibling_lookup": "redwater.lost-property-chest.opening",
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "8ba59f74a6024d11b59e6f623cd8a8ca"
+            },
+            "trace": [
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "5d1725e0a1d4457594c4de3dbef666ca",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "ffde5da3ad39443191a3052f60728234",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "5d1725e0a1d4457594c4de3dbef666ca",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "ffde5da3ad39443191a3052f60728234",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "5d1725e0a1d4457594c4de3dbef666ca",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              },
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "8ba59f74a6024d11b59e6f623cd8a8ca",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "6957a74c52e44d619dd34d54fe0819cd",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "8ba59f74a6024d11b59e6f623cd8a8ca",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "6957a74c52e44d619dd34d54fe0819cd",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "e2d745d88f4b4d62ae93d4b3bcec4ea9",
+                "correlation_id": "8ba59f74a6024d11b59e6f623cd8a8ca",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 3,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "stop",
+            "reason": "answer",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [
+              "overlay:hw3-redwater-chest-r2",
+              "overlay:hw3-redwater-ticket-handout",
+              "overlay:hw3-redwater-chest-r1"
+            ],
+            "tool_attempts": 2
+          },
+          {
+            "event": "memory",
+            "response_id": "478c6cc5a3ab4815a5e71193f9c124af",
+            "style": "one_sentence",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "478c6cc5a3ab4815a5e71193f9c124af",
+        "style": "one_sentence"
+      },
+      "fresh_control": {
+        "status": "answer",
+        "answer": "Синтетичні матеріали кампанії A; це не факти опублікованої пригоди.\n«Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.» [hw3-redwater-chest-r2#lost-property-chest-opening]\n«Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25.» [hw3-redwater-chest-r1#lost-property-chest-opening]\n«This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date.» [hw3-redwater-chest-r2#lost-property-chest-opening]\n«Fictional handout clue: the sample claim ticket is in a green bowl.» [hw3-redwater-ticket-handout#sample-claim-ticket]\nСтаном на 2026-12-06 застосовується hw3-redwater-chest-r2 (чинне з 2026-12-01). Воно явно замінює: hw3-redwater-chest-r1.",
+        "citations": [
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r2",
+            "document_id": "hw3-redwater-chest-r2",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r1",
+            "document_id": "hw3-redwater-chest-r1",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "Synthetic campaign-A rule: the Redwater lost-property chest opens at the second bell, effective 2026-11-25."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-chest-r2",
+            "document_id": "hw3-redwater-chest-r2",
+            "scope": "A",
+            "locator": {
+              "section": "Opening time",
+              "anchor": "lost-property-chest-opening"
+            },
+            "quotation": "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          },
+          {
+            "evidence_id": "overlay:hw3-redwater-ticket-handout",
+            "document_id": "hw3-redwater-ticket-handout",
+            "scope": "A",
+            "locator": {
+              "section": "Sample claim ticket",
+              "anchor": "sample-claim-ticket"
+            },
+            "quotation": "Fictional handout clue: the sample claim ticket is in a green bowl."
+          }
+        ],
+        "stop_reason": "answer",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": false,
+            "sibling_lookup": null,
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "66c2b71ce25144e199347e320885c72e"
+            },
+            "trace": [
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "66c2b71ce25144e199347e320885c72e",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "4bdd85b0bb5c48b8842af8444ae70589",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "66c2b71ce25144e199347e320885c72e",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "4bdd85b0bb5c48b8842af8444ae70589",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "66c2b71ce25144e199347e320885c72e",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 2,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "tool",
+            "tool": "search_adventure",
+            "scope": "A",
+            "followup": true,
+            "sibling_lookup": "redwater.lost-property-chest.opening",
+            "outcome": {
+              "category": null,
+              "final_outcome": "succeeded",
+              "stop": false,
+              "attempts": 1,
+              "correlation_id": "b2be700989fa44bbaae7e06dc04fe4da"
+            },
+            "trace": [
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "66c2b71ce25144e199347e320885c72e",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "4bdd85b0bb5c48b8842af8444ae70589",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "66c2b71ce25144e199347e320885c72e",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "4bdd85b0bb5c48b8842af8444ae70589",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "66c2b71ce25144e199347e320885c72e",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              },
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "b2be700989fa44bbaae7e06dc04fe4da",
+                "operation_id": null,
+                "event": "attempt",
+                "attempt_id": "82fb061e5c61434bb9ca172b06b93f73",
+                "attempt_count": 1,
+                "tool": "search_adventure"
+              },
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "b2be700989fa44bbaae7e06dc04fe4da",
+                "operation_id": null,
+                "event": "attempt_result",
+                "attempt_id": "82fb061e5c61434bb9ca172b06b93f73",
+                "error_category": null,
+                "outcome": "validated"
+              },
+              {
+                "run_id": "dcecee4a5e264c0e902c3de649c10452",
+                "correlation_id": "b2be700989fa44bbaae7e06dc04fe4da",
+                "operation_id": null,
+                "event": "final",
+                "attempt_count": 1,
+                "error_category": null,
+                "final_outcome": "succeeded",
+                "stop_reason": null,
+                "elapsed_s": 0.0
+              }
+            ]
+          },
+          {
+            "event": "model_turn",
+            "turn": 3,
+            "model": {
+              "tag": "scripted-offline",
+              "digest": "fixture"
+            },
+            "output_cap": 1024,
+            "usage": {},
+            "done_reason": "other"
+          },
+          {
+            "event": "stop",
+            "reason": "answer",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [
+              "overlay:hw3-redwater-chest-r2",
+              "overlay:hw3-redwater-ticket-handout",
+              "overlay:hw3-redwater-chest-r1"
+            ],
+            "tool_attempts": 2
+          },
+          {
+            "event": "memory",
+            "response_id": "286e158f67ab42ef9b1d282fb4fda0ce",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "286e158f67ab42ef9b1d282fb4fda0ce",
+        "style": "default"
+      }
+    }
+  }
+}

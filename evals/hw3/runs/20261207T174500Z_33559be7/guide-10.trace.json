@@ -1,0 +1,201 @@
+{
+  "task_id": "guide-10",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "clarify",
+      "answer": "Необхідно отримати недостатньої еvidence для правильного формування JSON-ового об'єкту.",
+      "citations": [],
+      "response_id": "dde16f63bc4f493188c9444320411fdf",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": [
+        {
+          "contract_version": "3.0.0",
+          "status": "committed",
+          "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+          "principal": "synthetic-eval-dm",
+          "campaign": "A",
+          "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258",
+          "note_id": "e6b48b61707b45ee90499ed000115feb",
+          "committed_at": 1796665610
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 7845,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "save_session_note",
+      "call_id": "0ce91c0cfe3247179881b8572ab25a81",
+      "query": null,
+      "filter_fields": []
+    },
+    {
+      "event": "synthetic_approval",
+      "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+      "actor": "synthetic-eval-dm",
+      "campaign": "A",
+      "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258"
+    },
+    {
+      "event": "changed_payload",
+      "rejected": true
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 16206,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 2
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 25051,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "0918baa9b4e243109599c75de0b28f57",
+      "correlation_id": "ffba06646c264408a0b03409edea9583",
+      "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+      "event": "attempt",
+      "attempt_id": "3d537aba26b849b99fb6dbd917f8f055",
+      "attempt_count": 1,
+      "tool": "save_session_note"
+    },
+    {
+      "run_id": "0918baa9b4e243109599c75de0b28f57",
+      "correlation_id": "ffba06646c264408a0b03409edea9583",
+      "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+      "event": "attempt_result",
+      "attempt_id": "3d537aba26b849b99fb6dbd917f8f055",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "0918baa9b4e243109599c75de0b28f57",
+      "correlation_id": "ffba06646c264408a0b03409edea9583",
+      "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 0.875
+    },
+    {
+      "event": "stop",
+      "response_id": "dde16f63bc4f493188c9444320411fdf",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [
+      {
+        "campaign": "A",
+        "note_id": "e6b48b61707b45ee90499ed000115feb",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258"
+      }
+    ],
+    "receipts": [
+      {
+        "contract_version": "3.0.0",
+        "status": "committed",
+        "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+        "principal": "synthetic-eval-dm",
+        "campaign": "A",
+        "payload_sha256": "00003c17e2da7611127ecafc465b5cc608a9f6fb4370cce1c0e001077f7a5258",
+        "note_id": "e6b48b61707b45ee90499ed000115feb",
+        "committed_at": 1796665610
+      }
+    ],
+    "events": [
+      {
+        "event": "requested_call",
+        "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+        "attempt_id": null,
+        "outcome": "pending"
+      },
+      {
+        "event": "approval",
+        "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+        "attempt_id": null,
+        "outcome": "approved"
+      },
+      {
+        "event": "attempt",
+        "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+        "attempt_id": "e8016f6d7e284cbb814cfdcfa9f798a3",
+        "outcome": "started"
+      },
+      {
+        "event": "committed_write",
+        "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+        "attempt_id": "e8016f6d7e284cbb814cfdcfa9f798a3",
+        "outcome": "committed"
+      },
+      {
+        "event": "attempt_result",
+        "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+        "attempt_id": "e8016f6d7e284cbb814cfdcfa9f798a3",
+        "outcome": "committed"
+      },
+      {
+        "event": "approval",
+        "operation_id": "e086c309506f4b4b8c0b957ad4274cdd",
+        "attempt_id": null,
+        "outcome": "revoked"
+      }
+    ]
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

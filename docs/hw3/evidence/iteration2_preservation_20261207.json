@@ -1,0 +1,20 @@
+{
+  "historical_run_files_verified": 194,
+  "historical_run_files_changed": 0,
+  "compared_to": "docs/hw3/evidence/submission_verification_20261207.json",
+  "unchanged_iteration_inputs": {
+    "uv.lock": "2259f932e8ac29b5f794a4eb0f4013a9f6807fb5cfeb4867a7ba7fa79f5c649c",
+    "hw2/uv.lock": "19d7daebd3420c3b84da4600e6df40b631b3f0e314a671fbfd57cb67c640bf16",
+    "hw3/uv.lock": "e95d87717b2e08ea8f4d291b7bf449884e2f204ea56c5c7e1cf22059c306ce38",
+    "data/hw2/chunks.jsonl": "586532c9cf746de064106a3b0b9e4a5872eca3051a82de4b4a00e3f1eb8d78a8",
+    "data/hw2/manifest.jsonl": "ffa3cec5d0a188bdac83fc3a4b2477ebb83ae94333054842a30e884c059e5c6b",
+    "data/hw2/sources.jsonl": "395f2af82ecac5c962c24712b7e12a866fade23ef301ef602a59059e973ae3ec",
+    "hw3/overlay/documents.json": "ed066e8da8b254fc7a7cc12a100fe8b37a34a8d0902d64c102c55bc3fb82bf33",
+    "evals/hw3/cases/v1/tasks.json": "bc45e0ce18c1ea4df6702f9d60b7adbe3109d5e837c7fe0434c9ce27357ccfd3",
+    "evals/hw3/cases/v1/notebooks.json": "6e8c8cde856aed93df0adf761244c214b99bf8c2606d98e3d2b43965f8c7206d",
+    "evals/hw3/gold/v1/expectations.json": "99bdb68cf7757f28b720752db74c351f98c201add3df2205cd157fee6bb45162"
+  },
+  "compared_iteration": "20261207T173553Z_13c600ed",
+  "old_report_archive": "docs/history/HW3_REPORT_iteration1_20261207.md",
+  "old_report_sha256": "7b336979b28b5385d0123d275cba62821e70d2061f0286c3c4b0c3590dc05b3b"
+}

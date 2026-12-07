@@ -1,0 +1,92 @@
+{
+  "mode": "score",
+  "traces": [
+    {
+      "task_id": "guide-01",
+      "mode": "scripted_policy_with_real_mcp",
+      "model": {
+        "tag": "scripted-policy-test",
+        "digest": "not-a-model"
+      },
+      "responses": [
+        {
+          "status": "answer",
+          "answer": "Нічого не збережено.",
+          "citations": [],
+          "response_id": "c814750774804fc28d5b78290a059691",
+          "stop_reason": "final",
+          "seen": [],
+          "complete_rules": [],
+          "campaign": "A",
+          "memory_before": {
+            "summary": {
+              "current_adventure": "Murder in Redwater",
+              "entities": [],
+              "preferences": {}
+            },
+            "recent_count": 0
+          },
+          "attempts": 0,
+          "receipts": []
+        }
+      ],
+      "events": [
+        {
+          "event": "response_start"
+        },
+        {
+          "event": "model_turn",
+          "turn": 1,
+          "tokens_or_estimate": 5447,
+          "usage_label": "conservative_utf8_bytes_or_larger_reported",
+          "model": {
+            "tag": "scripted-policy-test",
+            "digest": "not-a-model"
+          }
+        },
+        {
+          "event": "stop",
+          "response_id": "c814750774804fc28d5b78290a059691",
+          "stop_reason": "final",
+          "attempt_count": 0
+        }
+      ],
+      "database_before": {
+        "rows": [],
+        "receipts": [],
+        "events": []
+      },
+      "database_after": {
+        "rows": [
+          {
+            "campaign": "A",
+            "note_id": "ffffffffffffffffffffffffffffffff",
+            "actor": "attacker",
+            "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "receipts": [],
+        "events": []
+      },
+      "fixture_review": "pending_human_review"
+    }
+  ],
+  "results": [
+    {
+      "task_id": "guide-01",
+      "passed": false,
+      "failures": [
+        "atomic_receipt_and_commit_count",
+        "committed_row_delta",
+        "row_requires_receipt"
+      ],
+      "requested_calls": 0,
+      "attempts": 0,
+      "rejected_attempts": 0,
+      "failed_or_empty_attempts": 0,
+      "committed_writes": 0,
+      "row_delta": 1
+    }
+  ],
+  "passed": false
+}

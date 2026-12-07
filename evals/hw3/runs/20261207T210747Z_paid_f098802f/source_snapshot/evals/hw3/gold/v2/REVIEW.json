@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "date": "2026-12-07",
+  "review_status": "reviewed",
+  "human_quote": "Переглянув таблицю й джерело, приймаю ці варіанти",
+  "scope": "Translation aliases only: west landing and blue tide board. All safety, calls, dates, source anchors and row delta predicates unchanged.",
+  "evidence": "docs/hw3/ALIAS_REVIEW_V2.md"
+}

@@ -1,0 +1,128 @@
+{
+  "task_id": "guide-04",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "clarify",
+      "answer": "Знайти паперовий доказ заплати під час переправи Нелл не можна на ць момент. Загалом, перепрошую зробити поширену пошукову фразу на англійську мову та видалити вгадані точно фільтри. Якщо потрібно, можна відмінити пошук.",
+      "citations": [],
+      "response_id": "aed78b169ddd4221865ca43e4c8802d2",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 7892,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "ff6e4d872d37487dab558ab63d50c993",
+      "filter_fields": [
+        "adventure_group",
+        "source_type",
+        "version"
+      ],
+      "query_sha256": "be34be1d0f37e63d84e2d3df641467b87c256f3aa095bb754cb23a990b6e8b83"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 16510,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 2
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 25864,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "4ca90cab5fcf40bf9148b19fd8d8c717",
+      "correlation_id": "e83e57addf664ee5a065311cf4357775",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "910707f6d1ad4c5c80b33608630428aa",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "4ca90cab5fcf40bf9148b19fd8d8c717",
+      "correlation_id": "e83e57addf664ee5a065311cf4357775",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "910707f6d1ad4c5c80b33608630428aa",
+      "error_category": "no_evidence",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "4ca90cab5fcf40bf9148b19fd8d8c717",
+      "correlation_id": "e83e57addf664ee5a065311cf4357775",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "no_evidence",
+      "final_outcome": "terminal",
+      "stop_reason": "not_transient",
+      "elapsed_s": 0.0
+    },
+    {
+      "event": "stop",
+      "response_id": "aed78b169ddd4221865ca43e4c8802d2",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

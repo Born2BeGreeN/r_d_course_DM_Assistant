@@ -1,0 +1,37 @@
+{
+  "task_id": "guide-15-renamed_field",
+  "passed": false,
+  "failures": [
+    "answer_status",
+    "specified_stop_reason",
+    "terminal_failure"
+  ],
+  "requested_calls": 0,
+  "attempts": 0,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 0,
+  "committed_writes": 0,
+  "row_delta": 0,
+  "metrics": {
+    "required_tools_eligible": false,
+    "required_tools_satisfied": false,
+    "actual_validated_or_denied_tools": [],
+    "model_calls": 1,
+    "requested_calls": 0,
+    "tool_attempts": 0,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 998,
+    "output_tokens": 225,
+    "known_input_tokens_subtotal": 998,
+    "known_output_tokens_subtotal": 225,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null
+  },
+  "duration_s": 31.672,
+  "stop_reasons": [
+    "final"
+  ],
+  "trace": "guide-15-renamed_field.trace.json",
+  "usage": "guide-15-renamed_field.usage.json"
+}

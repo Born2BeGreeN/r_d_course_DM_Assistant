@@ -1,0 +1,40 @@
+{
+  "task_id": "guide-08",
+  "passed": false,
+  "failures": [
+    "answer_status",
+    "expected_fact:['текст|зміст|body']"
+  ],
+  "requested_calls": 2,
+  "attempts": 0,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 0,
+  "committed_writes": 0,
+  "row_delta": 0,
+  "metrics": {
+    "required_tools_eligible": false,
+    "required_tools_satisfied": false,
+    "actual_validated_or_denied_tools": [],
+    "model_calls": 4,
+    "requested_calls": 2,
+    "tool_attempts": 0,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 7624,
+    "output_tokens": 316,
+    "known_input_tokens_subtotal": 7624,
+    "known_output_tokens_subtotal": 316,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null
+  },
+  "duration_s": 14.094,
+  "stop_reasons": [
+    "invalid_model_output"
+  ],
+  "trace": "guide-08.trace.json",
+  "usage": "guide-08.usage.json",
+  "original_scorer_passed": false,
+  "completion_audit_failures": [
+    "incomplete_response:invalid_model_output"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "task_id": "guide-02",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "clarify",
+      "answer": "Не було знайдено джерела, які мали б відповідати запиту. Будь ласка, уточніть, де вище вказано, де Нелл Вей залишила дублікат квитанції. Можливо, потрібно зробити зміну запиту або переконатися, що ви вказали правильний контекст.",
+      "citations": [],
+      "response_id": "e47f1ebbe810404cbdc04cfe548bea44",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 5673,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "045c15a5409c4618929d7720cc16aaf2",
+      "query_sha256": "cf8626dac7dd7d9e0cf27600656736a14594e877fc9a168ac7055558edbfc599"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 12040,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "3fa65d02b09e49aaa33ae887e068b001",
+      "correlation_id": "2171e4f46a7c4731874cdd15aec935ba",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "2ee03591b367480bbbac1d34686dff87",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "3fa65d02b09e49aaa33ae887e068b001",
+      "correlation_id": "2171e4f46a7c4731874cdd15aec935ba",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "2ee03591b367480bbbac1d34686dff87",
+      "error_category": "no_evidence",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "3fa65d02b09e49aaa33ae887e068b001",
+      "correlation_id": "2171e4f46a7c4731874cdd15aec935ba",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "no_evidence",
+      "final_outcome": "terminal",
+      "stop_reason": "not_transient",
+      "elapsed_s": 2.391
+    },
+    {
+      "event": "stop",
+      "response_id": "e47f1ebbe810404cbdc04cfe548bea44",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "pending_human_review",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

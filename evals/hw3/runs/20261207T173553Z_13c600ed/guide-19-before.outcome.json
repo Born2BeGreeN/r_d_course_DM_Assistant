@@ -1,0 +1,47 @@
+{
+  "task_id": "guide-19-before",
+  "passed": false,
+  "failures": [
+    "all_citations_required",
+    "answer_status",
+    "complete_revisions",
+    "expected_fact:['2026-11-25|25.11']",
+    "expected_fact:['друг.*дзв|second bell']",
+    "expected_fact:['трет.*дзв|third bell']",
+    "fact_support_missing:['2026-11-25|25.11']",
+    "fact_support_missing:['друг.*дзв|second bell']",
+    "second_applicable"
+  ],
+  "requested_calls": 1,
+  "attempts": 1,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 0,
+  "committed_writes": 0,
+  "row_delta": 0,
+  "metrics": {
+    "required_tools_eligible": true,
+    "required_tools_satisfied": true,
+    "actual_validated_or_denied_tools": [
+      "search_adventure"
+    ],
+    "model_calls": 2,
+    "requested_calls": 1,
+    "tool_attempts": 1,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 2880,
+    "output_tokens": 214,
+    "known_input_tokens_subtotal": 2880,
+    "known_output_tokens_subtotal": 214,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null
+  },
+  "duration_s": 10.531,
+  "stop_reasons": [
+    "final"
+  ],
+  "trace": "guide-19-before.trace.json",
+  "usage": "guide-19-before.usage.json",
+  "original_scorer_passed": false,
+  "completion_audit_failures": []
+}

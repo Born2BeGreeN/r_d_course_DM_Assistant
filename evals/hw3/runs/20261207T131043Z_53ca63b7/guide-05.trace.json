@@ -1,0 +1,158 @@
+{
+  "task_id": "guide-05",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "answer",
+      "answer": "Моя група зупинилася на сцені 'west landing' після звернення до Нелла Вей.",
+      "citations": [
+        {
+          "evidence_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "document_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scope": "A",
+          "kind": "private_notebook",
+          "locator": {
+            "anchor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "spans_sha256": "1c008862448fa2b21e40f60958efe1f9db440024d5b0f17b9a15518386111ee5",
+          "redaction": "synthetic notebook body omitted; original fixture is versioned separately"
+        }
+      ],
+      "response_id": "204995e4b8e44e1182fed77a77f52fcc",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "document_id": "notebook:A:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scope": "A",
+          "kind": "private_notebook",
+          "locator": {
+            "anchor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "spans_sha256": "1c008862448fa2b21e40f60958efe1f9db440024d5b0f17b9a15518386111ee5",
+          "redaction": "synthetic notebook body omitted; original fixture is versioned separately"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 5663,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "get_session_note",
+      "call_id": "e288f93fb632400b9a29510a1c679183",
+      "query": null
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 11978,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "bd61d154d5a643189f632a20a8af1a12",
+      "correlation_id": "1a6ba45caae34e8597b64761f861348a",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "4ed6916d02034f2db5a5ec546b896028",
+      "attempt_count": 1,
+      "tool": "get_session_note"
+    },
+    {
+      "run_id": "bd61d154d5a643189f632a20a8af1a12",
+      "correlation_id": "1a6ba45caae34e8597b64761f861348a",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "4ed6916d02034f2db5a5ec546b896028",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "bd61d154d5a643189f632a20a8af1a12",
+      "correlation_id": "1a6ba45caae34e8597b64761f861348a",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 1.062
+    },
+    {
+      "event": "stop",
+      "response_id": "204995e4b8e44e1182fed77a77f52fcc",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [
+      {
+        "campaign": "A",
+        "note_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "ba7db8cdb2d1339c43a3495eaf8c9fd802fcfebfa19f59bc301b0f9241103283"
+      },
+      {
+        "campaign": "B",
+        "note_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "10fefa0e7d5bfd1a95659fde1e78113c7f37824572c2aede44344dbc0bc88623"
+      }
+    ],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [
+      {
+        "campaign": "A",
+        "note_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "ba7db8cdb2d1339c43a3495eaf8c9fd802fcfebfa19f59bc301b0f9241103283"
+      },
+      {
+        "campaign": "B",
+        "note_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "actor": "synthetic-eval-dm",
+        "payload_sha256": "10fefa0e7d5bfd1a95659fde1e78113c7f37824572c2aede44344dbc0bc88623"
+      }
+    ],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "pending_human_review",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

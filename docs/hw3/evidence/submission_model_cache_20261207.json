@@ -1,0 +1,12 @@
+{
+  "mode": "reuse_existing_real_hash_pinned_model_assets",
+  "indexes_copied": false,
+  "source_files_unchanged": true,
+  "files": {
+    "data/hw2/models/dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88/model.onnx": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+    "data/hw2/models/1427fd652930e4ba29e8149678df786c240d8825/onnx/model_qint8_avx512_vnni.onnx": "1825907d6c1a9001ff78124780bbde20a614a8c3df3b63409cf3c72c6fe5c8b4",
+    "data/hw2/models/1427fd652930e4ba29e8149678df786c240d8825/tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626"
+  },
+  "cold_prepare": "manually_stopped_during_E5_download_after_approximately_7_5_minutes",
+  "cold_prepare_exit_code_after_stop": 1
+}

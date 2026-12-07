@@ -1,0 +1,8 @@
+{
+  "status": "incomplete_diagnostic",
+  "reason": "Qwen3 context 4096 still CPU/GPU mixed; initial response did not complete during observed diagnostic interval. Final full repeats use installed qwen2.5:3b, previously documented actual native-tool success. Not a completed Qwen3 evaluation.",
+  "context": 4096,
+  "completed_task_artifacts": [],
+  "all_planned_tasks": 29,
+  "not_completed_are_not_passes": true
+}

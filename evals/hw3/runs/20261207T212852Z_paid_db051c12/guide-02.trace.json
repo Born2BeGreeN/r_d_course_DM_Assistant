@@ -1,0 +1,279 @@
+{
+  "task_id": "guide-02",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "На жаль, я не зміг знайти інформацію про те, де Нелл Вей залишила дублікат квитанції.",
+      "citations": [],
+      "response_id": "8c9fa9c4e2994ddc849dc85f4b00737f",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 4,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3034,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "75786d045cc040bc9932b33a60bc7d3b",
+      "filter_fields": [],
+      "query_sha256": "34dcd57eebe72efc9b95b26325d9af19e5f274cc98791190113ef8ab9552c964"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 6133,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "b697fea14c3943589a49e69fcb892aba",
+      "filter_fields": [],
+      "query_sha256": "fcc3bfc50868583883b8e87c5dc29be0683827d5578c9e32363f5c029f64fb35"
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 9296,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "f3ead845a50249ef87ae4f56cb28e8fa",
+      "filter_fields": [],
+      "query_sha256": "7e02f2362507734fe7f17c179f575305434da2af8579673e772dcc91b699717f"
+    },
+    {
+      "event": "model_turn",
+      "turn": 4,
+      "tokens_or_estimate": 12528,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "71b60f0cfd624f8998f403f0270f9169",
+      "filter_fields": [],
+      "query_sha256": "2f61e9826b7120ddb3f2e2a7cde885bdb76d9f18e053f7934d85d41c0d327b76"
+    },
+    {
+      "event": "model_turn",
+      "turn": 5,
+      "tokens_or_estimate": 15852,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 5
+    },
+    {
+      "event": "model_turn",
+      "turn": 6,
+      "tokens_or_estimate": 18236,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "167e2988b16c495fb0a3e470341e4176",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "f695550fc9f648b5a6cafa20eee16691",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "167e2988b16c495fb0a3e470341e4176",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "f695550fc9f648b5a6cafa20eee16691",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "167e2988b16c495fb0a3e470341e4176",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "826c1823c3024e4097678bec899f5254",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "24445fb87dec42a9b6aacb19ddeb3111",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "826c1823c3024e4097678bec899f5254",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "24445fb87dec42a9b6aacb19ddeb3111",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "826c1823c3024e4097678bec899f5254",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "9fe1a15029f24c058b6bb752b7402172",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "36d292ccff674e228305bb2bfb05f492",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "9fe1a15029f24c058b6bb752b7402172",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "36d292ccff674e228305bb2bfb05f492",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "9fe1a15029f24c058b6bb752b7402172",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "b573a3786aeb4e00ad3382d6ec95cfdb",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "dcda0c163c6f48ac92339a75d057d628",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "b573a3786aeb4e00ad3382d6ec95cfdb",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "dcda0c163c6f48ac92339a75d057d628",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "aa786f3e490a49659a23eae071d05bee",
+      "correlation_id": "b573a3786aeb4e00ad3382d6ec95cfdb",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "event": "stop",
+      "response_id": "8c9fa9c4e2994ddc849dc85f4b00737f",
+      "stop_reason": "final",
+      "attempt_count": 4
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

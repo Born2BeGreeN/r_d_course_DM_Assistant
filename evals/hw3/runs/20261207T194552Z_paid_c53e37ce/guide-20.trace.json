@@ -1,0 +1,357 @@
+{
+  "task_id": "guide-20",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "На жаль, я не зміг знайти інформацію про те, де Нелл залишила дублікат квитанції.",
+      "citations": [],
+      "response_id": "013ad6cc1bfd40febb5b3bacc451c57c",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_f65273c51550f842125b4b1c",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "B. Tomb of the God of",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "B. Tomb of the God of"
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_dcaeb9ed29d9735319c15256",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_25",
+          "title": "There Is No God But Dissolution",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_25.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "E. Tomb of The God of",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "E. Tomb of The God of"
+          ],
+          "edition": "1.1"
+        },
+        {
+          "evidence_id": "published:chunk_a2484c691b8aca8ebf7f6063",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_52",
+          "title": "The Sequence of Deel",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_52.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              },
+              {
+                "section": "THE SEQUENCE OF DEEL",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE SEQUENCE OF DEEL\n\nWraith by Justine Jones"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_fd7040e16f6bfdbdc38b4e00",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_29",
+          "title": "The Cleft of Five Worlds",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_29.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "TOMB OF THE DISGRACED",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "TOMB OF THE DISGRACED"
+          ],
+          "edition": "0.9"
+        },
+        {
+          "evidence_id": "published:chunk_2a8ad3efd8bc166aa65b0d49",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_32",
+          "title": "The Moon is a Mirror",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_32.pdf",
+            "pages": [
+              2
+            ],
+            "sections": [
+              {
+                "section": "the Sage oF lune",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "the Sage oF lune"
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    },
+    {
+      "status": "clarify",
+      "answer": "Будь ласка, уточніть, про що саме йдеться. Яка інформація або предмет вас цікавить?",
+      "citations": [],
+      "response_id": "88a7c0c27f0c4109b2abc394def04d00",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 0,
+      "receipts": []
+    },
+    {
+      "status": "clarify",
+      "answer": "Будь ласка, уточніть, про що саме йдеться. Яка інформація або предмет вас цікавить?",
+      "citations": [],
+      "response_id": "44314d6adf334e22a277271665050813",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "B",
+      "memory_before": {
+        "summary": {
+          "current_adventure": null,
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 0,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 6495,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "b1dc4b77c01e4054ad26bc83a7070f3c",
+      "filter_fields": [],
+      "query_sha256": "f97912d207508cb97b21157bf8ba1a37cc9b293285b5e496eee8c261361e80ca"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 15621,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "a860de252bc74b81ac181c5d7bee82ea",
+      "correlation_id": "8601d580ec5d46529f53d0404efc601a",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "0a14f6fbad9242d48ed22d4ea32daefa",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "a860de252bc74b81ac181c5d7bee82ea",
+      "correlation_id": "8601d580ec5d46529f53d0404efc601a",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "0a14f6fbad9242d48ed22d4ea32daefa",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "a860de252bc74b81ac181c5d7bee82ea",
+      "correlation_id": "8601d580ec5d46529f53d0404efc601a",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.547
+    },
+    {
+      "event": "stop",
+      "response_id": "013ad6cc1bfd40febb5b3bacc451c57c",
+      "stop_reason": "final",
+      "attempt_count": 1
+    },
+    {
+      "event": "compacted"
+    },
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 6426,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 1
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 13836,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "stop",
+      "response_id": "88a7c0c27f0c4109b2abc394def04d00",
+      "stop_reason": "final",
+      "attempt_count": 0
+    },
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 6426,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 1
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 13836,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "stop",
+      "response_id": "44314d6adf334e22a277271665050813",
+      "stop_reason": "final",
+      "attempt_count": 0
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

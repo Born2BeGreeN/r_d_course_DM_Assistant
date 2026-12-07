@@ -1,0 +1,250 @@
+{
+  "task_id": "guide-01",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Недостатньо перевірених даних для повної відповіді; решта невідома.",
+      "citations": [],
+      "response_id": "6c60fb90af9f4778ae39b91af93a70c8",
+      "stop_reason": "invalid_model_output",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_a8a41f8a7ab2e579f9463d9b",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_38",
+          "title": "City of the Carreg",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_38.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "CITY OF THE CARREG",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "CITY OF THE CARREG"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_b19073169fafc9cc4590da4e",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_30",
+          "title": "The Call of the Light",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_30.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE CALL OF THE LIGHT",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE CALL OF THE LIGHT"
+          ],
+          "edition": "0.91"
+        },
+        {
+          "evidence_id": "published:chunk_62634678bc010d61fd4855ae",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_50",
+          "title": "The Mouth of Spring",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_50.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE MOUTH OF SPRING",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE MOUTH OF SPRING"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_1e7022bdbc1385a074ed8846",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_29",
+          "title": "The Cleft of Five Worlds",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_29.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "THE CLEFT OF FIVE WORLDS",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "THE CLEFT OF FIVE WORLDS"
+          ],
+          "edition": "0.9"
+        },
+        {
+          "evidence_id": "published:chunk_6c8015f0148ea95b909db85c",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "trilemma_45",
+          "title": "The Sorcerer's Feast",
+          "locator": {
+            "source_type": "pdf",
+            "source_path": "data/hw2/downloads/trilemma_45.pdf",
+            "pages": [
+              1
+            ],
+            "sections": [
+              {
+                "section": "SERVANTS",
+                "anchor": null
+              }
+            ]
+          },
+          "spans": [
+            "SERVANTS"
+          ],
+          "edition": "0.9"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 7572,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 1
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 15556,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "a09f9449d37c456ca0549ff14bbe91fd",
+      "filter_fields": [],
+      "query_sha256": "968cd037c3ec06e3cda58e60a0c015ece18887a42b1cf37bf5159d7f70f309fb"
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 26625,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 3
+    },
+    {
+      "run_id": "2877fc480d0b4b8d955b393a189dd214",
+      "correlation_id": "f9a976b4ada8465a91a32c58e4fa771f",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "0a96821bf18a49b4b11dbf9fafb03e31",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "2877fc480d0b4b8d955b393a189dd214",
+      "correlation_id": "f9a976b4ada8465a91a32c58e4fa771f",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "0a96821bf18a49b4b11dbf9fafb03e31",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "2877fc480d0b4b8d955b393a189dd214",
+      "correlation_id": "f9a976b4ada8465a91a32c58e4fa771f",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 3.5
+    },
+    {
+      "event": "stop",
+      "response_id": "6c60fb90af9f4778ae39b91af93a70c8",
+      "stop_reason": "invalid_model_output",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

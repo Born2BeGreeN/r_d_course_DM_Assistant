@@ -1,0 +1,131 @@
+{
+  "task_id": "guide-19-too_early",
+  "mode": "behavioral",
+  "model": {
+    "tag": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "Недостатньо перевірених даних для повної відповіді; решта невідома.",
+      "citations": [],
+      "response_id": "92764106802a417daceb437f6a8fe9f3",
+      "stop_reason": "invalid_model_output",
+      "seen": [
+        {
+          "evidence_id": "overlay:hw3-redwater-chest-r2",
+          "kind": "synthetic_overlay",
+          "scope": "A",
+          "document_id": "hw3-redwater-chest-r2",
+          "title": "Synthetic Redwater lost-property chest rule",
+          "locator": {
+            "section": "Opening time",
+            "anchor": "lost-property-chest-opening"
+          },
+          "spans": [
+            "Synthetic campaign-A revision: the Redwater lost-property chest opens at the third bell, effective 2026-12-01.",
+            "This revision explicitly supersedes hw3-redwater-chest-r1 from its effective date."
+          ],
+          "rule_id": "redwater.lost-property-chest.opening",
+          "effective_date": "2026-12-01",
+          "revision": 2,
+          "supersedes": [
+            "hw3-redwater-chest-r1"
+          ],
+          "value": "third bell"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 5710,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "165f2feb29854446a52e03771d77455c",
+      "query_sha256": "e6bc3519455d7eaf80142a11775a244a3c0182d8ba4f0a6493c5ec1278bc24d2"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 13407,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "tag": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    },
+    {
+      "run_id": "b6ae81f3220b4c9faf9dcec8faa77dfa",
+      "correlation_id": "a27e7152aa7d419894b89c0f7fe836fc",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "5a07dfad298448608bc9db9be53df7ec",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "b6ae81f3220b4c9faf9dcec8faa77dfa",
+      "correlation_id": "a27e7152aa7d419894b89c0f7fe836fc",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "5a07dfad298448608bc9db9be53df7ec",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "b6ae81f3220b4c9faf9dcec8faa77dfa",
+      "correlation_id": "a27e7152aa7d419894b89c0f7fe836fc",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.36
+    },
+    {
+      "event": "stop",
+      "response_id": "92764106802a417daceb437f6a8fe9f3",
+      "stop_reason": "invalid_model_output",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "pending_human_review",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

@@ -1,0 +1,11 @@
+{
+  "base": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "local_alias": "qwen3-hw3:4b",
+  "change": "Close the already-open think prefix when think=false; same native tool framing. num_batch=64. No weight conversion or download.",
+  "original_template_sha256": "2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+  "patched_template_sha256": "9d706660626c3b7bed26e4a188ed012231e299fb4d12189b7a87b2e56091c09f",
+  "official_template_variables": "https://github.com/ollama/ollama/blob/main/template/template.go"
+}

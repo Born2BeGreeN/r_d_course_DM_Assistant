@@ -1,0 +1,10 @@
+compact_v1 is a model-context view of a validated search_adventure result, not a
+replacement for the external tool contract. Keep the complete tool result on the
+host for source verification and citation rendering. Show at most the first three
+ranked hits, using literal excerpt prefixes of at most 480 Unicode characters.
+The entire UTF-8 JSON view must fit 2400 bytes. Skip a hit that does not fit and
+list every omitted chunk ID explicitly. Set excerpt_truncated when clipping or
+when the original excerpt was already truncated. Do not rerank, summarize, use
+benchmark labels, or select text by question keywords. Include chunk/document IDs
+and edition; resolve full locators on the host. Cite only evidence actually shown
+to the model. An omitted or clipped passage does not establish absence of a fact.

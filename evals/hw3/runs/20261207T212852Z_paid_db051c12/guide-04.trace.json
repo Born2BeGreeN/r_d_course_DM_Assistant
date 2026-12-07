@@ -1,0 +1,200 @@
+{
+  "task_id": "guide-04",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "На жаль, я не зміг знайти жодних доказів, що стосуються паперового документа про переправу Нелл.",
+      "citations": [],
+      "response_id": "5c82dccc56a248eca1558ee909bb0594",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 2,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3046,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "64465b934d7a4c0aa5edb539e38526f1",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "900da0faff634525c85d3d8ed141d95d72e550d2e086c066cf58e4cd7e2a0252"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 6216,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 9495,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "2eec32f1d84141f794d0f6e09fc63fab",
+      "filter_fields": [],
+      "query_sha256": "afa5e34c5d3b78a54107be1113c1163d5f4b598ca537a8c6d5238ccd16b7db46"
+    },
+    {
+      "event": "model_turn",
+      "turn": 4,
+      "tokens_or_estimate": 12872,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_JSON_SYNTAX",
+      "turn": 4
+    },
+    {
+      "event": "model_turn",
+      "turn": 5,
+      "tokens_or_estimate": 15324,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "805aed7776604e579368f5fca2dc408b",
+      "correlation_id": "bc85a6eed13d4373a517bcb3d3116f4b",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "b3c2ac8e053d4711b843b2bec4164dba",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "805aed7776604e579368f5fca2dc408b",
+      "correlation_id": "bc85a6eed13d4373a517bcb3d3116f4b",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "b3c2ac8e053d4711b843b2bec4164dba",
+      "error_category": "no_evidence",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "805aed7776604e579368f5fca2dc408b",
+      "correlation_id": "bc85a6eed13d4373a517bcb3d3116f4b",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "no_evidence",
+      "final_outcome": "terminal",
+      "stop_reason": "not_transient",
+      "elapsed_s": 0.0
+    },
+    {
+      "run_id": "805aed7776604e579368f5fca2dc408b",
+      "correlation_id": "1cd1363447c3489db92b08dfdef5ad1b",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "0c01de3358774bf3a94e760c21b80f4d",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "805aed7776604e579368f5fca2dc408b",
+      "correlation_id": "1cd1363447c3489db92b08dfdef5ad1b",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "0c01de3358774bf3a94e760c21b80f4d",
+      "error_category": "invalid_input"
+    },
+    {
+      "run_id": "805aed7776604e579368f5fca2dc408b",
+      "correlation_id": "1cd1363447c3489db92b08dfdef5ad1b",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": "invalid_input",
+      "final_outcome": "terminal",
+      "stop_reason": "input_validation",
+      "elapsed_s": 0.0
+    },
+    {
+      "event": "stop",
+      "response_id": "5c82dccc56a248eca1558ee909bb0594",
+      "stop_reason": "final",
+      "attempt_count": 2
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

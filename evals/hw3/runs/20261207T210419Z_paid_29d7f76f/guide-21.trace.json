@@ -1,0 +1,652 @@
+{
+  "task_id": "guide-21",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "answer",
+      "answer": "Нелл залишила дублікат квитанції за синім табло на західному причалі. Квитанція, що підтверджує перевезення, захована за цим таблом, і на ній написано: \"Second bell / one red satchel / freight / two coppers\". На квитанції немає відправника чи отримувача, і лише свідчення Нелл підтверджує, хто був на борту.",
+      "citations": [
+        {
+          "evidence_id": "published:chunk_0a9433f232428b5da94f68d9",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              }
+            ]
+          },
+          "spans": [
+            "The duplicate behind the blue tide board\n\nThe duplicate freight receipt is tucked behind the blue tide board at the west landing. Hand the players this line: Second bell / one red satchel / freight / two coppers. There is no sender or recipient on the slip.\n\nThe receipt settles what the fare bought. Only Nell’s testimony says who was aboard. If the players put the slip in front of the cooper, he rubs out the word “passenger” in his own notes; he has no name to put in its place."
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "response_id": "1552ee2801084f3f8090d18064648d00",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_0a9433f232428b5da94f68d9",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              }
+            ]
+          },
+          "spans": [
+            "The duplicate behind the blue tide board\n\nThe duplicate freight receipt is tucked behind the blue tide board at the west landing. Hand the players this line: Second bell / one red satchel / freight / two coppers. There is no sender or recipient on the slip.\n\nThe receipt settles what the fare bought. Only Nell’s testimony says who was aboard. If the players put the slip in front of the cooper, he rubs out the word “passenger” in his own notes; he has no name to put in its place."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_865209ac60e8f23f04e33458",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              },
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              }
+            ]
+          },
+          "spans": [
+            "Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_194d8536fff494c9dffde280",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              }
+            ]
+          },
+          "spans": [
+            "Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold teacup.\n\n“Oh, I remember that crossing. Now, are you asking how many fares I took, or how many boots got wet?”\n\nPlay Nell as exact about her work and loose about everything else. She calls the cooper “the barrel fellow” even when he is standing right there."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_1228c01f55eba88ed3110d58",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              }
+            ]
+          },
+          "spans": [
+            "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them to the public freight slips; the inquiry can continue either way."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_c347c9b872119b746e2e133b",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              },
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              }
+            ]
+          },
+          "spans": [
+            "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage."
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    },
+    {
+      "status": "abstain",
+      "answer": "Недостатньо перевірених даних для повної відповіді; решта невідома.",
+      "citations": [],
+      "response_id": "92f6ec61b7624a21a984a411e1ff926c",
+      "stop_reason": "invalid_model_output",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {
+            "overlay_answer_style": "one_sentence"
+          }
+        },
+        "recent_count": 1
+      },
+      "attempts": 0,
+      "receipts": []
+    },
+    {
+      "status": "answer",
+      "answer": "Нелл залишила дублікат квитанції за синім табло на західному причалі. Квитанція, що підтверджує перевезення, захована за цим таблом, і на ній написано: \"Second bell / one red satchel / freight / two coppers\". На квитанції немає відправника чи отримувача. Ця квитанція підтверджує, що саме Нелл була свідком перевезення, і лише її свідчення вказує, хто був на борту.",
+      "citations": [
+        {
+          "evidence_id": "published:chunk_0a9433f232428b5da94f68d9",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              }
+            ]
+          },
+          "spans": [
+            "The duplicate behind the blue tide board\n\nThe duplicate freight receipt is tucked behind the blue tide board at the west landing. Hand the players this line: Second bell / one red satchel / freight / two coppers. There is no sender or recipient on the slip.\n\nThe receipt settles what the fare bought. Only Nell’s testimony says who was aboard. If the players put the slip in front of the cooper, he rubs out the word “passenger” in his own notes; he has no name to put in its place."
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "response_id": "d27f4972f2f6424f9102973da4bd1631",
+      "stop_reason": "final",
+      "seen": [
+        {
+          "evidence_id": "published:chunk_0a9433f232428b5da94f68d9",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              }
+            ]
+          },
+          "spans": [
+            "The duplicate behind the blue tide board\n\nThe duplicate freight receipt is tucked behind the blue tide board at the west landing. Hand the players this line: Second bell / one red satchel / freight / two coppers. There is no sender or recipient on the slip.\n\nThe receipt settles what the fare bought. Only Nell’s testimony says who was aboard. If the players put the slip in front of the cooper, he rubs out the word “passenger” in his own notes; he has no name to put in its place."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_c347c9b872119b746e2e133b",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              },
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              }
+            ]
+          },
+          "spans": [
+            "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage."
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_865209ac60e8f23f04e33458",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              },
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              }
+            ]
+          },
+          "spans": [
+            "Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026"
+          ],
+          "edition": "1.0"
+        },
+        {
+          "evidence_id": "published:chunk_194d8536fff494c9dffde280",
+          "kind": "published_hw2",
+          "scope": "A",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              }
+            ]
+          },
+          "spans": [
+            "Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold teacup.\n\n“Oh, I remember that crossing. Now, are you asking how many fares I took, or how many boots got wet?”\n\nPlay Nell as exact about her work and loose about everything else. She calls the cooper “the barrel fellow” even when he is standing right there."
+          ],
+          "edition": "1.0"
+        }
+      ],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": null,
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 1,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3146,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "4bb91ba93de44b579b7cbe01b9f9048a",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "519f89e146fdb67d65848ed29a80d92105e9982f96aae0b09f28e43c4f5efa2a"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 7652,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_UNSUPPORTED_QUOTE",
+      "turn": 2
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 11241,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "d222bf4309184469b8b1ac79032dcee0",
+      "correlation_id": "c630648108ef4cb597a0795cfe0b2c7a",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "1ca66f12c0ba43f0ac05da49ceabfcdd",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "d222bf4309184469b8b1ac79032dcee0",
+      "correlation_id": "c630648108ef4cb597a0795cfe0b2c7a",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "1ca66f12c0ba43f0ac05da49ceabfcdd",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "d222bf4309184469b8b1ac79032dcee0",
+      "correlation_id": "c630648108ef4cb597a0795cfe0b2c7a",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 2.344
+    },
+    {
+      "event": "stop",
+      "response_id": "1552ee2801084f3f8090d18064648d00",
+      "stop_reason": "final",
+      "attempt_count": 1
+    },
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3391,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_UNSEEN_CITATION",
+      "turn": 1
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 5774,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_UNSEEN_CITATION",
+      "turn": 2
+    },
+    {
+      "event": "stop",
+      "response_id": "92f6ec61b7624a21a984a411e1ff926c",
+      "stop_reason": "invalid_model_output",
+      "attempt_count": 0
+    },
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "mcp_stdio_discovery",
+      "tools": [
+        "get_session_note",
+        "save_session_note"
+      ]
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 3143,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "10fb3425f1934dfa87bb58714165b80b",
+      "filter_fields": [
+        "document_id"
+      ],
+      "query_sha256": "9521c98ae8e3a40cad30bdef4cb41a7d1eaaf7cc17bc2851451700b574d7d4e1"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 7367,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "final_validation",
+      "code": "FINAL_UNSUPPORTED_QUOTE",
+      "turn": 2
+    },
+    {
+      "event": "model_turn",
+      "turn": 3,
+      "tokens_or_estimate": 10691,
+      "usage_label": "provider_measured",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "5836119685cf445c967242ca32c4241b",
+      "correlation_id": "dc599691e2284295b1ca7bbe93dd3c89",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "eb98285fd64f4beeb1ab9bf45c019fd4",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "5836119685cf445c967242ca32c4241b",
+      "correlation_id": "dc599691e2284295b1ca7bbe93dd3c89",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "eb98285fd64f4beeb1ab9bf45c019fd4",
+      "error_category": null,
+      "outcome": "validated"
+    },
+    {
+      "run_id": "5836119685cf445c967242ca32c4241b",
+      "correlation_id": "dc599691e2284295b1ca7bbe93dd3c89",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 1,
+      "error_category": null,
+      "final_outcome": "succeeded",
+      "stop_reason": null,
+      "elapsed_s": 0.094
+    },
+    {
+      "event": "stop",
+      "response_id": "d27f4972f2f6424f9102973da4bd1631",
+      "stop_reason": "final",
+      "attempt_count": 1
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

@@ -1,0 +1,10 @@
+{
+  "reason": "finish_iteration_on_installed_stable_profile_after_repeated_deadline_failure",
+  "completed_task_ids": [
+    "guide-01",
+    "guide-02",
+    "guide-10"
+  ],
+  "inflight_usage_and_write_outcome": "unknown; synthetic temporary data only",
+  "partial_run": true
+}

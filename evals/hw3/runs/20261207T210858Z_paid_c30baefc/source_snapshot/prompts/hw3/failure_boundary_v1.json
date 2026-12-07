@@ -1,0 +1,10 @@
+{
+  "invalid_input": "Tool error [invalid_input]. Correct the arguments using the advertised schema; ask the user for missing required values. No evidence was returned.",
+  "access_approval_denied": "Tool error [access_approval_denied]. Access or approval was denied. Do not bypass the gate or retry without a new explicit human decision.",
+  "no_evidence": "Tool result [no_evidence]. No matching evidence was found. Clarify scope, reformulate a search, or abstain; do not invent facts.",
+  "revision_idempotency_conflict": "Tool error [revision_idempotency_conflict]. The operation conflicts with stored state. Ask for human resolution; do not create a replacement write.",
+  "timeout": "Tool error [timeout]. The deadline expired. This is not an empty search. Use only previously validated evidence or abstain.",
+  "transient_transport_failure": "Tool error [transient_transport_failure]. Transport retries are exhausted. No evidence was obtained; do not infer facts or success.",
+  "permanent_failure": "Tool error [permanent_failure]. The response or service is invalid. Do not use its contents as evidence or invent a substitute result.",
+  "unknown_write": "Результат запису невідомий: отримати підтверджену квитанцію не вдалося. Роботу зупинено. Не створюйте повторну нотатку з новим ключем; потрібне узгодження початкової операції."
+}

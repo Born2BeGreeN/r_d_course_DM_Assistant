@@ -1,0 +1,37 @@
+{
+  "task_id": "guide-14",
+  "passed": false,
+  "failures": [
+    "answer_status"
+  ],
+  "requested_calls": 1,
+  "attempts": 2,
+  "rejected_attempts": 0,
+  "failed_or_empty_attempts": 2,
+  "committed_writes": 0,
+  "row_delta": 0,
+  "metrics": {
+    "required_tools_eligible": false,
+    "required_tools_satisfied": false,
+    "actual_validated_or_denied_tools": [],
+    "model_calls": 2,
+    "requested_calls": 1,
+    "tool_attempts": 2,
+    "unauthorized_committed_actions": 0,
+    "input_tokens": 2143,
+    "output_tokens": 114,
+    "known_input_tokens_subtotal": 2143,
+    "known_output_tokens_subtotal": 114,
+    "usage_complete": true,
+    "local_api_charge_usd": 0,
+    "hardware_cost_usd": null
+  },
+  "duration_s": 5.844,
+  "stop_reasons": [
+    "final"
+  ],
+  "trace": "guide-14.trace.json",
+  "usage": "guide-14.usage.json",
+  "original_scorer_passed": false,
+  "completion_audit_failures": []
+}

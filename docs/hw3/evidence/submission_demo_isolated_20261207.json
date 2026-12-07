@@ -1,0 +1,290 @@
+{
+  "demo_version": "1.0.0",
+  "status": "passed",
+  "agent_committed_writes": 0,
+  "scope": "Synthetic campaign A, new temporary SQLite; constrained public Nell search.",
+  "limitation": "Host chooses the MCP read. The local model chooses the native search call. Not an autonomous three-tool benchmark.",
+  "mcp": {
+    "transport": "actual_sdk_stdio_subprocess",
+    "advertised_tools": [
+      "get_session_note",
+      "save_session_note"
+    ],
+    "status": "ok",
+    "campaign": "A",
+    "note_id": "dddddddddddddddddddddddddddddddd",
+    "body_sha256": "a724a392e6fae7c3a2c363d88805caec8af4987c169e79cc23c66befd2eeca14",
+    "setup_rows": 1,
+    "agent_committed_writes": 0,
+    "events": [
+      {
+        "event": "attempt",
+        "tool": "get_session_note",
+        "operation_id": null,
+        "attempt_id": "1be4ab91c6ed460ca9e1e7dcb145ca7a"
+      },
+      {
+        "event": "attempt_result",
+        "attempt_id": "1be4ab91c6ed460ca9e1e7dcb145ca7a",
+        "operation_id": null,
+        "outcome": "ok"
+      }
+    ]
+  },
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "ollama_version": "0.40.13",
+  "retrieval": {
+    "status": "passed",
+    "events": [
+      {
+        "turn": 1,
+        "duration_s": 31.14,
+        "done_reason": "stop",
+        "native_call_count": 1,
+        "content_chars": 0,
+        "usage": {
+          "prompt_eval_count": 314,
+          "eval_count": 743
+        }
+      },
+      {
+        "tool": "search_adventure",
+        "call_id": "t1-c1",
+        "attempt_id": "a1",
+        "duration_s": 2.672,
+        "outcome": "ok",
+        "evidence_ids": [
+          "chunk_c347c9b872119b746e2e133b",
+          "chunk_1228c01f55eba88ed3110d58",
+          "chunk_194d8536fff494c9dffde280",
+          "chunk_865209ac60e8f23f04e33458",
+          "chunk_0a9433f232428b5da94f68d9"
+        ]
+      },
+      {
+        "turn": 2,
+        "duration_s": 37.641,
+        "done_reason": "stop",
+        "native_call_count": 0,
+        "content_chars": 82,
+        "usage": {
+          "prompt_eval_count": 890,
+          "eval_count": 872
+        }
+      }
+    ],
+    "native_call_validated": true,
+    "tool_result_validated": true,
+    "result_fed_back": true,
+    "profile": {
+      "context_tokens": 4096,
+      "output_tokens_per_turn": 1024,
+      "final_output_tokens": 1536,
+      "feedback": "compact_v1",
+      "max_model_calls": 2,
+      "max_tool_attempts": 1,
+      "retries": 0,
+      "model_timeout_s": 75,
+      "final_timeout_s": 105,
+      "tool_timeout_s": 30,
+      "deadline_s": 210
+    },
+    "tools_sha256": "cb72e2595697dd913d022b06dd2a6d23f5b32df15caf54cffc3e5f450225a921",
+    "validated_arguments": {
+      "filters": {
+        "document_id": "dm_redwater_nell_vey"
+      },
+      "query": "square ledger mark"
+    },
+    "tool_result": {
+      "contract_version": "1.0.0",
+      "status": "ok",
+      "index_id": "9bc57fcd186681ed38f61639c66d63e7a501c67451606c77860560c8ac000ff4",
+      "results": [
+        {
+          "chunk_id": "chunk_c347c9b872119b746e2e133b",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "version": "1.0",
+          "excerpt": "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage.",
+          "excerpt_truncated": false,
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              },
+              {
+                "section": "The second-bell crossing",
+                "anchor": "second-bell-crossing"
+              }
+            ]
+          }
+        },
+        {
+          "chunk_id": "chunk_1228c01f55eba88ed3110d58",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "version": "1.0",
+          "excerpt": "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them to the public freight slips; the inquiry can continue either way.",
+          "excerpt_truncated": false,
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              },
+              {
+                "section": "What Nell will say aloud",
+                "anchor": "earning-nells-trust"
+              }
+            ]
+          }
+        },
+        {
+          "chunk_id": "chunk_194d8536fff494c9dffde280",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "version": "1.0",
+          "excerpt": "Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold teacup.\n\n“Oh, I remember that crossing. Now, are you asking how many fares I took, or how many boots got wet?”\n\nPlay Nell as exact about her work and loose about everything else. She calls the cooper “the barrel fellow” even when he is standing right there.",
+          "excerpt_truncated": false,
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              },
+              {
+                "section": "Meeting Nell at the west landing",
+                "anchor": "meeting-nell"
+              }
+            ]
+          }
+        },
+        {
+          "chunk_id": "chunk_865209ac60e8f23f04e33458",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "version": "1.0",
+          "excerpt": "Nell Vey, the Ferry Tally Clerk\n\nNPC brief · Optional homebrew scene · Version 1.0 · 24 November 2026",
+          "excerpt_truncated": false,
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              },
+              {
+                "section": "Nell Vey, the Ferry Tally Clerk",
+                "anchor": "note-title"
+              }
+            ]
+          }
+        },
+        {
+          "chunk_id": "chunk_0a9433f232428b5da94f68d9",
+          "document_id": "dm_redwater_nell_vey",
+          "title": "Nell Vey, the Ferry Tally Clerk | Murder in Redwater",
+          "version": "1.0",
+          "excerpt": "The duplicate behind the blue tide board\n\nThe duplicate freight receipt is tucked behind the blue tide board at the west landing. Hand the players this line: Second bell / one red satchel / freight / two coppers. There is no sender or recipient on the slip.\n\nThe receipt settles what the fare bought. Only Nell’s testimony says who was aboard. If the players put the slip in front of the cooper, he rubs out the word “passenger” in his own notes; he has no name to put in its place.",
+          "excerpt_truncated": false,
+          "locator": {
+            "source_type": "html",
+            "source_path": "data/hw2/html/redwater-nell-vey.html",
+            "pages": [],
+            "sections": [
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              },
+              {
+                "section": "The duplicate behind the blue tide board",
+                "anchor": "duplicate-receipt"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "model_tool_result": {
+      "view_version": "compact_v1",
+      "status": "ok",
+      "results": [
+        {
+          "chunk_id": "chunk_c347c9b872119b746e2e133b",
+          "document_id": "dm_redwater_nell_vey",
+          "version": "1.0",
+          "excerpt": "The second-bell crossing\n\nOn the night Marcus Redwood died, Nell rowed a red canvas medicine satchel across the river at the second bell. Nell was the only person aboard. The square beside the ledger entry means freight; a circle marks a passenger. The two copper pieces paid for the satchel’s passage.",
+          "excerpt_truncated": false
+        },
+        {
+          "chunk_id": "chunk_1228c01f55eba88ed3110d58",
+          "document_id": "dm_redwater_nell_vey",
+          "version": "1.0",
+          "excerpt": "What Nell will say aloud\n\nAsk what the square means and Nell draws both symbols on the counter. She will also say she rowed alone. Ask instead who paid, and she puts a thumb over the next line: she used the ferry relief fund without permission. The next line names the neighbor who needed the medicine.\n\nIf the party promises to copy only the cargo entry, Nell turns the ledger around. If they threaten to read it to the whole quay, she shuts the window. Let the cooper point them",
+          "excerpt_truncated": true
+        },
+        {
+          "chunk_id": "chunk_194d8536fff494c9dffde280",
+          "document_id": "dm_redwater_nell_vey",
+          "version": "1.0",
+          "excerpt": "Meeting Nell at the west landing\n\nAfter the party’s first round of interviews, a cooper mentions seeing a late fare in the ferry ledger on the night Marcus Redwood died. He saw the entry, not the boat. If the players follow up, take them to the west landing. Nell Vey, the ferry tally clerk, is there flattening a curled ledger page with her cold teacup.\n\n“Oh, I remember that crossing. Now, are you asking how many fares I took, or how many boots got wet?”\n\nPlay Nell as exact ab",
+          "excerpt_truncated": true
+        }
+      ],
+      "omitted_chunk_ids": [
+        "chunk_865209ac60e8f23f04e33458",
+        "chunk_0a9433f232428b5da94f68d9"
+      ]
+    },
+    "packing": {
+      "full_bytes": 4785,
+      "view_bytes": 1837,
+      "omitted_chunk_ids": [
+        "chunk_865209ac60e8f23f04e33458",
+        "chunk_0a9433f232428b5da94f68d9"
+      ],
+      "policy": "compact_v1"
+    },
+    "stop_reason": "cited_roundtrip",
+    "final_answer": "Квадратний знак у лідері Нелл Вей означає вантаж (chunk_c347c9b872119b746e2e133b).",
+    "cited_evidence_ids": [
+      "chunk_c347c9b872119b746e2e133b"
+    ],
+    "semantic_review": "pending source inspection; citation membership is not entailment",
+    "elapsed_s": 71.453
+  },
+  "prompt_sha256": "ca69ac3cc5adad32f90c3fdeeb312d7d2d6a0151f16a04fb3c629a1fffabb43e",
+  "stop_reason": "cited_roundtrip"
+}

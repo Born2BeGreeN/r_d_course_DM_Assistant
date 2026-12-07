@@ -1,0 +1,63 @@
+{
+  "kind": "real_local_agent_synthetic_memory_demo",
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "overlay_sha256": "feb63583de1c75b8e0cd54c46205492bf49bf8ed50bdaa1174c1a1f07bd66132",
+  "published_retrieval": "disabled explicitly; synthetic-only",
+  "style_application": "trusted host renderer, not a claim of model training",
+  "prompt_version": "v3",
+  "thinking": "off",
+  "synthetic_tool_schema": "query-only first; observed rule_id allowed on follow-up; host fixes empty HW2 filters",
+  "feedback_origin": "explicit synthetic harness action",
+  "question": "When does the Redwater lost-property chest open?",
+  "as_of": "2026-12-06",
+  "transcript": [
+    {
+      "step": "before",
+      "response": {
+        "status": "abstain",
+        "answer": "Недостатньо перевірених даних; потрібне уточнення.",
+        "citations": [],
+        "stop_reason": "followup_limit",
+        "events": [
+          {
+            "event": "model_turn",
+            "turn": 1,
+            "model": {
+              "tag": "qwen3:4b",
+              "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+            },
+            "output_cap": 1536,
+            "usage": {
+              "prompt_eval_count": 562,
+              "eval_count": 890
+            },
+            "done_reason": "stop"
+          },
+          {
+            "event": "stop",
+            "reason": "followup_limit",
+            "writes": 0,
+            "proposals": 0,
+            "tags": 0,
+            "seen_ids": [],
+            "tool_attempts": 0
+          },
+          {
+            "event": "memory",
+            "response_id": "1ff0fe67df3d45ea9fe5a058c234c2a2",
+            "style": "default",
+            "generation": 1,
+            "authority": "context_only"
+          }
+        ],
+        "response_id": "1ff0fe67df3d45ea9fe5a058c234c2a2",
+        "style": "default"
+      }
+    }
+  ],
+  "passed": false,
+  "elapsed_s": 137.891
+}

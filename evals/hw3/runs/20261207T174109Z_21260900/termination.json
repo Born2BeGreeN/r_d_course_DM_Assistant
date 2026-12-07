@@ -1,0 +1,10 @@
+{
+  "reason": "confirmed_process_tree_terminated_after_Stop_Process_failed",
+  "completed_task_ids": [
+    "guide-01",
+    "guide-02"
+  ],
+  "active_task_at_termination": "guide-03",
+  "inflight_usage": "unknown",
+  "note": "interrupted.json records the earlier stop request, before termination succeeded"
+}

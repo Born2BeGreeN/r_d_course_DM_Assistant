@@ -1,0 +1,141 @@
+{
+  "task_id": "guide-14",
+  "mode": "behavioral",
+  "model": {
+    "provider": "openai",
+    "tag": "gpt-4o-mini-2024-07-18",
+    "digest": null,
+    "snapshot": "gpt-4o-mini-2024-07-18"
+  },
+  "responses": [
+    {
+      "status": "abstain",
+      "answer": "На жаль, я не зміг знайти дублікат квитанції Нелл Вей через технічні проблеми.",
+      "citations": [],
+      "response_id": "62e33bb58f174594afccced0d9934f5e",
+      "stop_reason": "final",
+      "seen": [],
+      "complete_rules": [],
+      "campaign": "A",
+      "memory_before": {
+        "summary": {
+          "current_adventure": "Murder in Redwater",
+          "preferences": {}
+        },
+        "recent_count": 0
+      },
+      "attempts": 2,
+      "receipts": []
+    }
+  ],
+  "events": [
+    {
+      "event": "response_start"
+    },
+    {
+      "event": "model_turn",
+      "turn": 1,
+      "tokens_or_estimate": 6500,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "event": "requested",
+      "tool": "search_adventure",
+      "call_id": "347a35256f704556943177b271bead14",
+      "filter_fields": [],
+      "query_sha256": "34dcd57eebe72efc9b95b26325d9af19e5f274cc98791190113ef8ab9552c964"
+    },
+    {
+      "event": "model_turn",
+      "turn": 2,
+      "tokens_or_estimate": 14193,
+      "usage_label": "conservative_utf8_bytes_or_larger_reported",
+      "model": {
+        "provider": "openai",
+        "tag": "gpt-4o-mini-2024-07-18",
+        "digest": null,
+        "snapshot": "gpt-4o-mini-2024-07-18"
+      }
+    },
+    {
+      "run_id": "6260daf826344928af1760ff876a79d6",
+      "correlation_id": "2ddff5ab41814c16bea72b2e2b58503e",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "b17e29d614b2422ba4a40d181bca2795",
+      "attempt_count": 1,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "6260daf826344928af1760ff876a79d6",
+      "correlation_id": "2ddff5ab41814c16bea72b2e2b58503e",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "b17e29d614b2422ba4a40d181bca2795",
+      "error_category": "transient_transport_failure",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "6260daf826344928af1760ff876a79d6",
+      "correlation_id": "2ddff5ab41814c16bea72b2e2b58503e",
+      "operation_id": null,
+      "event": "backoff",
+      "duration_s": 0.1,
+      "error_category": "transient_transport_failure"
+    },
+    {
+      "run_id": "6260daf826344928af1760ff876a79d6",
+      "correlation_id": "2ddff5ab41814c16bea72b2e2b58503e",
+      "operation_id": null,
+      "event": "attempt",
+      "attempt_id": "1032eda29175433f9d1c748436c0e4a0",
+      "attempt_count": 2,
+      "tool": "search_adventure"
+    },
+    {
+      "run_id": "6260daf826344928af1760ff876a79d6",
+      "correlation_id": "2ddff5ab41814c16bea72b2e2b58503e",
+      "operation_id": null,
+      "event": "attempt_result",
+      "attempt_id": "1032eda29175433f9d1c748436c0e4a0",
+      "error_category": "transient_transport_failure",
+      "outcome": "failed"
+    },
+    {
+      "run_id": "6260daf826344928af1760ff876a79d6",
+      "correlation_id": "2ddff5ab41814c16bea72b2e2b58503e",
+      "operation_id": null,
+      "event": "final",
+      "attempt_count": 2,
+      "error_category": "transient_transport_failure",
+      "final_outcome": "terminal",
+      "stop_reason": "retry_limit",
+      "elapsed_s": 0.11
+    },
+    {
+      "event": "stop",
+      "response_id": "62e33bb58f174594afccced0d9934f5e",
+      "stop_reason": "final",
+      "attempt_count": 2
+    }
+  ],
+  "database_before": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "database_after": {
+    "rows": [],
+    "receipts": [],
+    "events": []
+  },
+  "fixture_review": "reviewed",
+  "sanitized": true,
+  "rescore_note": "Scored before redaction; raw private notebook spans and model queries are not persisted."
+}

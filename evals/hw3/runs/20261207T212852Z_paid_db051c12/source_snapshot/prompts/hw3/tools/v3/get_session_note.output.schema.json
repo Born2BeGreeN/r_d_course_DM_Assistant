@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "3.0.0"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "campaign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "note_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        }
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "campaign",
+        "note_id",
+        "title",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "3.0.0"
+        },
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "INVALID_INPUT",
+                "INPUT_TOO_LARGE",
+                "NOT_FOUND",
+                "ACCESS_DENIED",
+                "INVALID_AUTHORIZATION",
+                "AUTHORIZATION_BINDING_MISMATCH",
+                "AUTHORIZATION_EXPIRED",
+                "AUTHORIZATION_REVOKED",
+                "OPERATION_CONFLICT",
+                "STORAGE_UNAVAILABLE",
+                "INVALID_OUTPUT",
+                "UNKNOWN_TOOL"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

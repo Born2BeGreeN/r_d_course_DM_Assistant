@@ -1,0 +1,8 @@
+# Private sessions, memory, tool payloads and traces must stay here.
+runtime/
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
