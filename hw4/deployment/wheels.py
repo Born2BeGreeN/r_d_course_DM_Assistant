@@ -8,7 +8,6 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 from tempfile import NamedTemporaryFile
 import time
 import tomllib
@@ -95,7 +94,7 @@ def download(task):
 
 def prepare(wheels, folder, source):
     folder.mkdir(parents=True, exist_ok=True)
-    allowed = set(wheels) | {"wheelhouse.json"}
+    allowed = set(wheels) | {"wheelhouse.json", ".dockerignore"}
     if folder.is_symlink() or any(p.name not in allowed or p.is_symlink() or not p.is_file() for p in folder.iterdir()):
         raise ValueError("Choose a dedicated public wheelhouse with no unrelated files")
     parts = folder.with_name(folder.name + ".parts")
@@ -140,6 +139,10 @@ def prepare(wheels, folder, source):
             raise ValueError("Incomplete public wheelhouse: " + name)
     marker = {name: wheel["hash"] for name, wheel in sorted(wheels.items())}
     (folder / "wheelhouse.json").write_text(json.dumps(marker, indent=2) + "\n", encoding="ascii")
+    # This is a distinct BuildKit context. Keep later local additions out even
+    # if an operator drops an unrelated file here after verification.
+    rules = ["**", "!wheelhouse.json", *["!" + name for name in sorted(wheels)]]
+    (folder / ".dockerignore").write_text("\n".join(rules) + "\n", encoding="ascii")
     print(f"Verified {len(wheels)} wheels in {folder}", flush=True)
     with suppress(OSError):
         parts.rmdir()
