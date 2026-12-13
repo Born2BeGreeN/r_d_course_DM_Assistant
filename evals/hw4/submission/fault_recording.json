@@ -1,0 +1,91 @@
+{
+  "kind": "CONTROLLED_ASGI_FAULT_SIMULATION",
+  "provider": "HTTPX mock transport",
+  "redis": "in-process",
+  "clock": "monotonic clock with test offset for recovery",
+  "external_notification": false,
+  "inbox": "temporary local observability/ops-inbox.jsonl, read back during the test",
+  "checkout_sha": "b1ee1460d7941c79b8b3995fa0cb8b1093843da3",
+  "executed_file_sha256": {
+    "evals/hw4/operations_probe.py": "164d270140246492869531aac65f73cca74d3d50004cedf8032c9284b0e5ae12",
+    "hw4/tests/test_operations_api.py": "20ffb4b25eb91b16303e1f230e40e4dfcfb750dfa2f7fe87ea2b9559e6cae332",
+    "hw4/v1.py": "12b8bcbdadf8db54c4f8b9888599ddfaeb19efd0c406bb879a99717ddaa0f3ba",
+    "hw4/observability.py": "d16f66daee77027d374f252c7ebf495caed4b2874f4c0111f8f3823db448c716",
+    "hw4/jobs.py": "589987451e13a8554c8cca57050a09632fdc39dbca7b4ea67ede098f7a403cc9"
+  },
+  "observed_wire": {
+    "json": {
+      "error": "provider_5xx",
+      "http_status": 503,
+      "trace_id": "f75ddf795d8e4f2daad8248069e8c0df"
+    },
+    "retry_after_seconds": 5,
+    "stream_headers_status": 200,
+    "stream_terminal": {
+      "error": "provider_timeout",
+      "http_status": 503,
+      "trace_id": "51c2856b2f904874be9436c9a940670d",
+      "retry_after_seconds": 5
+    },
+    "accepted_job_terminal": {
+      "status": "failed",
+      "reason": "provider_5xx",
+      "trace_id": "2c8c2b18a6db4b2889edb82f5e172b72"
+    },
+    "request_fault_field_status": 422,
+    "healthy_with_fault_header": 200
+  },
+  "stream_fallback_spans": [
+    {
+      "stage": "fallback",
+      "outcome": "provider_timeout",
+      "duration_ms": 0.004,
+      "trace_id": "51c2856b2f904874be9436c9a940670d"
+    }
+  ],
+  "inbox_rows_read": [
+    {
+      "event": "firing",
+      "alert": "upstream_unavailable",
+      "recipient": "service_owner_on_call",
+      "unix_time": 1797199310.789,
+      "trace_ids": [
+        "f75ddf795d8e4f2daad8248069e8c0df",
+        "51c2856b2f904874be9436c9a940670d",
+        "2c8c2b18a6db4b2889edb82f5e172b72"
+      ],
+      "symptom": "three upstream timeout or 5xx failures within 60 seconds",
+      "first_action": "Inspect provider readiness and worker/queue load."
+    },
+    {
+      "event": "recovered",
+      "alert": "upstream_unavailable",
+      "recipient": "service_owner_on_call",
+      "unix_time": 1797199310.842,
+      "trace_ids": [
+        "e9702f28edd94c5ea36bd3e2a1911fe1",
+        "0b87583e56604991a6c296140e9d9c55"
+      ],
+      "symptom": "three upstream timeout or 5xx failures within 60 seconds",
+      "first_action": "Inspect provider readiness and worker/queue load."
+    }
+  ],
+  "error_counts": {
+    "cost_budget": 0,
+    "daily_token_limit": 0,
+    "gateway_429": 0,
+    "guardrail_blocks": 1,
+    "model_call_timeout": 0,
+    "provider_429": 0,
+    "provider_5xx": 3,
+    "provider_protocol": 0,
+    "provider_timeout": 1,
+    "provider_transport": 0,
+    "runtime_deadline": 0
+  },
+  "healthy_control": {
+    "outcome": "answer",
+    "trace_id": "0b87583e56604991a6c296140e9d9c55",
+    "sources_validated": true
+  }
+}

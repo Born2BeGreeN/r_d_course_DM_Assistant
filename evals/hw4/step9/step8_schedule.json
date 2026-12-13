@@ -1,0 +1,731 @@
+[
+  {
+    "request_id": "cold-00-q01",
+    "query_id": "q01",
+    "route": "sse",
+    "phase": "cold",
+    "round": 0,
+    "wave": 0,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q06",
+    "query_id": "q06",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 0,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q08",
+    "query_id": "q08",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 0,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q15",
+    "query_id": "q15",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 1,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q19",
+    "query_id": "q19",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 1,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q14",
+    "query_id": "q14",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 2,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q09",
+    "query_id": "q09",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 2,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q03",
+    "query_id": "q03",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 3,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q11",
+    "query_id": "q11",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 3,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q17",
+    "query_id": "q17",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 4,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q13",
+    "query_id": "q13",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 4,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q05",
+    "query_id": "q05",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 5,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q07",
+    "query_id": "q07",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 5,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q12",
+    "query_id": "q12",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 6,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q18",
+    "query_id": "q18",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 6,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q01",
+    "query_id": "q01",
+    "route": "sse",
+    "phase": "warm",
+    "round": 1,
+    "wave": 7,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q02",
+    "query_id": "q02",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 7,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q10",
+    "query_id": "q10",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 8,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q04",
+    "query_id": "q04",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 8,
+    "client": 1
+  },
+  {
+    "request_id": "warm-01-q20",
+    "query_id": "q20",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 9,
+    "client": 0
+  },
+  {
+    "request_id": "warm-01-q16",
+    "query_id": "q16",
+    "route": "json",
+    "phase": "warm",
+    "round": 1,
+    "wave": 9,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q07",
+    "query_id": "q07",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 0,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q19",
+    "query_id": "q19",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 0,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q05",
+    "query_id": "q05",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 1,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q11",
+    "query_id": "q11",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 1,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q12",
+    "query_id": "q12",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 2,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q17",
+    "query_id": "q17",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 2,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q14",
+    "query_id": "q14",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 3,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q03",
+    "query_id": "q03",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 3,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q09",
+    "query_id": "q09",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 4,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q06",
+    "query_id": "q06",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 4,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q02",
+    "query_id": "q02",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 5,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q20",
+    "query_id": "q20",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 5,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q10",
+    "query_id": "q10",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 6,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q16",
+    "query_id": "q16",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 6,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q08",
+    "query_id": "q08",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 7,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q04",
+    "query_id": "q04",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 7,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q01",
+    "query_id": "q01",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 8,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q18",
+    "query_id": "q18",
+    "route": "json",
+    "phase": "warm",
+    "round": 2,
+    "wave": 8,
+    "client": 1
+  },
+  {
+    "request_id": "warm-02-q13",
+    "query_id": "q13",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 9,
+    "client": 0
+  },
+  {
+    "request_id": "warm-02-q15",
+    "query_id": "q15",
+    "route": "sse",
+    "phase": "warm",
+    "round": 2,
+    "wave": 9,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q08",
+    "query_id": "q08",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 0,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q02",
+    "query_id": "q02",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 0,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q04",
+    "query_id": "q04",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 1,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q10",
+    "query_id": "q10",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 1,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q15",
+    "query_id": "q15",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 2,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q14",
+    "query_id": "q14",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 2,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q18",
+    "query_id": "q18",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 3,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q12",
+    "query_id": "q12",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 3,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q16",
+    "query_id": "q16",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 4,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q19",
+    "query_id": "q19",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 4,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q09",
+    "query_id": "q09",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 5,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q03",
+    "query_id": "q03",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 5,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q05",
+    "query_id": "q05",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 6,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q07",
+    "query_id": "q07",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 6,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q01",
+    "query_id": "q01",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 7,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q06",
+    "query_id": "q06",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 7,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q13",
+    "query_id": "q13",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 8,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q17",
+    "query_id": "q17",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 8,
+    "client": 1
+  },
+  {
+    "request_id": "warm-03-q11",
+    "query_id": "q11",
+    "route": "sse",
+    "phase": "warm",
+    "round": 3,
+    "wave": 9,
+    "client": 0
+  },
+  {
+    "request_id": "warm-03-q20",
+    "query_id": "q20",
+    "route": "json",
+    "phase": "warm",
+    "round": 3,
+    "wave": 9,
+    "client": 1
+  },
+  {
+    "request_id": "stress-00-q16",
+    "query_id": "q16",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 0
+  },
+  {
+    "request_id": "stress-00-q01",
+    "query_id": "q01",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 1
+  },
+  {
+    "request_id": "stress-00-q06",
+    "query_id": "q06",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 2
+  },
+  {
+    "request_id": "stress-00-q04",
+    "query_id": "q04",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 3
+  },
+  {
+    "request_id": "stress-00-q05",
+    "query_id": "q05",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 4
+  },
+  {
+    "request_id": "stress-00-q13",
+    "query_id": "q13",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 5
+  },
+  {
+    "request_id": "stress-00-q02",
+    "query_id": "q02",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 6
+  },
+  {
+    "request_id": "stress-00-q07",
+    "query_id": "q07",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 7
+  },
+  {
+    "request_id": "stress-00-q20",
+    "query_id": "q20",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 8
+  },
+  {
+    "request_id": "stress-00-q03",
+    "query_id": "q03",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 9
+  },
+  {
+    "request_id": "stress-00-q14",
+    "query_id": "q14",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 10
+  },
+  {
+    "request_id": "stress-00-q19",
+    "query_id": "q19",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 11
+  },
+  {
+    "request_id": "stress-00-q10",
+    "query_id": "q10",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 12
+  },
+  {
+    "request_id": "stress-00-q08",
+    "query_id": "q08",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 13
+  },
+  {
+    "request_id": "stress-00-q11",
+    "query_id": "q11",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 14
+  },
+  {
+    "request_id": "stress-00-q17",
+    "query_id": "q17",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 15
+  },
+  {
+    "request_id": "stress-00-q12",
+    "query_id": "q12",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 16
+  },
+  {
+    "request_id": "stress-00-q09",
+    "query_id": "q09",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 17
+  },
+  {
+    "request_id": "stress-00-q15",
+    "query_id": "q15",
+    "route": "sse",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 18
+  },
+  {
+    "request_id": "stress-00-q18",
+    "query_id": "q18",
+    "route": "json",
+    "phase": "stress",
+    "round": 0,
+    "wave": 0,
+    "client": 19
+  }
+]

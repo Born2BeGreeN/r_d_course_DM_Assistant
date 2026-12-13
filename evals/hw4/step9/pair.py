@@ -18,7 +18,8 @@ from hw4.benchmark_report import distribution
 
 
 HERE = Path(__file__).resolve().parent
-STEP8 = RUNS/'20261213T141039Z_ab06ca93'
+REFERENCE = HERE.parent/'submission/benchmark_gates.json'
+SCHEDULE = HERE/'step8_schedule.json'
 SHA = '08d8ce245609d7a464e8f6fd1b916e603167bedc8cad0aec29f73c2e735bd5b8'
 PLAN = '6592e49e97493e0e3cd20cc9ceb6789aaa36f24a3acd11e7f779321c839c1b09'
 
@@ -82,7 +83,7 @@ def compare_group(off, on):
 def compare(off, on):
     a, before = read_arm(off, False)
     b, after = read_arm(on, True)
-    previous = load_json(STEP8/'manifest.json')
+    previous = load_json(REFERENCE)['benchmark']['step8_receipt_linked_repeat']['protocol']
     for field in ('model_id','client_timeout_seconds','seed','warm_rounds','warm_concurrency','stress_clients',
                   'workload_sha256','schedule_sha256'):
         if not a[field] == b[field] == previous[field]:
@@ -94,7 +95,7 @@ def compare(off, on):
     for field in ('provider','model','generation','cache_provider','cache_ttl_seconds','public_search','cache_index_revision',
                   'corpus_revision','agent_limits','session_capacity','search_capacity','daily_tokens',
                   'request_limit','window_seconds'):
-        if not a['gateway'][field] == b['gateway'][field] == previous['gateway'][field]:
+        if not a['gateway'][field] == b['gateway'][field] == previous[field]:
             raise ValueError('incomparable_gateway_' + field)
     if (a['gateway']['redis_namespace'] == b['gateway']['redis_namespace']
             or a['gateway']['cache_policy_revision'] != b['gateway']['cache_policy_revision']
@@ -143,7 +144,7 @@ async def wait_for_cold():
 
 
 async def run_pair(stop_after_off=False, resume=None):
-    if digest(WORKLOAD_PATH) != SHA or digest(STEP8/'schedule.json') != PLAN:
+    if digest(WORKLOAD_PATH) != SHA or digest(SCHEDULE) != PLAN:
         raise RuntimeError('step8_fixture_changed')
     if resume:
         target = resume.resolve()
