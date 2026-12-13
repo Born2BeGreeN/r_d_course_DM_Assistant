@@ -19,6 +19,8 @@ __pycache__/
 htmlcov/
 /.cache/hw2-ollama/
 /.hw4-public-assets/
+/.hw4-public-wheels/
+/.hw4-public-wheels.parts/
 /results/hw2/ci/
 
 # Original sources and intermediate extraction stay local

@@ -1,6 +1,6 @@
 # Локальний HW4 API через Docker Compose
 
-Працюйте з кореня репозиторію, де лежить `compose.yaml`. Потрібні Docker з Linux-контейнерами та Compose v2, локальний Ollama і Python 3.11+ на хості для двох команд підготовки. У Linux можна замінити `python` на `python3`. Публічний API буде за адресою `http://127.0.0.1:8000`. Команди Docker виконує власник локального Docker Engine.
+Працюйте з кореня репозиторію, де лежить `compose.yaml`. Потрібні Docker з Linux-контейнерами, BuildKit та Compose v2.17+ із підтримкою `additional_contexts`, локальний Ollama і Python 3.11+ на хості для підготовки. У Linux можна замінити `python` на `python3`. Публічний API буде за адресою `http://127.0.0.1:8000`. Команди Docker виконує власник локального Docker Engine.
 
 ## 1. Підготуйте модель на хості
 
@@ -50,6 +50,16 @@ docker compose config --quiet
 Друга команда завантажує закріплені версії п’яти публічних файлів для query encoder, reranker і токенізаторів та перевіряє кожен SHA-256. Якщо вони вже є в локальному HW2, замість завантаження виконайте `python -m hw4.deployment.assets prepare --source data/hw2`. В обох випадках вихід — `.hw4-public-assets` поза контекстом збірки. Для окремого диска чи чистого checkout вкажіть `--output <каталог>` і задайте у `.env` `HW4_PUBLIC_ASSET_DIR=<абсолютний каталог>` (у Windows зручно `C:/...`). Для повторної перевірки є `python -m hw4.deployment.assets verify --output <каталог>`. Індекс з checkout не потрібен. [Точні URL, ревізії та SHA-256](deployment/assets.py)
 
 ## 4. Запустіть API та Redis
+
+За замовчуванням Docker отримує Python-пакети під час збірки. Якщо завантаження з Docker переривається, для Linux x86_64 можна заздалегідь підготувати окремий каталог публічних wheels на хості:
+
+```console
+python -m hw4.deployment.wheels prepare
+```
+
+Команда готує wheels для трьох locked-середовищ і перевіряє їхні SHA-256. Запишіть у кореневий `.env` рядок `HW4_PUBLIC_WHEEL_DIR=./.hw4-public-wheels`. Для наявної колекції публічних wheels можна вказати `--source <каталог>`; для окремого диска — `--output <каталог>` і цю саму абсолютну адресу у `HW4_PUBLIC_WHEEL_DIR`. BuildKit отримує каталог як контекст `public_wheels`. Вибирайте тільки підготовлений каталог wheels — цей контекст читає збирач образу. Ваги пошукових моделей лишаються в окремому read-only монтуванні `HW4_PUBLIC_ASSET_DIR`. У Linux UID 10001 має мати права читання й проходу до каталогів у ньому. [Файли та контрольні суми wheels](deployment/wheels.py)
+
+Для звичайної збірки та для збірки з підготовленими wheels використовуйте одну команду.
 
 ```console
 docker compose up --build

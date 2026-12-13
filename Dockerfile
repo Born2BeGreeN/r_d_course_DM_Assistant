@@ -1,16 +1,20 @@
+FROM scratch AS public_wheels
+COPY hw4/deployment/empty-wheels/.keep /.keep
+
 FROM python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c AS python-base
 WORKDIR /app
 ENV PYTHONUTF8=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 FROM python-base AS dependencies
-ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy
-RUN python -m pip install --no-cache-dir --no-deps uv==0.13.5
+ENV UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy UV_HTTP_TIMEOUT=180 UV_HTTP_RETRIES=5
+COPY scripts/hw4-install-deps.sh /usr/local/lib/hw4-install-deps.sh
+RUN --mount=type=bind,from=public_wheels,target=/public-wheels,ro sh /usr/local/lib/hw4-install-deps.sh bootstrap
 COPY hw2/pyproject.toml hw2/uv.lock hw2/
-RUN uv sync --project hw2 --locked --no-dev --no-install-project --python /usr/local/bin/python3.12
+RUN --mount=type=bind,from=public_wheels,target=/public-wheels,ro sh /usr/local/lib/hw4-install-deps.sh hw2
 COPY hw3/pyproject.toml hw3/uv.lock hw3/
-RUN uv sync --project hw3 --locked --no-dev --no-install-project --python /usr/local/bin/python3.12
+RUN --mount=type=bind,from=public_wheels,target=/public-wheels,ro sh /usr/local/lib/hw4-install-deps.sh hw3
 COPY hw4/pyproject.toml hw4/uv.lock hw4/
-RUN uv sync --project hw4 --locked --no-dev --no-install-project --python /usr/local/bin/python3.12
+RUN --mount=type=bind,from=public_wheels,target=/public-wheels,ro sh /usr/local/lib/hw4-install-deps.sh hw4
 
 FROM python-base AS api
 COPY --from=dependencies /app/hw2/.venv hw2/.venv

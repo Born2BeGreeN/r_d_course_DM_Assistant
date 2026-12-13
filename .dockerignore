@@ -1,6 +1,8 @@
 # Deny the entire context, including dotfiles, Python environments, data stores,
 # model downloads, local evaluations and notebooks. Only runtime inputs follow.
 **
+!scripts/hw4-install-deps.sh
+!hw4/deployment/empty-wheels/.keep
 !hw2/pyproject.toml
 !hw2/uv.lock
 !hw3/pyproject.toml
