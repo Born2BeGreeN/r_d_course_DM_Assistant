@@ -19,6 +19,7 @@ from hw4.model_budget import BudgetedModel, BudgetScope, budget_scope
 from hw4.privacy import CREDENTIAL, EMAIL, PHONE, TAX_ID, instruction_like, redact_nested, redact_text
 from hw4.provider import AsyncOllama, ProviderError, ProviderProtocolError, ProviderServerError
 from hw4.tests.fake_redis import FakeRedisControls, use_fake_controls
+from hw4.tests.model_override import override_model
 from hw4.tests.test_async_seam import EmptyNative
 
 
@@ -183,7 +184,8 @@ class ModelPrivacyTests(unittest.IsolatedAsyncioTestCase):
         spy = Spy()
         with TemporaryDirectory() as temp:
             settings = Settings(api_keys={KEY: Grant('synthetic')}, state_dir=Path(temp))
-            app = create_app(settings, model_factory=lambda _: spy, search_factory=EmptyNative)
+            app = create_app(settings, search_factory=EmptyNative)
+            override_model(app, lambda _: spy)
             use_fake_controls(app)
             async with app.router.lifespan_context(app):
                 async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url='http://test') as peer:

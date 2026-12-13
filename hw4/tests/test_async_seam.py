@@ -16,6 +16,7 @@ from hw3.runtime_agent import AgentRuntime
 from hw4.api import Settings, authenticate, create_app
 from hw4.gateway import Credential
 from hw4.tests.fake_redis import use_fake_controls
+from hw4.tests.model_override import override_model
 from hw4.provider import (AsyncOllama, OllamaOptions, ProviderRateLimit,
                           ModelCallDeadline, ProviderPoolTimeout, ProviderServerError, ProviderTimeout)
 from hw4.service import HttpRuntime, Principal, SearchOwner
@@ -148,8 +149,8 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             lambda request: httpx.Response(200, json=final())))
         self.config = Settings(api_keys={'a'*24: Principal('alice', 'A'), 'b'*24: Principal('bob', 'B')},
                                state_dir=Path(self.directory.name))
-        self.app = create_app(self.config, client_factory=lambda _: self.client,
-                              model_factory=lambda _: self.model, search_factory=lambda: self.native)
+        self.app = create_app(self.config, client_factory=lambda _: self.client, search_factory=lambda: self.native)
+        override_model(self.app, lambda _: self.model)
         use_fake_controls(self.app)
         self.lifespan = self.app.router.lifespan_context(self.app)
         await self.lifespan.__aenter__()
@@ -343,12 +344,24 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         runtime = next(iter(self.app.state.sessions.entries.values())).runtime
         self.model.release.clear()
         self.model.entered.clear()
-        call = ModelCall([{'role':'user','content':'timeout'}], [], 10, 4096, .02)
+        call = ModelCall([{'role':'user','content':'timeout'}], [], 10, 4096, 60)
         # Direct invocation bypasses the route dependency; supply the same quota scope as a worker.
         from hw4.model_budget import BudgetScope, budget_scope
         from hw4.tests.fake_redis import FakeRedisControls
-        with budget_scope(BudgetScope(FakeRedisControls(), 'timeout-test', 10000, 4096)), self.assertRaises(TimeoutError):
-            await runtime.model_call(call)
+        with budget_scope(BudgetScope(FakeRedisControls(), 'timeout-test', 10000, 4096)):
+            task = asyncio.create_task(runtime.model_call(call))
+        try:
+            # Advance the clock only after dispatch so the real asyncio deadline
+            # cancels the provider rather than expiry racing the budget setup.
+            await asyncio.wait_for(self.model.entered.wait(), 5)
+            loop = asyncio.get_running_loop()
+            now = loop.time
+            with patch.object(loop, 'time', lambda: now() + call.timeout + 1), self.assertRaises(TimeoutError):
+                await task
+        finally:
+            if not task.done():
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
         self.assertEqual('model_call_timeout',runtime.events[-1]['kind'])
         self.assertEqual(0,self.model.active)
         self.assertEqual(1,self.model.cancelled)

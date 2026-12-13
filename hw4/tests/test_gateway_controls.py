@@ -13,6 +13,7 @@ from hw4.api import Settings, create_app
 from hw4.answer_cache import file_hash
 from hw4.http_contracts import Grant
 from hw4.tests.fake_redis import use_fake_controls
+from hw4.tests.model_override import override_model
 from hw4.tests.test_public_policy import Native, Script
 
 
@@ -35,7 +36,8 @@ class GatewayControlsTests(unittest.IsolatedAsyncioTestCase):
         self.config = Settings(api_keys={KEY_A: Grant('reader'), KEY_B: Grant('reader')},
                                state_dir=Path(directory), request_limit=2, window_seconds=60, cache_ttl=10)
         self.model = MeteredScript()
-        self.app = create_app(self.config, model_factory=lambda _: self.model, search_factory=Native)
+        self.app = create_app(self.config, search_factory=Native)
+        override_model(self.app, lambda _: self.model)
         self.redis = use_fake_controls(self.app, clock=lambda: self.now)
         await self.enterAsyncContext(self.app.router.lifespan_context(self.app))
         # The controlled retriever supplies this test index independently of installed HW2 assets.

@@ -17,6 +17,7 @@ from hw4.http_contracts import Grant
 from hw4.public_output import projected_chunk, public_corpus
 from hw4.redis_controls import RedisControls
 from hw4.tests.test_jobs_api import BRIEF, ControlledModel, PublicRetrieval
+from hw4.tests.model_override import override_model
 from hw4.tests.test_provider_stream import Wire, frame, wire_app
 
 
@@ -46,8 +47,8 @@ class PrivacyGateway(unittest.IsolatedAsyncioTestCase):
             self.enterContext(patch('hw4.' + module + '.public_corpus', return_value=corpus))
         settings = Settings(api_keys={KEY: Grant('synthetic-reader', ('A',))}, state_dir=Path(directory))
         self.redis = RedisControls(fakeredis.FakeAsyncRedis())
-        self.app = create_app(settings, model_factory=lambda _: self.model, search_factory=lambda: self.source,
-                              controls_factory=lambda _: self.redis)
+        self.app = create_app(settings, search_factory=lambda: self.source, controls_factory=lambda _: self.redis)
+        override_model(self.app, lambda _: self.model)
         self.app.dependency_overrides[get_controls] = lambda: self.redis
         await self.enterAsyncContext(self.app.router.lifespan_context(self.app))
         self.client = await self.enterAsyncContext(httpx.AsyncClient(

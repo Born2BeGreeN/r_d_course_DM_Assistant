@@ -14,6 +14,7 @@ from hw4.observability import Observability
 from hw4.provider import ProviderServerError, ProviderTimeout
 from hw4.redis_controls import BudgetExceeded, ControlsUnavailable
 from hw4.tests.fake_redis import FakeRedisControls
+from hw4.tests.model_override import override_model
 
 
 class ModelBudgetTests(unittest.IsolatedAsyncioTestCase):
@@ -44,8 +45,8 @@ class ModelBudgetTests(unittest.IsolatedAsyncioTestCase):
         key = 'synthetic-test-credential'
         with tempfile.TemporaryDirectory() as directory:
             config = Settings(api_keys={key: Principal('alice', 'A')}, daily_tokens=5632, state_dir=Path(directory))
-            app = create_app(config, model_factory=lambda _: self.model, search_factory=EmptyNative,
-                             controls_factory=lambda _: fake)
+            app = create_app(config, search_factory=EmptyNative, controls_factory=lambda _: fake)
+            override_model(app, lambda _: self.model)
             app.dependency_overrides[get_controls] = lambda: fake
             async with app.router.lifespan_context(app):
                 async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
