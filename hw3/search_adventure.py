@@ -9,6 +9,12 @@ from hw3.search_worker import SETUP
 
 
 class SearchAdventure:
+    worker_module = 'hw3.search_worker'
+    worker_frame_limit = MAX_OUTPUT_BYTES
+
+    def worker_environment(self, env):
+        return env
+
     def __init__(self, root: Path = ROOT, timeout: float = 120):
         self.root = root.resolve()
         self.timeout = timeout
@@ -25,22 +31,25 @@ class SearchAdventure:
         env['PYTHONNOUSERSITE'] = '1'
         env['PYTHONUTF8'] = '1'
         self.process = subprocess.Popen(
-            [str(executable), '-s', '-m', 'hw3.search_worker'], cwd=self.root,
-            env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            [str(executable), '-s', '-m', self.worker_module], cwd=self.root,
+            env=self.worker_environment(env), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             shell=False, creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
         self.messages = queue.Queue()
         threading.Thread(target=self._read, args=(self.process.stdout, self.messages), daemon=True).start()
 
-    @staticmethod
-    def _read(stream, messages):
+    @classmethod
+    def _read(cls, stream, messages):
         try:
             while True:
-                raw = stream.readline(MAX_OUTPUT_BYTES + 2)
+                raw = stream.readline(cls.worker_frame_limit + 2)
                 messages.put(raw)
-                if not raw or len(raw) > MAX_OUTPUT_BYTES + 1:
+                if not raw or len(raw) > cls.worker_frame_limit + 1:
                     break
         except (OSError, ValueError):
             messages.put(b'')
+
+    def decode_worker_result(self, raw):
+        return validate('search_adventure', 'output', decode(raw))
 
     def search_adventure(self, arguments):
         try:
@@ -59,9 +68,9 @@ class SearchAdventure:
                 if not raw:
                     self.close()
                     return failure('WORKER_FAILED', SETUP)
-                if len(raw) > MAX_OUTPUT_BYTES + 1 or not raw.endswith(b'\n'):
+                if len(raw) > self.worker_frame_limit + 1 or not raw.endswith(b'\n'):
                     raise ValueError('Invalid worker frame')
-                return validate('search_adventure', 'output', decode(raw))
+                return self.decode_worker_result(raw)
             except queue.Empty:
                 self.abort()
                 return failure('WORKER_TIMEOUT', 'Local search timed out; worker stopped, no automatic retry.')

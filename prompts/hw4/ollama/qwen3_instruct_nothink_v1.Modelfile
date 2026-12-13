@@ -1,0 +1,6 @@
+# Non-thinking Qwen3-4B profile, explicitly DIFFERENT weights from qwen3:4b.
+# qwen3:4b at digest 359d7dd4bcda is Thinking-2507 (thinking-only).
+# This Instruct-2507 variant supports non-thinking generation.
+# Preserve the published tool template and sampling defaults.
+# HW4 supplies think=false, temperature=0 and num_ctx=4096 per call.
+FROM qwen3:4b-instruct-2507-q4_K_M

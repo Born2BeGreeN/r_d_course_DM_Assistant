@@ -21,7 +21,7 @@ def project(report):
         'contract_version': '1.0.0', 'status': 'ok', 'index_id': report['index_id'], 'results': hits})
 
 
-def serve(reader, writer, factory):
+def serve(reader, writer, factory, *, project_report=project, encode_result=encode):
     search = None
     try:
         while True:
@@ -30,7 +30,7 @@ def serve(reader, writer, factory):
                 break
             if len(raw.rstrip(b'\r\n')) > MAX_INPUT_BYTES or not raw.endswith(b'\n'):
                 result = failure('INPUT_TOO_LARGE', 'Request exceeds the 16384-byte line limit.')
-                writer.write(encode(result) + b'\n'); writer.flush()
+                writer.write(encode_result(result) + b'\n'); writer.flush()
                 break
             try:
                 request = validate('search_adventure', 'input', decode(raw))
@@ -42,7 +42,7 @@ def serve(reader, writer, factory):
                         search = factory()
                     report = search.query(request['query'], filters=request['filters'],
                                           mode='hybrid_rerank', top_k=5, candidates=20)
-                    result = project(report)
+                    result = project_report(report)
                 except (FileNotFoundError, ImportError):
                     result = failure('SETUP_REQUIRED', SETUP)
                 except ContractError:
@@ -61,7 +61,7 @@ def serve(reader, writer, factory):
                     result = failure('INVALID_OUTPUT', 'Malformed retrieval output.')
                 except Exception:
                     result = failure('RETRIEVAL_ERROR', 'Local retrieval failed; the index may be busy or unavailable.')
-            writer.write(encode(validate('search_adventure', 'output', result)) + b'\n')
+            writer.write(encode_result(validate('search_adventure', 'output', result)) + b'\n')
             writer.flush()
     finally:
         if search is not None:

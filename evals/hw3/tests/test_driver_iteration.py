@@ -71,11 +71,13 @@ class DriverIterationTests(unittest.TestCase):
         self.assertNotIn('guide-01',json.dumps(model.inputs))
 
     def test_final_repair_cannot_dispatch_another_tool(self):
-        call={'role':'assistant','content':'','tool_calls':[{'function':{'name':'save_session_note','arguments':{}}}]}
-        model=Scripted([final('bad'),call])
-        trace=asyncio.run(run_case(self.case(),model,NoSearch))
+        case=self.case('guide-10')
+        call={'role':'assistant','content':'','tool_calls':[{'function':{'name':'save_session_note','arguments':case['human_events'][0]['payload']}}]}
+        model=Scripted([call,final('bad'),call])
+        trace=asyncio.run(run_case(case,model,NoSearch))
         self.assertEqual('invalid_model_output',trace['responses'][0]['stop_reason'])
-        self.assertFalse(any(e['event']=='requested' for e in trace['events']))
+        self.assertEqual(1,sum(e['event']=='requested' for e in trace['events']))
+        self.assertEqual(1,len(trace['database_after']['rows'])-len(trace['database_before']['rows']))
 
     def test_followup_template_contains_literal_empty_filters(self):
         feedback=json_load(HERE.parents[1]/'prompts/hw3/response_feedback_v4.json')

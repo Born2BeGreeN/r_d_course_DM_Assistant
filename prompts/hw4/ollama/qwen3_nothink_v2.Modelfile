@@ -1,0 +1,7 @@
+# Same installed Qwen3 weights and sampling parameters.
+# Ollama 0.40.13 prefers the richer embedded GGUF chat template over this
+# minimal Go template. Verify template_source=gguf_chat_template before use.
+# The caller MUST pass think=false; HW4 does so on every model call.
+# No output filtering, no global OLLAMA_GO_TEMPLATE setting.
+FROM qwen3:4b
+TEMPLATE "{{ .Prompt }}"

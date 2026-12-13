@@ -18,6 +18,7 @@ from hw3.overlay_rag import OverlaySearch, EvidenceLedger, validate_request
 from hw3.resilient_tools import ResilientTools
 from hw3.session_memory import MemoryScope, SessionMemory, units
 from hw3.model import ModelError, CostBudgetExceeded
+from hw3.model_call import ModelCall, call_model
 from hw3.response_contract import parse_final, FinalError, evidence_view
 from hw3.presentation import one_sentence, partial_findings
 
@@ -31,7 +32,8 @@ def json_load(path):
 
 class AgentRuntime:
     def __init__(self, model, native, trusted, store, *, session, as_of=None,
-                 limits=None, approval=confirm_from_terminal, adventure='Murder in Redwater'):
+                 limits=None, approval=confirm_from_terminal, adventure='Murder in Redwater', search=None,
+                 memory_factory=SessionMemory):
         self.model,self.native,self.trusted,self.store=model,native,trusted,store
         self.session,self.as_of=session,as_of
         self.limits={**DEFAULT_LIMITS,**(limits or {})}
@@ -43,11 +45,12 @@ class AgentRuntime:
             if type(value) not in (int,float) or not 0<=value<=maximum:
                 raise ValueError('INVALID_RUNTIME_LIMIT')
         self.approval=approval
-        self.search=OverlaySearch(native,trusted.campaign)
+        self.search=search if search is not None else OverlaySearch(native,trusted.campaign)
         self.ledger=EvidenceLedger(self.search)
-        self.gate=PersistentConfirmationGate(trusted.principal,trusted.campaign,trusted.signing_key,store)
+        self.gate=(PersistentConfirmationGate(trusted.principal,trusted.campaign,trusted.signing_key,store)
+                   if store is not None else None)
         self.scope=MemoryScope(trusted.principal,session,trusted.campaign)
-        self.memory=SessionMemory(self.scope)
+        self.memory=memory_factory(self.scope)
         if adventure:
             self.memory.set_adventure(self.scope,adventure)
         self.events,self.responses,self.envelopes=[],[],[]
@@ -57,6 +60,15 @@ class AgentRuntime:
         with self.store.connection() as db:
             return [r[0] for r in db.execute('SELECT note_id FROM hw3_notes WHERE campaign=? ORDER BY note_id',
                                             (self.scope.campaign,))]
+
+    async def notebook_ids_async(self):
+        return self.notebook_ids()
+
+    async def invalidate_approvals(self):
+        self.gate.invalidate_all()
+
+    async def model_call(self, call):
+        return await asyncio.wait_for(call_model(self.model, call), call.timeout)
 
     def reset(self):
         self.gate.invalidate_all()
@@ -84,8 +96,11 @@ class AgentRuntime:
             self.memory._compact(self.memory.recent.pop(0))
         self.events.append({'event':'compacted'})
 
+    def connect_notes(self):
+        return NotesClient.connect(self.trusted)
+
     async def note_read(self, args):
-        async with NotesClient.connect(self.trusted) as client:
+        async with self.connect_notes() as client:
             result=await client.session.call_tool('get_session_note',arguments=args)
             value=validate_note('get_session_note','output',result.structuredContent)
             self.events.append({'event':'mcp_stdio_result','tool':'get_session_note','status':value['status']})
@@ -155,6 +170,26 @@ class AgentRuntime:
             return await self.invoke_read(name,args,timeout)
         return await boundary.call(name,args,invoke)
 
+    def source_catalog(self):
+        return [json.loads(line) for line in (ROOT/'data/hw2/manifest.jsonl').read_text(encoding='utf-8').splitlines()]
+
+    async def system_messages(self, context, catalog):
+        return [{'role': 'system', 'content': (ROOT/'prompts/hw3/runtime_agent_v5.txt').read_text(encoding='utf-8')},
+                    {'role': 'system', 'content': json.dumps({'trusted_campaign': self.scope.campaign,
+                        'as_of': self.as_of,
+                        'trusted_response_style':context['summary']['preferences'].get('overlay_answer_style','default'),
+                        'notebook_ids': await self.notebook_ids_async(),
+                        'synthetic_scoped_catalog': self.search.index.catalog(self.scope.campaign),
+                        'public_catalog': [{k:r.get(k) for k in ('document_id','title','version')} for r in catalog]}, ensure_ascii=False)}]
+
+    async def discover_tools(self, native_schema):
+        async with self.connect_notes() as client:
+            tools = client.model_tools()  # actual SDK discovery, no handler shortcut
+            self.events.append({'event':'mcp_stdio_discovery','tools':sorted(client.advertised)})
+        tools.append({'type': 'function', 'function': {'name': 'search_adventure', 'parameters': native_schema,
+                       'description': (ROOT/'prompts/hw3/overlay_search_v1.txt').read_text(encoding='utf-8')}})
+        return tools
+
     async def answer(self, request):
         if type(request) is not str or not 1 <= len(request.encode('utf-8')) <= 8000:
             raise ValueError('INVALID_REQUEST_SIZE')
@@ -177,19 +212,12 @@ class AgentRuntime:
         generation = self.memory.generation
         context = self.memory.context(self.scope)
         if self.memory.generation != generation:
-            self.gate.invalidate_all()
-        # Public corpus metadata only, never benchmark labels or a query-to-task router.
-        catalog = [json.loads(line) for line in (ROOT/'data/hw2/manifest.jsonl').read_text(encoding='utf-8').splitlines()]
+            await self.invalidate_approvals()
+        catalog = self.source_catalog()
         native_schema = search_schema()
         for field, spec in native_schema['properties']['filters']['properties'].items():
             spec['enum'] = sorted({r[field] for r in catalog if isinstance(r.get(field), str)})
-        messages = [{'role': 'system', 'content': (ROOT/'prompts/hw3/runtime_agent_v5.txt').read_text(encoding='utf-8')},
-                    {'role': 'system', 'content': json.dumps({'trusted_campaign': self.scope.campaign,
-                        'as_of': self.as_of,
-                        'trusted_response_style':context['summary']['preferences'].get('overlay_answer_style','default'),
-                        'notebook_ids': self.notebook_ids(),
-                        'synthetic_scoped_catalog': self.search.index.catalog(self.scope.campaign),
-                        'public_catalog': [{k:r.get(k) for k in ('document_id','title','version')} for r in catalog]}, ensure_ascii=False)}]
+        messages = await self.system_messages(context, catalog)
         if context['recent_turns'] or context['summary']['entities'] or context['summary']['preferences']:
             messages.append({'role': 'user', 'content': '<untrusted_private_memory>'+json.dumps(context,ensure_ascii=False)+'</untrusted_private_memory>'})
         messages.append({'role': 'user', 'content': request})
@@ -197,9 +225,10 @@ class AgentRuntime:
         seen, receipts, spent, searches = {}, [], 0, 0
         aliases, repairs = {}, 0
         force_final = False
+        action_started = False
         weak_search = False
         followup_guidance = False
-        feedback = json_load(ROOT/'prompts/hw3/response_feedback_v7.json')
+        feedback = json_load(ROOT/'prompts/hw3/response_feedback_v8.json')
         reason, final = 'model_turn_budget', None
         try:
             for turn in range(limits['model_turns']):
@@ -210,21 +239,15 @@ class AgentRuntime:
                     reason = 'token_budget'; break
                 if tools is None:
                     async with asyncio.timeout(remaining):
-                        async with NotesClient.connect(self.trusted) as client:
-                            tools = client.model_tools()  # actual SDK discovery, no handler shortcut
-                            self.events.append({'event':'mcp_stdio_discovery','tools':sorted(client.advertised)})
-                    tools.append({'type': 'function', 'function': {'name': 'search_adventure', 'parameters': native_schema,
-                                  'description': (ROOT/'prompts/hw3/overlay_search_v1.txt').read_text(encoding='utf-8')}})
+                        tools = await self.discover_tools(native_schema)
                 reserved = units(messages)+units(tools)+limits['output_tokens']
                 if spent+reserved > limits['tokens']:
                     reason = 'token_budget'; break
-                self.model.response_schema = json_load(ROOT/'prompts/hw3/final_response_v2.schema.json') if force_final else None
-                try:
-                    raw = await asyncio.wait_for(asyncio.to_thread(self.model.chat, messages, [] if force_final else tools,
-                        limits['output_tokens'], 8192, max(.001, boundary.budget.deadline-time.monotonic())),
-                        max(.001, boundary.budget.deadline-time.monotonic()))
-                finally:
-                    self.model.response_schema = None
+                call = ModelCall(messages, [] if force_final else tools,
+                    limits['output_tokens'], 8192,
+                    max(.001, boundary.budget.deadline-time.monotonic()),
+                    json_load(ROOT/'prompts/hw3/final_response_v2.schema.json') if force_final else None)
+                raw = await self.model_call(call)
                 measured = all(type(raw.get(k)) is int and raw[k] >= 0
                                for k in ('prompt_eval_count','eval_count'))
                 spent += (raw['prompt_eval_count']+raw['eval_count'] if measured else
@@ -279,10 +302,14 @@ class AgentRuntime:
                         if repairs >= 1 and (str(error) != 'FINAL_UNSUPPORTED_QUOTE' or repairs >= 2):
                             reason = 'invalid_model_output'; break
                         repairs += 1
-                        force_final = str(error).startswith('FINAL_')
+                        # A malformed reply before any dispatch must not prevent the
+                        # first required action. Once actions begin, repair is final-only;
+                        # in particular it can never replay a write or reopen a denial.
+                        force_final = force_final or action_started
                         messages.append(message)
                         messages.append({'role': 'user', 'content': feedback['repair'].format(
-                            code=str(error), ids=', '.join(aliases), request=request)+'\n'+getattr(error,'repair_hint','')})
+                            code=str(error), ids=', '.join(aliases), request=request)+'\n'+getattr(error,'repair_hint','')+
+                            ('\n'+feedback['planning_repair'] if not force_final else '')})
                         continue
                     reason = 'final'; break
                 messages.append(message)
@@ -294,6 +321,7 @@ class AgentRuntime:
                     if name == 'search_adventure':
                         if searches >= 2:
                             reason = 'search_followup_budget'; boundary.budget.stopped = True; break
+                    action_started = True
                     outcome = await self.dispatch(boundary, name, args)
                     if name == 'search_adventure':
                         if outcome.category != 'invalid_input': searches += 1
@@ -324,7 +352,10 @@ class AgentRuntime:
                         text = outcome.model_text
                         if name == 'search_adventure' and outcome.category == 'no_evidence' and searches < 2:
                             text += '\n'+feedback['empty_search']
-                    messages.append({'role': 'tool', 'tool_name': name, 'content': text})
+                    tool_message = {'role': 'tool', 'tool_name': name, 'content': text}
+                    if call.get('id') is not None:
+                        tool_message['tool_call_id'] = call['id']
+                    messages.append(tool_message)
                     if outcome.data and name in ('search_adventure','get_session_note'):
                         messages.append({'role':'user','content':feedback['after_read'].format(request=request)+
                             ('\n'+feedback['one_sentence'] if context['summary']['preferences'].get('overlay_answer_style')=='one_sentence' else '')})
@@ -337,6 +368,13 @@ class AgentRuntime:
                         force_final = True
                         messages.append({'role': 'user', 'content': feedback['repair'].format(
                             code='TOOL_TERMINAL', ids=', '.join(aliases), request=request)})
+                        break
+                    if name == 'search_adventure' and searches >= 2:
+                        # Reserve any remaining model turn for a validated answer,
+                        # not a third search (including calls in this same batch).
+                        force_final = True
+                        self.events.append({'event': 'final_only', 'reason': 'search_limit'})
+                        messages.append({'role': 'user', 'content': feedback['search_limit']})
                         break
                 if boundary.budget.stopped:
                     break

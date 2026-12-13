@@ -1,0 +1,12 @@
+[project]
+name = "adventure-assistant-hw4"
+version = "0.1.0"
+description = "Production API kickoff and read-only baseline verification"
+requires-python = ">=3.12,<3.13"
+dependencies = ["fastapi>=0.115,<1", "httpx>=0.28,<1", "mcp==1.26.0", "redis>=5.2,<6", "uvicorn>=0.34,<1"]
+
+[dependency-groups]
+dev = ["fakeredis[lua]>=2.29,<3"]
+
+[tool.uv]
+package = false

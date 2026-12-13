@@ -1,0 +1,30 @@
+{
+  "version": "public-adventure-v1",
+  "seed": 20261213,
+  "warm_rounds": 3,
+  "warm_concurrency": 2,
+  "cold_query_id": "q01",
+  "stress_clients": 20,
+  "questions": [
+    {"id": "q01", "route": "sse",  "question": "Where does Nell work?"},
+    {"id": "q02", "route": "json", "question": "Who is Vesper Thimble?"},
+    {"id": "q03", "route": "sse",  "question": "What does the square in Nell’s ledger mean?"},
+    {"id": "q04", "route": "json", "question": "Where is the Borrowed Echo Booth?"},
+    {"id": "q05", "route": "sse",  "question": "Who is Orris Reed?"},
+    {"id": "q06", "route": "json", "question": "What did Nell take across the river at the second bell?"},
+    {"id": "q07", "route": "sse",  "question": "Що означає кругла позначка в журналі Nell?"},
+    {"id": "q08", "route": "json", "question": "What evidence did the cooper actually see in Murder in Redwater?"},
+    {"id": "q09", "route": "sse",  "question": "Where can the party find the duplicate freight receipt?"},
+    {"id": "q10", "route": "json", "question": "What did the two coppers pay for at the ferry?"},
+    {"id": "q11", "route": "sse",  "question": "Звідки взялися гроші на переправу червоної сумки в Murder in Redwater?"},
+    {"id": "q12", "route": "json", "question": "What does Nell do if the party threatens to read her whole ledger to the quay?"},
+    {"id": "q13", "route": "sse",  "question": "What can the ferry receipt establish without Nell’s testimony?"},
+    {"id": "q14", "route": "json", "question": "Where is the west landing?"},
+    {"id": "q15", "route": "sse",  "question": "Як Веспер виготовляє паперові стаканчики в The Borrowed Echo Booth?"},
+    {"id": "q16", "route": "json", "question": "Чому Орріс Рід шукає потрібну банку на фестивалі?"},
+    {"id": "q17", "route": "sse",  "question": "Which sound is inside the green-thread jar at the Borrowed Echo Booth?"},
+    {"id": "q18", "route": "json", "question": "Why could Orris no longer rely on the labels on the three jars?"},
+    {"id": "q19", "route": "sse",  "question": "Which year does the Borrowed Echo Booth source give for Orris and Letha’s wedding?"},
+    {"id": "q20", "route": "json", "question": "Does the duplicate freight receipt name the sender and the recipient?"}
+  ]
+}

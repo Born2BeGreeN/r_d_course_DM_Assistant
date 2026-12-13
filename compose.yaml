@@ -1,0 +1,64 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    environment:
+      HW4_API_KEYS_JSON: ${HW4_API_KEYS_JSON:-}
+      HW4_OLLAMA_BASE_URL: ${HW4_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      HW4_OLLAMA_MODEL: ${HW4_OLLAMA_MODEL:-qwen3-hw4-instruct:4b}
+      HW4_OLLAMA_CONTEXT: ${HW4_OLLAMA_CONTEXT:-4096}
+      HW4_REDIS_URL: redis://redis:6379/0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${HW4_PORT:-8000}:8000"
+    volumes:
+      - type: bind
+        source: ${HW4_PUBLIC_ASSET_DIR:-./.hw4-public-assets}
+        target: /opt/hw4-public-assets
+        read_only: true
+        bind:
+          create_host_path: false
+      - indexes:/app/data/hw2/indexes
+      - app-state:/app/hw4/runtime
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/hw4/.venv/bin/python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=3).close()"]
+      start_period: 3m
+      interval: 15s
+      timeout: 5s
+      retries: 4
+    networks: [gateway, storage]
+
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "always",
+              "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - redis-data:/data
+    networks: [storage]
+
+networks:
+  gateway: {}
+  storage:
+    internal: true
+
+volumes:
+  app-state: {}
+  indexes: {}
+  redis-data: {}
