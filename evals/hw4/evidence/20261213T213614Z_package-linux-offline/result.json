@@ -1,0 +1,57 @@
+{
+  "origin": "newly_measured_local_Docker_Desktop_Linux",
+  "kind": "offline_unit_and_in_process_ASGI",
+  "status": "PASS",
+  "sha": "ede582f5a1764bc227e3dafbd92ce9d07db7c91e",
+  "tree": "a34d113107c3dccd867a78b2c066502467321ea7",
+  "archive_sha256": "1b55d3d0d96cee01a98c73cc22c0881635c1c55c4f4c963572c986513f2da94e",
+  "source": "git archive --format=tar --output=snapshot-ede582f.tar ede582f5a1764bc227e3dafbd92ce9d07db7c91e",
+  "python": "3.12.12",
+  "uv": "0.13.5",
+  "strace": "6.13",
+  "dependency_image": "sha256:51d8e8166305136dd8bc552cea150deaa251cd0fb56fba3f52a8da52faa71c0c",
+  "dependency_preparation": [
+    "python -m pip install --no-index --find-links=/old-wheels uv==0.13.5",
+    "cd /build; for p in hw2 hw3 hw4; do uv export --locked --project \"$p\" --format requirements-txt --no-emit-project --output-file \"/io/requirements-$p.txt\"; done",
+    "python -m venv /build/hw2/.venv && /build/hw2/.venv/bin/pip install --no-index --find-links /old-wheels --require-hashes -r /io/requirements-hw2.txt && uv sync --locked --offline --project /build/hw2 --python /usr/local/bin/python3.12",
+    "for p in hw3 hw4; do python -m venv /build/$p/.venv; /build/$p/.venv/bin/pip install --no-index --find-links /wheels --require-hashes -r /io/requirements-$p.txt; uv sync --locked --offline --project /build/$p --python /usr/local/bin/python3.12; done"
+  ],
+  "release_checks": "Per-project byte comparison (cmp) of uv.lock and pyproject.toml with the tested clean archive before exposing its prepared .venv.",
+  "local_docker_command": "docker run --rm --network none --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,exec,mode=1777,size=1200m --mount 'type=bind,source=C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw4-production-api\\hw4\\runtime\\package-ci-1d0ac66\\snapshot-ede582f.tar,target=/src.tar,readonly' --entrypoint /usr/local/bin/run-ci-archive hw4-ci-audit:9f51692",
+  "isolated_phase": [
+    "mkdir -p /tmp/checkout && tar -xf /src.tar -C /tmp/checkout && cd /tmp/checkout",
+    "for p in hw2 hw3 hw4; do cmp \"$p/uv.lock\" \"/build/$p/uv.lock\" && cmp \"$p/pyproject.toml\" \"/build/$p/pyproject.toml\" && ln -s \"/build/$p/.venv\" \"$p/.venv\"; done",
+    "HOME=/tmp OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 bash scripts/hw4-ci-offline.sh --isolated"
+  ],
+  "audit": "strace -f -qq -s 0 -e trace=connect,sendto,sendmsg,sendmmsg of hw4/.venv/bin/python -m evals.hw4.ci_offline, with AF_INET/AF_INET6 destination tripwire. Network namespace contained only loopback.",
+  "tests": 159,
+  "skips": 0,
+  "interpreter_ip_dns_attempts": 0,
+  "descendant_ip_attempt_detected": false,
+  "unittest_duration_s": 76.895,
+  "exit_code": 0,
+  "terminal_lines": [
+    "Ran 159 tests in 76.895s",
+    "OK",
+    "HW4 discovery: 159 tests; 0 skipped; 0 attempted IP/DNS operations in the test interpreter."
+  ],
+  "negative_control": {
+    "scope": "Separate scratch archive copy in its own --network none container. The release scripts/hw4-ci-offline.sh is unchanged. A synthetic test module launches a Python child and handles the child's refused TCP loopback operation.",
+    "command": "docker run --rm --network none --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,exec,mode=1777,size=1200m --mount 'type=bind,source=C:\\PROJECTS\\r_d_course_DM_assistant\\.worktrees\\hw4-production-api\\hw4\\runtime\\package-ci-1d0ac66\\snapshot-ede582f.tar,target=/src.tar,readonly' --entrypoint /usr/local/bin/run-ci-archive hw4-ci-audit:9f51692 guard-control",
+    "child": "import socket; assert socket.socket().connect_ex(('127.0.0.1', 9))",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "terminal_lines": [
+      "Synthetic child ran to completion after handling its loopback connection error.",
+      "HW4 offline suite attempted an IP connection or datagram."
+    ]
+  },
+  "clean_linux_host_replay": [
+    "git checkout --detach ede582f5a1764bc227e3dafbd92ce9d07db7c91e  # in a disposable clone",
+    "python3.12 -m pip install uv==0.13.5",
+    "for p in hw2 hw3 hw4; do uv sync --project \"$p\" --locked --python 3.12.12; done",
+    "sudo apt-get install -y strace",
+    "bash scripts/hw4-ci-offline.sh"
+  ],
+  "hosted_actions_run": "unrun"
+}
