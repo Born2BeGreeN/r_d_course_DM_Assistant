@@ -1,0 +1,284 @@
+{
+  "kind": "RECORDING_REAL_LOCAL_SSE",
+  "recorded_utc": "2026-12-13T22:00:19.118536+00:00",
+  "compose_checkout_sha": "7ba300f463489b4d267001b46d7e86256ad03425",
+  "running_image_id": "sha256:1f32c75f470408aa7a581074215c93e653b4b0014fac2094aefbdf87d81986b6",
+  "model": "qwen3-hw4-instruct:4b",
+  "trace_id": "94257ae746f54f95926c37a0178c2856",
+  "public_question": "In the adventure sources, where does Nell work?",
+  "public_result": {
+    "answer": "Nell works as a ferry tally clerk at the west landing in Redwater.",
+    "status": "answer",
+    "sources": [
+      {
+        "document_id": "dm_redwater_nell_vey",
+        "version": "1.0",
+        "pages": [],
+        "anchor": "meeting-nell",
+        "section": "Meeting Nell at the west landing"
+      },
+      {
+        "document_id": "dm_redwater_nell_vey",
+        "version": "1.0",
+        "pages": [],
+        "anchor": "second-bell-crossing",
+        "section": "The second-bell crossing"
+      },
+      {
+        "document_id": "dm_redwater_nell_vey",
+        "version": "1.0",
+        "pages": [],
+        "anchor": "duplicate-receipt",
+        "section": "The duplicate behind the blue tide board"
+      }
+    ]
+  },
+  "client_timeline": [
+    {
+      "event": "progress",
+      "stage": "accepted",
+      "client_ms": 24.331
+    },
+    {
+      "event": "progress",
+      "stage": "model_started",
+      "client_ms": 29.545
+    },
+    {
+      "event": "progress",
+      "stage": "model_finished",
+      "client_ms": 9003.712
+    },
+    {
+      "event": "progress",
+      "stage": "model_started",
+      "client_ms": 14229.673
+    },
+    {
+      "event": "progress",
+      "stage": "model_finished",
+      "client_ms": 16714.837
+    },
+    {
+      "event": "progress",
+      "stage": "model_started",
+      "client_ms": 16970.049
+    },
+    {
+      "event": "progress",
+      "stage": "first_model_content_token",
+      "client_ms": 19254.55
+    },
+    {
+      "event": "progress",
+      "stage": "model_finished",
+      "client_ms": 21286.721
+    },
+    {
+      "event": "result",
+      "client_ms": 21294.111
+    }
+  ],
+  "client_e2e_ms": 21300.783,
+  "client_first_visible_answer_ms": 21294.111,
+  "server_spans": [
+    {
+      "stage": "first_event",
+      "outcome": "ok",
+      "duration_ms": 2.981
+    },
+    {
+      "stage": "input_guardrail",
+      "outcome": "ok",
+      "duration_ms": 0.038
+    },
+    {
+      "stage": "cache",
+      "outcome": "cache_bypass",
+      "duration_ms": 0.051
+    },
+    {
+      "stage": "model",
+      "outcome": "ok",
+      "duration_ms": 8974.336,
+      "provider": "ollama",
+      "provider_status": 200,
+      "input_tokens": 2817,
+      "output_tokens": 42,
+      "is_retry": false,
+      "provider_first_content_ms": null
+    },
+    {
+      "stage": "budget",
+      "outcome": "settled",
+      "duration_ms": 2.884,
+      "reserved_tokens": 5632,
+      "charged_tokens": 2859
+    },
+    {
+      "stage": "search_queue",
+      "outcome": "ok",
+      "duration_ms": 0.13
+    },
+    {
+      "stage": "query_embedding",
+      "outcome": "ok",
+      "duration_ms": 4.225,
+      "items": null,
+      "onnx_calls": null,
+      "input_tokens": null
+    },
+    {
+      "stage": "retrieval",
+      "outcome": "ok",
+      "duration_ms": 13.417
+    },
+    {
+      "stage": "rerank",
+      "outcome": "ok",
+      "duration_ms": 1526.593,
+      "items": null,
+      "onnx_calls": null,
+      "input_tokens": null
+    },
+    {
+      "stage": "input_guardrail",
+      "outcome": "ok",
+      "duration_ms": 0.003
+    },
+    {
+      "stage": "input_guardrail",
+      "outcome": "ok",
+      "duration_ms": 1.777
+    },
+    {
+      "stage": "search",
+      "outcome": "ok",
+      "duration_ms": 5213.403
+    },
+    {
+      "stage": "tool",
+      "outcome": "ok",
+      "duration_ms": 5214.089,
+      "tool": "search_adventure"
+    },
+    {
+      "stage": "model",
+      "outcome": "ok",
+      "duration_ms": 2485.578,
+      "provider": "ollama",
+      "provider_status": 200,
+      "input_tokens": 2898,
+      "output_tokens": 42,
+      "is_retry": false,
+      "provider_first_content_ms": null
+    },
+    {
+      "stage": "budget",
+      "outcome": "settled",
+      "duration_ms": 4.47,
+      "reserved_tokens": 5632,
+      "charged_tokens": 2940
+    },
+    {
+      "stage": "search_queue",
+      "outcome": "ok",
+      "duration_ms": 0.115
+    },
+    {
+      "stage": "query_embedding",
+      "outcome": "ok",
+      "duration_ms": 5.652,
+      "items": null,
+      "onnx_calls": null,
+      "input_tokens": null
+    },
+    {
+      "stage": "retrieval",
+      "outcome": "ok",
+      "duration_ms": 19.896
+    },
+    {
+      "stage": "rerank",
+      "outcome": "ok",
+      "duration_ms": 205.518,
+      "items": null,
+      "onnx_calls": null,
+      "input_tokens": null
+    },
+    {
+      "stage": "input_guardrail",
+      "outcome": "ok",
+      "duration_ms": 0.003
+    },
+    {
+      "stage": "input_guardrail",
+      "outcome": "ok",
+      "duration_ms": 1.795
+    },
+    {
+      "stage": "search",
+      "outcome": "ok",
+      "duration_ms": 236.718
+    },
+    {
+      "stage": "tool",
+      "outcome": "ok",
+      "duration_ms": 237.322,
+      "tool": "search_adventure"
+    },
+    {
+      "stage": "first_model_content_token",
+      "outcome": "ok",
+      "duration_ms": 19233.271
+    },
+    {
+      "stage": "model",
+      "outcome": "ok",
+      "duration_ms": 4317.379,
+      "provider": "ollama",
+      "provider_status": 200,
+      "input_tokens": 3414,
+      "output_tokens": 36,
+      "is_retry": false,
+      "provider_first_content_ms": 2284.978
+    },
+    {
+      "stage": "budget",
+      "outcome": "settled",
+      "duration_ms": 4.928,
+      "reserved_tokens": 5632,
+      "charged_tokens": 3450
+    },
+    {
+      "stage": "tool_attempt",
+      "outcome": "ok",
+      "duration_ms": null,
+      "tool": "search_adventure",
+      "is_retry": false
+    },
+    {
+      "stage": "tool_attempt",
+      "outcome": "ok",
+      "duration_ms": null,
+      "tool": "search_adventure",
+      "is_retry": false
+    },
+    {
+      "stage": "output_guardrail",
+      "outcome": "validated",
+      "duration_ms": 0.536
+    },
+    {
+      "stage": "first_answer_text",
+      "outcome": "ok",
+      "duration_ms": 21273.57
+    },
+    {
+      "stage": "gateway",
+      "outcome": "answer",
+      "duration_ms": 21273.867,
+      "http_status": 200
+    }
+  ]
+}

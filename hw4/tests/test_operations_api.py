@@ -69,6 +69,9 @@ class OperationsApiTests(unittest.IsolatedAsyncioTestCase):
     async def test_outage_delivery_stream_and_accepted_job(self):
         self.assertEqual(401, (await self.client.get('/metrics', headers={'X-API-Key': ''})).status_code)
         self.assertEqual(403, (await self.client.get('/metrics')).status_code)
+        invalid = await self.client.post('/v1/ask', json={
+            'mode': 'public_lookup', 'question': 'First scene briefing', 'fault': 'timeout'})
+        self.assertEqual((422, 'invalid_request'), (invalid.status_code, invalid.json()['error']))
         blocked = await self.ask(CASES['irrelevant_action'])
         self.assertEqual(403, blocked.status_code)
         self.assertEqual(0, self.requests)
@@ -115,6 +118,7 @@ class OperationsApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(await self.redis.client.keys('*:public:*'))
         self.fault = None
         self.offset += 61
+        self.client.headers['X-Demo-Fault'] = '503'
         control = await self.ask('Prepare a public scene briefing', '/v1/ask/stream')
         self.assertIn('event: result', control.text)
         self.assertIn('"status":"answer"', control.text)
@@ -143,6 +147,15 @@ class OperationsApiTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn(private, export)
         self.evidence = {'source': 'offline_asgi_native_transport_control', 'trace': control_trace,
                          'alert_deliveries': events, 'metrics': stats,
+                         'wire': {'json': failed.json(), 'retry_after_seconds': int(failed.headers['Retry-After']),
+                                  'stream_headers_status': streamed.status_code,
+                                  'stream_terminal': next(json.loads(frame.split('data: ', 1)[1])
+                                                          for frame in streamed.text.split('\n\n')
+                                                          if frame.startswith('event: error\n')),
+                                  'accepted_job_terminal': {'status': poll.json()['status'],
+                                                            'reason': poll.json()['reason'], 'trace_id': job['trace_id']},
+                                  'request_fault_field_status': invalid.status_code,
+                                  'healthy_with_fault_header': control.status_code},
                          'failed_job_trace': self.obs.trace(job['trace_id']),
                          'failed_stream_trace': self.obs.trace(streamed.headers['X-Trace-ID'])}
 
