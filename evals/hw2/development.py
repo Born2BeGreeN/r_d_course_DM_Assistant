@@ -11,7 +11,7 @@ from hw2.answer import STRATEGY,MODEL,MODEL_DIGEST
 from hw2.answer_runtime import RuntimeQuestion
 from evals.hw2.calibration import read,write,CAL
 from evals.hw2.scorers import score
-from src.ollama import OllamaConfig,OllamaProvider
+from hw2.model_profile import provider as active_provider, check_runtime
 
 
 def evidence_coverage(rows,reference):
@@ -40,11 +40,11 @@ def main():
         registry_sha256=digest(CAL/'registry.json'),strategy_sha256=digest(STRATEGY),index_id=identity,
         code_sha256=digest(Path(module.__file__)),runner_sha256=digest(Path(__file__)),
         evidence_cap=getattr(module,'EVIDENCE_CAP',2000),model=MODEL,model_digest=MODEL_DIGEST)
-    build();search=Search();provider=OllamaProvider(OllamaConfig(model=MODEL,context_size=8192,timeout_s=180))
+    build();search=Search();provider=active_provider(768)
     start=perf_counter()
     try:
         runtime=provider.runtime();report['runtime']=runtime
-        if not runtime.get('ready') or runtime['model']['digest']!=MODEL_DIGEST:raise ValueError('Local model unavailable/changed')
+        check_runtime(runtime)
         for case in inputs:
             request=RuntimeQuestion.from_dict(dict(question=case['question'],scope=case['scope']))
             tick=perf_counter()

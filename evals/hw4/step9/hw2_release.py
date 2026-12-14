@@ -13,16 +13,17 @@ import time
 from urllib.request import Request, urlopen
 
 from evals.hw4.step9.hw2_gate import ROOT
+from evals.hw2.ollama_profile import PROFILE
 
-URL = 'https://github.com/ollama/ollama/releases/download/v0.40.13/ollama-linux-amd64.tar.zst'
-SIZE = 1_525_346_571
-SHA = 'c9490e0f520be21271d969e6703f012268b1d39f8b70dd58854e5bfef7a75bb6'
+URL = f"https://github.com/ollama/ollama/releases/download/v{PROFILE['ollama_version']}/ollama-linux-amd64.tar.zst"
+SIZE = 1_678_084_821
+SHA = 'cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b'
 BLOCK = 4 * 1024**2
 N = (SIZE+BLOCK-1)//BLOCK
 
 
 def main():
-    target = ROOT/'hw4/runtime/hw2-official-linux-0.40.13'
+    target = ROOT/('hw4/runtime/hw2-official-linux-'+PROFILE['ollama_version'])
     parts = target/'parts'
     parts.mkdir(parents=True,exist_ok=True)
     def obtain(i):

@@ -1,11 +1,7 @@
 ﻿"""Score a completed blind human calibration round; refuse premature machine reveal."""
 import argparse
 from datetime import date
-import json
-from pathlib import Path
-from evals.hw2.calibration import CAL,read,write
-from evals.hw2.scorers import score,aggregate
-from evals.hw2.judge.evaluator import evaluate
+from evals.hw2.calibration import CAL,read
 from hw2.retrieval import ROOT,digest
 
 
@@ -29,21 +25,11 @@ def ready(directory):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check-ready',action='store_true');args=parser.parse_args()
     directory=ROOT/read(CAL/'registry.json')['active_run']
-    manifest,human=ready(directory)
-    if args.check_ready: print('Human review complete; scoring can run.');return
-    output=directory/'machine_scores_v1.json'
-    if output.exists(): raise FileExistsError('Preserve previous scores; use a new scoring revision')
-    refs={r['case_id']:r for r in read(directory/'references.json')};reports=[]
-    for m in manifest:
-        r=read(ROOT/m['answer_log']);ref=refs[m['case_id']]
-        if r['question']!=ref['question'] or r['filters']!=ref['scope']:
-            raise ValueError('Reference/runtime question or scope mismatch')
-        deterministic=score(r,ref)
-        judged=evaluate(r,ref)
-        reports.append(dict(case_id=m['case_id'],answer_sha256=m['answer_log_sha256'],deterministic=deterministic,judge=judged,human=human[m['case_id']]['overall']))
-    report=dict(items=reports,summary=aggregate(reports),human_reviews_sha256=digest(CAL/'human_reviews.json'),
-                references_sha256=digest(directory/'references.json'),scorers_sha256=digest(ROOT/'evals/hw2/scorers.py'))
-    write(output,report)
-    print(json.dumps(report['summary'],ensure_ascii=False,indent=2))
+    if args.check_ready:
+        ready(directory)
+        print('Human review complete; scoring can run.')
+        return 0
+    from evals.hw2.calibrate_v4 import main as calibrate
+    return calibrate()
 
-if __name__=='__main__': main()
+if __name__=='__main__': raise SystemExit(main())

@@ -5,6 +5,7 @@ from pathlib import Path
 import time
 import uuid
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.contracts import ROOT, failure
 from hw3.model import OllamaAdapter
 from hw3.overlay_agent import OverlayAgent
@@ -21,7 +22,7 @@ class SyntheticOnly:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--model', default='qwen3:4b')
+    parser.add_argument('--model', default=DEFAULT_LOCAL_MODEL)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--output-tokens', type=int, default=3072)
     parser.add_argument('--prompt-version', choices=['v2','v3'], default='v2')

@@ -19,7 +19,7 @@ def sample():
 
 
 def provider(outputs):
-    p=Mock();p.runtime.return_value=dict(ready=True,model=dict(digest=MODEL_DIGEST))
+    p=Mock();p.config.model=MODEL;p.runtime.return_value=dict(ready=True,model=dict(digest=MODEL_DIGEST))
     def generate(**kwargs):
         value=outputs.pop(0)
         if isinstance(value,Exception): raise value

@@ -1,4 +1,4 @@
-"""Run the frozen HW2 gate in its calibrated, isolated loopback environment.
+"""Run the current calibrated HW2 protocol in an isolated loopback environment.
 
 From the HW4 worktree root, use the same fresh NAME in all five commands:
 python -m evals.hw4.step9.hw2_gate stage NAME --model-cache PATH_TO_OLLAMA_MODELS
@@ -16,12 +16,13 @@ import re
 import shutil
 import subprocess
 import sys
+from evals.hw2.ollama_profile import PROFILE, manifest_path
 
 ROOT = Path(__file__).resolve().parents[3]
 EVIDENCE = ROOT / 'evals/hw4/step9'
-IMAGE = 'ollama/ollama@sha256:b2f0122c476bc9fe7ce679d8bb4bd555351e25e2554eefb156f61cb0a89cf429'
+IMAGE = PROFILE['ollama_image']
 PYTHON = 'python:3.12.12-slim'
-MODEL_DIGEST = '357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b'
+MODEL_DIGEST = PROFILE['model_digest']
 GATE = ['uv', 'run', '--project', 'hw2', '--locked', 'python', '-m', 'evals.hw2.e2e']
 
 
@@ -43,23 +44,39 @@ def copy_new(src, dst):
 
 
 def stage(repo, models):
-    paths = ['hw2','evals/hw2','evals/__init__.py','prompts/hw2','src','results/hw2',
+    paths = ['hw2','evals/hw2','evals/__init__.py','prompts/hw2',PROFILE['modelfile'],'src','results/hw2',
              'data/hw2','.github/workflows/hw2-evals.yml','scripts/hw2-ci.sh','scripts/hw2-collect.py']
     tracked = subprocess.check_output(['git','ls-files','-z','--',*paths], cwd=ROOT).split(b'\0')
     inputs = {Path(p.decode('utf8')) for p in tracked if p}
+    # Include the actual versioned protocol inputs even for a local, uncommitted migration.
+    protocol = Path('evals/hw2/policies/run_protocol_v5.json')
+    binding = json.loads((ROOT/protocol).read_bytes())
+    inputs.update(Path(p) for p in binding['files'])
+    if not binding.get('calibration_report'):
+        raise ValueError('HW2 v5 requires a verified calibration report before staging the evaluated snapshot')
+    inputs.update((protocol, Path('evals/hw2/answers')/binding['answer_freeze'], Path(binding['calibration_report']),
+                   Path('evals/hw2/ollama_profile.py')))
     for name in ('downloads','models','tokenizer'):
         inputs.update(p.relative_to(ROOT) for p in (ROOT/'data/hw2'/name).rglob('*') if p.is_file())
     for rel in sorted(inputs):
         copy_new(ROOT/rel, repo/rel)
-    manifest = Path('manifests/registry.ollama.ai/library/qwen2.5/3b')
-    row = json.loads((models/manifest).read_bytes())
     cache = repo/'.cache/hw2-ollama'
-    copy_new(models/manifest, cache/manifest)
-    for layer in [row['config'], *row['layers']]:
-        digest = layer['digest']
-        if not re.fullmatch('sha256:[a-f0-9]{64}', digest):
-            raise ValueError('invalid model blob digest')
-        rel = Path('blobs')/digest.replace(':','-')
+    blobs = set()
+    for model, expected in ((PROFILE['base_model'], PROFILE['base_digest']), (PROFILE['model'], MODEL_DIGEST)):
+        source = manifest_path(models, model)
+        if checksum(source) != expected:
+            # A legacy wrapper records the upstream manifest as a separate content-addressed blob.
+            source = models/'blobs'/('sha256-'+expected)
+        if checksum(source) != expected:
+            raise ValueError('missing calibrated manifest: '+model)
+        name, tag = model.split(':')
+        copy_new(source, cache/'manifests-v2/ollama.com/library'/name/tag)
+        row = json.loads(source.read_bytes())
+        for layer in [row['config'], *row['layers']]:
+            if not re.fullmatch('sha256:[a-f0-9]{64}', layer['digest']):
+                raise ValueError('invalid model blob digest')
+            blobs.add(Path('blobs')/layer['digest'].replace(':','-'))
+    for rel in sorted(blobs):
         copy_new(models/rel, cache/rel)
     # The official prepare/profile validate the freeze, corpus, canonical manifest and actual blobs.
 
@@ -78,18 +95,9 @@ def run_command(directory, label, command, *, check=True):
 
 def provider_profile(directory, repo, runner, service, release=None):
     cache = repo/'.cache/hw2-ollama'
-    # Both Ollama versions use this v2 path for the upstream model ID. Preserve
-    # the legacy wrapper for ci.verify_ollama_cache's independent layer validation.
-    upstream = cache/'blobs'/('sha256-'+MODEL_DIGEST)
-    if not upstream.is_file():
-        upstream = cache/'manifests/registry.ollama.ai/library/qwen2.5/3b'
-    if checksum(upstream) != MODEL_DIGEST:
-        raise ValueError('missing canonical Qwen manifest bytes')
-    v2 = cache/'manifests-v2/ollama.com/library/qwen2.5/3b'
-    if not v2.exists():
-        copy_new(upstream,v2)
-    if checksum(v2) != MODEL_DIGEST:
-        raise ValueError('unexpected model copy v2 manifest')
+    for model, expected in ((PROFILE['base_model'], PROFILE['base_digest']), (PROFILE['model'], MODEL_DIGEST)):
+        if checksum(manifest_path(cache, model)) != expected:
+            raise ValueError('unexpected staged model manifest: '+model)
     extra = []
     image = [IMAGE]
     if release:
@@ -134,10 +142,15 @@ def main():
         stage(repo, args.model_cache)
         save(base/'stage.json', {'git_sha':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                                 'lock_sha256':checksum(repo/'hw2/uv.lock'), 'model_digest_expected':MODEL_DIGEST,
+                                'base_digest_expected':PROFILE['base_digest'],
                                 'calibrated_image':IMAGE, 'python_image':PYTHON})
         return 0
     if not (base/'stage.json').is_file():
         parser.error('complete staging first')
+    staged = json.loads((base/'stage.json').read_bytes())
+    if args.phase != 'stop' and (staged.get('model_digest_expected') != MODEL_DIGEST
+            or staged.get('base_digest_expected') != PROFILE['base_digest'] or staged.get('calibrated_image') != IMAGE):
+        parser.error('this staged run belongs to a different profile; choose a fresh invocation ID for v5')
     directory = base/(args.phase+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
     directory.mkdir()
     entry = ['docker','exec',runner]
@@ -155,7 +168,7 @@ def main():
         completed = list(base.glob('prepare-*/prepare.json'))
         if not any(json.loads(path.read_bytes())['exit_code']==0 for path in completed):
             parser.error('finish the Linux dependency and corpus setup before selecting the provider')
-        release = ROOT/'hw4/runtime/hw2-official-linux-0.40.13' if args.phase=='prepare-release' else None
+        release = ROOT/('hw4/runtime/hw2-official-linux-'+PROFILE['ollama_version']) if args.phase=='prepare-release' else None
         provider_profile(directory,repo,runner,service,release)
         return 0
     if args.phase == 'prepare':
@@ -171,7 +184,7 @@ def main():
         return run_command(directory,'stop',['docker','stop',service,runner])
     if not list(base.glob('prepare-*/profile-evidence.json')):
         parser.error('full suite requires successful prepare/profile')
-    folder = repo/'results/hw2/e2e_v4'
+    folder = repo/'results/hw2/e2e_v5'
     prior = set(folder.glob('*/report.json'))
     code = run_command(directory,'gate',['docker','exec',runner,*GATE],check=False)
     fresh = set(folder.glob('*/report.json')) - prior

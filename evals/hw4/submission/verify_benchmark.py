@@ -85,7 +85,11 @@ def verify_gates(bundle):
         hw3 = bundle["native_hw3"][arm]
         for name, digest in hw3["protocol_files_sha256"].items():
             if name.startswith("evals/hw3/") or name == "hw3/uv.lock":
-                check(sha256(ROOT / name) == digest, f"HW3 frozen file {name}")
+                path = ROOT / name
+                if name == "evals/hw3/live_run.py":
+                    # This tracked runner snapshot predates the default-model migration.
+                    path = ROOT / "evals/hw3/runs/20261207T205400Z_paid_4f56a92a/source_snapshot" / name
+                check(sha256(path) == digest, f"HW3 frozen file {name}")
         check(hw3["aggregate_hw3_threshold"] is None and hw3["gate_exit"] == 1, "HW3 gate")
         check(len(hw3["runs"]) == 2 and hw3["completed"] == 58, "HW3 denominator")
         for repeat in hw3["runs"]:

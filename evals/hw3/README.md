@@ -125,13 +125,13 @@ uv run --project hw2 --locked python -m evals.hw2.ci prepare
 Перший real-run лише для Нелл, без notebook fixture:
 
 ```powershell
-uv run --project hw3 --locked python -m evals.hw3.evaluate run --model qwen3:4b --task guide-02 --output docs/hw3/evidence/evaluator_real_nell.json
+uv run --project hw3 --locked python -m evals.hw3.evaluate run --model qwen3-hw4-instruct:4b --task guide-02 --output docs/hw3/evidence/evaluator_real_nell.json
 ```
 
 Повний **draft** real-run до review вигаданих notebooks:
 
 ```powershell
-uv run --project hw3 --locked python -m evals.hw3.evaluate run --model qwen3:4b --allow-unreviewed-fixtures --output docs/hw3/evidence/evaluator_real_draft.json
+uv run --project hw3 --locked python -m evals.hw3.evaluate run --model qwen3-hw4-instruct:4b --allow-unreviewed-fixtures --output docs/hw3/evidence/evaluator_real_draft.json
 ```
 
 Після review notebooks приберіть `--allow-unreviewed-fixtures`. Окремий fault run:

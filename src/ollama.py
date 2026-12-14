@@ -18,15 +18,23 @@ import httpx
 from src.providers import ModelResponse, ProviderError, Sampling, TokenUsage
 
 
+DEFAULT_LOCAL_MODEL = "qwen3-hw4-instruct:4b"
+
+
 @dataclass(frozen=True)
 class OllamaConfig:
-    model: str = "qwen2.5:3b"
+    model: str = DEFAULT_LOCAL_MODEL
     base_url: str = "http://localhost:11434"
     context_size: int = 8192
     timeout_s: float = 120.0
     sampling: Sampling = field(default_factory=lambda: Sampling(.2, .9, 2048))
+    think: bool | None = None
 
     def __post_init__(self):
+        if self.think is None and self.model == DEFAULT_LOCAL_MODEL:
+            object.__setattr__(self, "think", False)
+        if self.think is not None and type(self.think) is not bool:
+            raise ValueError("think must be a boolean when supplied")
         url = urlsplit(self.base_url)
         try:
             local = url.hostname == "localhost" or ipaddress.ip_address(url.hostname or "").is_loopback
@@ -48,7 +56,7 @@ class OllamaConfig:
     def from_env(cls, env_path: Path | None = Path(".env")) -> OllamaConfig:
         if env_path is not None:
             load_dotenv(env_path, override=False)
-        return cls(model=os.getenv("LOCAL_MODEL", "").strip() or "qwen2.5:3b",
+        return cls(model=os.getenv("LOCAL_MODEL", "").strip() or DEFAULT_LOCAL_MODEL,
                    base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/"),
                    context_size=int(os.getenv("OLLAMA_CONTEXT_SIZE", "8192")),
                    timeout_s=float(os.getenv("LOCAL_TIMEOUT_S", "120")),
@@ -129,6 +137,8 @@ class OllamaProvider:
                     "temperature": sampling.temperature, "top_p": sampling.top_p,
                     "max_output_tokens": sampling.max_output_tokens, "timeout_s": timeout_s,
                     "context_detection": "Best effort: explicit flags/errors and reported token/context limits only; silent server-side input truncation cannot be ruled out without tokenizer/server telemetry."}
+        if self.config.think is not None:
+            metadata["think"] = self.config.think
         raw = None
         content = ""
         usage = TokenUsage()
@@ -147,6 +157,7 @@ class OllamaProvider:
             metadata["http_attempts"] = 1
             response = self._client.post(self.config.base_url.rstrip("/") + "/api/chat", timeout=float(timeout_s), follow_redirects=False,
                 json={"model": self.config.model, "stream": False, "format": schema,
+                      **({"think": self.config.think} if self.config.think is not None else {}),
                       "messages": [{"role": "system", "content": prompt}, {"role": "user", "content": text}],
                       "options": {"temperature": sampling.temperature, "top_p": sampling.top_p,
                                   "num_ctx": self.config.context_size, "num_predict": sampling.max_output_tokens}})

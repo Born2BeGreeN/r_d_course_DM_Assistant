@@ -7,14 +7,12 @@ from pathlib import Path
 from typing import Literal
 import uuid
 from pydantic import BaseModel, ConfigDict, Field
-from src.ollama import OllamaConfig, OllamaProvider
 from src.providers import Sampling, ProviderError
+from hw2.model_profile import MODEL, MODEL_DIGEST, check_runtime, provider as active_provider
 from hw2.retrieval import ROOT, DATA, Search, build, digest, encoded, scope, fingerprint
 
 REFUSAL = "Надані документи не встановлюють відповіді на це запитання."
 WINDOW, EVIDENCE_CAP, OUTPUT, FRAMING = 8192, 2000, 768, 512
-MODEL = "qwen2.5:3b"
-MODEL_DIGEST = "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
 STRATEGY = ROOT / "results/hw2/corpus_v2_20261129/selected_strategy.json"
 
 class Strict(BaseModel):
@@ -172,13 +170,10 @@ def run(question, filters):
             raise ValueError("Chosen retrieval corpus changed")
     build()
     search = Search()
-    provider = OllamaProvider(OllamaConfig(model=MODEL, context_size=WINDOW, timeout_s=180, sampling=Sampling(0, .9, OUTPUT)))
+    provider = active_provider(OUTPUT)
     try:
         runtime = provider.runtime()
-        if not runtime.get("ready"):
-            raise RuntimeError(f"Local Ollama prerequisite missing: {runtime.get('blocker')}")
-        if runtime["model"].get("digest") != MODEL_DIGEST:
-            raise ValueError("Local qwen model digest differs from tested pilot; review the new artifact explicitly")
+        check_runtime(runtime)
         retrieval = search.query(question, filters, mode=strategy["mode"], top_k=strategy["top_k"], candidates=strategy["branch_candidates"])
         from hw2.answer_v8 import answer as current_answer
         result = current_answer(question, retrieval["results"], filters, provider)

@@ -9,6 +9,7 @@ import secrets
 import subprocess
 import tempfile
 import uuid
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.contracts import ROOT
 from hw3.runtime_agent import AgentRuntime
 from hw3.notes_client import TrustedSession
@@ -67,7 +68,7 @@ async def run(args):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--provider',required=True,choices=('ollama','openai'))
-    parser.add_argument('--model',default='qwen2.5:3b')
+    parser.add_argument('--model',default=DEFAULT_LOCAL_MODEL)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--question',help='Explicit user question; no routing or pre-run retrieval')
     args=parser.parse_args()

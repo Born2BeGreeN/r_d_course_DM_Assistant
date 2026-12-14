@@ -4,7 +4,7 @@
   "prompts": {"v1": "prompts/v1.txt", "v2": "prompts/v2.txt"},
   "repair_prompt": "prompts/repair_v1.txt",
   "sampling": {"A": {"temperature": 0.2, "top_p": 0.9}, "B": {"temperature": 0.8, "top_p": 0.9}},
-  "models": {"openai": "gpt-4o-mini", "ollama": "qwen2.5:3b"},
+  "models": {"openai": "gpt-4o-mini", "ollama": "qwen3-hw4-instruct:4b"},
   "operations": {
     "provider_timeout_s": 60, "local_timeout_s": 180,
     "provider_request_deadline_s": 150, "local_request_deadline_s": 390,

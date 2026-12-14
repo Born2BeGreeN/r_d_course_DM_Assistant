@@ -1,4 +1,4 @@
-# HW2 CI · підготовлено до review, 30.11.2026
+# HW2 CI · протокол v5
 
 Workflow `.github/workflows/hw2-evals.yml` запускається на кожний push і pull_request, включно з fork PR. Repository permissions — тільки contents:read; checkout не зберігає credentials. Немає pull_request_target, paid secrets, deployment або публікації повідомлень.
 
@@ -9,12 +9,12 @@ Workflow `.github/workflows/hw2-evals.yml` запускається на кож�
 1. Завантажує відсутні approved publisher PDFs із sources.jsonl, звіряє SHA-256 усіх approved inputs, перевіряє course gate, normalized hashes та round-trip усіх frozen chunks. HTML/Markdown з дозволом власника мають бути в checkout; відсутність не маскується шаблоном.
 2. Перевіряє 20 справжніх held-out approvals, 14 calibration reviews, freeze/protocol/model/prompt/code hashes. Автоматичного reapproval/re-freeze немає. Зміна bound коду потребує явної нової версії протоколу, а не відключення перевірки в CI.
 3. Завантажує E5/CrossEncoder і tokenizer за зафіксованими revisions та SHA-256, будує CPU Qdrant/BM25. Індекси й відповіді не кешуються; кешовані weights перевіряються заново.
-4. Запускає CPU Ollama **0.40.13** з immutable image `ollama/ollama@sha256:b2f0122c476bc9fe7ce679d8bb4bd555351e25e2554eefb156f61cb0a89cf429`. Лише host-loopback `127.0.0.1:11434`; bind `0.0.0.0` всередині Docker потрібен для port mapping. Cloud вимкнений, GPU не передається.
-5. Pull `qwen2.5:3b`; перевіряє runtime version, model digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`, manifest і всі cache blobs. Невідповідність тегу очікуваним bytes — failure, без вибору іншої моделі. Зіставляє answer/judge constants і runtime із calibration trace; перевіряє calibrated prompt/code через protocol binding.
+4. Запускає CPU Ollama **0.40.21** з образу `ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd`. Порт сервісу доступний на `127.0.0.1:11434` хоста. [Офіційний тег](https://hub.docker.com/r/ollama/ollama/tags?name=0.40.21)
+5. Завантажує `qwen3:4b-instruct-2507-q4_K_M` й створює `qwen3-hw4-instruct:4b` із версійованого Modelfile. Для базової моделі й псевдоніма перевіряє назви, SHA-256 маніфестів, розміри та контрольні суми всіх шарів. Генератор і суддя використовують той самий псевдонім з `think=false`. [Зафіксовані SHA-256](../evals/hw2/ollama_profile.py) · [Протокол і калібрування](../evals/hw2/policies/run_protocol_v5.json)
 6. Реально виконує 36 пошукових запитів: 12 reviewed development questions × dense_only/hybrid/hybrid_rerank, однакові k=5, pool=20, filters і tie rule. Перевіряє старі ручні labels проти **чинного** корпусу, не використовує старий checkpoint як результат. Для обраного hybrid_rerank вимагає macro Recall@5 ≥ 0.9 з чинного thresholds_v1.
-7. Запускає **`python -m evals.hw2.e2e`**, який генерує 20 нових відповідей, пакує точні contexts, виконує deterministic scoring та справжній binary_v2/atomic_v1/faithfulness_v1 judge, застосовує незмінні thresholds_v1. Старі відповіді використовуються тільки для перевірки автентичності людської calibration, ніколи як held-out outputs. Немає pytest-only gate, mocks або cache-hit skip.
+7. Запускає **`python -m evals.hw2.e2e`**, який генерує 20 нових відповідей і застосовує детерміновані оцінки, калібрований `binary_v4` та перевірку підтвердження тверджень джерелами. Для рішення про якість діють початкові `thresholds_v1`. Калібрування порівнюється з 14 початковими людськими оцінками.
 
-Якщо retrieval quality не досягнута, E2E все одно виконується, а спільний gate залишається nonzero. Відсутні corpus/labels/model/profile зупиняють inference видимою помилкою передумов. E2E повертає 1 за низьку якість, 2 за неповноту/помилки; CI wrapper повертає nonzero, зберігаючи дочірні коди в gate.json. Поточний відомий held-out результат **не проходить** пороги; workflow навмисно не перетворює його на green.
+Якщо пошук не проходить поріг якості, E2E все одно виконується. Якщо бракує корпусу, прив’язаного до v5 калібрування чи потрібної моделі, CI повідомляє, на якій передумові зупинилася перевірка. E2E повертає 1 за порушений поріг і 2 за неповноту. Коди виходу обох етапів зберігаються в `gate.json`.
 
 ## Точна clean-run команда
 
@@ -33,9 +33,13 @@ bash scripts/hw2-ci.sh
 
 Кеш тільки weights/tokenizers/Ollama blobs, ключ включає OS/arch і hashes конфігурації моделей. Немає broad restore-keys. На кожному cache hit перевіряються hashes та виконується весь поточний retrieval/scoring.
 
-`always()` upload зберігає `results/hw2/ci/`: driver/preparation/profile/failure logs, corpus gate, image/runtime digest, retrieval ranks/metrics, gate exit codes, Ollama logs, а також **нові** E2E reports/partial reports і exact answer traces зі збереженням шляхів. Старі результати не видаються за поточні. Якщо процес timeout/failed, partials залишаються доступними; retention — 14 днів. Cleanup/log collection не змінює failure status.
+GitHub Actions збирає журнали, звіти перевірок, нові відповіді та результати E2E в `results/hw2/ci/<run_id>-<attempt>/` й зберігає їх 14 днів. Локально `bash scripts/hw2-ci.sh` створює новий каталог на кожний запуск. Для прямого виклику `python -m evals.hw2.ci profile` задайте `HW2_CI_OUTPUT` окремим каталогом і, за потреби, `HW2_OLLAMA_CACHE` шляхом до локального каталогу `models`. Перевірка профілю читає дані Ollama без генерації відповідей.
 
-## Фактично перевірено локально
+## Архів перевірок попереднього профілю · листопад і грудень 2026
+
+Нижче збережено квитанції та умови перевірки попередньої моделі `qwen2.5:3b` та сервісу Ollama 0.40.13.
+
+### Фактично перевірено локально
 
 - YAML parsing: push/PR, read-only permissions, SHA-pinned actions, відсутність secrets/pull_request_target.
 - `bash -n scripts/hw2-ci.sh`, Python compile, 11 E2E і 13 scorer tests — успішно.

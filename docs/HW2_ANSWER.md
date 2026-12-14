@@ -22,10 +22,11 @@ uv run --project hw2 --locked python -m hw2.sources --fetch --require-gate
 uv run --project hw2 --locked python -m hw2.ingest --fetch-tokenizer --verify
 uv run --project hw2 --locked python -m hw2.retrieval build --fetch-model
 uv run --project hw2 --locked python -m hw2.reranker --fetch
-ollama pull qwen2.5:3b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama create qwen3-hw4-instruct:4b -f prompts/hw4/ollama/qwen3_instruct_nothink_v1.Modelfile
 ```
 
-Ollama має працювати на localhost:11434 (за потреби `ollama serve` в окремому терміналі). Перевірений digest qwen2.5:3b: `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`, Q4_K_M. Змінений digest блокується: новий артефакт потребує окремої перевірки. Індекс, ваги й tokenizer binaries ігноруються Git. Demo сам будує відсутній індекс із заморожених чанків, або завантажує готовий; відсутні ваги дають явну помилку з інструкцією. Setup не перезаписує історичний ingestion: `--verify` звіряє його.
+Ollama має працювати на localhost:11434 (за потреби `ollama serve` в окремому терміналі). Поточний профіль використовує `qwen3-hw4-instruct:4b` з digest `6eff52c679b27994bd99695fa11a2b52f0c49d24fc6953e790447fde6b9f1109`, Q4_K_M. Змінений digest блокується: новий артефакт потребує окремої перевірки. Індекс, ваги й tokenizer binaries ігноруються Git. Demo сам будує відсутній індекс із заморожених чанків, або завантажує готовий; відсутні ваги дають явну помилку з інструкцією. Setup не перезаписує історичний ingestion: `--verify` звіряє його.
 
 ```powershell
 uv run --project hw2 --locked python -m hw2 demo

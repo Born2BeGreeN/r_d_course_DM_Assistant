@@ -2,6 +2,7 @@ import asyncio
 import json
 import time
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.agent import timed
 from hw3.contracts import ROOT, encode, decode
 from hw3.failure_boundary import FailureBoundary, RunBudget
@@ -216,7 +217,7 @@ def main():
     parser.add_argument('request')
     parser.add_argument('--campaign', choices=['A', 'B'], required=True)
     parser.add_argument('--as-of')
-    parser.add_argument('--model', default='qwen3:4b')
+    parser.add_argument('--model', default=DEFAULT_LOCAL_MODEL)
     args = parser.parse_args()
     model = OllamaAdapter(args.model)
     model.inspect()

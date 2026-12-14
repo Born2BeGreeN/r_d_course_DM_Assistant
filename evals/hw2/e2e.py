@@ -4,26 +4,24 @@ from datetime import datetime,timezone
 import hashlib
 import json
 from pathlib import Path
+from functools import partial
 from time import perf_counter
 import uuid
 from hw2.retrieval import ROOT,DATA,digest,encoded,fingerprint
 from hw2.answer_runtime import RuntimeQuestion,invoke
 from hw2.answer_set import validate,lines,DIRECTORY
-from evals.hw2.calibration import read,write,CAL
+from evals.hw2.calibration import read,write
 from evals.hw2.scorers import score,structure
-from evals.hw2.judge.binary_v3 import evaluate as binary_evaluate,MODEL,MODEL_DIGEST
-from evals.hw2.judge.evaluator import request,atomize_checked,Atoms,Support
-from src.ollama import OllamaProvider,OllamaConfig
-from src.providers import Sampling
+from evals.hw2.judge.binary_v4 import evaluate as binary_evaluate,MODEL,MODEL_DIGEST
+from evals.hw2.calibrate_v4 import validate_report
+from evals.hw2.judge.faithfulness_v2 import evaluate as evaluate_faithfulness
 
 POLICY=ROOT/'evals/hw2/policies/thresholds_v1.json'
-BINDING=ROOT/'evals/hw2/policies/run_protocol_v4.json'
+BINDING=ROOT/'evals/hw2/policies/run_protocol_v5.json'
+faithfulness=partial(evaluate_faithfulness, active=True)
 
 
 def fraction(n,d): return n/d if d else None
-
-
-from evals.hw2.judge.faithfulness_v2 import evaluate as faithfulness
 
 
 def retrieval_score(result,reference):
@@ -108,13 +106,14 @@ def preflight():
         if frozen['strategy']['top_k']!=5: errors.append('Frozen top_k must be 5')
         runtime=lines(runtime_path)
         if runtime!=[dict(question_id=r['question_id'],runtime=r['runtime']) for r in rows]: errors.append('Runtime export differs from reviewed question/scope')
-    calibration=read(ROOT/binding['calibration_report'])
-    if calibration['human_reviews_sha256']!=digest(CAL/'human_reviews.json'): errors.append('Calibration human reviews changed')
-    from evals.hw2.score_calibration import ready
+    calibration={}
     try:
-        manifest,_=ready(ROOT/read(CAL/'registry.json')['active_run'])
-        if len(manifest)<10: errors.append('Fewer than ten reviewed calibration answers')
-    except Exception as exc: errors.append(f'Calibration review validation: {exc}')
+        calibration_path=binding.get('calibration_report')
+        if not calibration_path or calibration_path not in binding['files']:
+            raise ValueError('A hash-bound Qwen3 calibration report is required; run evals.hw2.calibrate_v4')
+        calibration=read(ROOT/calibration_path)
+        validate_report(calibration)
+    except (OSError, ValueError, KeyError, TypeError) as exc: errors.append(f'Calibration review validation: {exc}')
     if len(rows)!=policy['expected']['questions']: errors.append('Unexpected question count')
     return rows,policy,binding,frozen,calibration,errors
 
@@ -138,8 +137,8 @@ def costs(items,wall):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.parse_args()
-    start=perf_counter();directory=ROOT/'results/hw2/e2e_v4'/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+uuid.uuid4().hex[:8]);directory.mkdir(parents=True)
-    report=dict(protocol='e2e_v4',started_at=datetime.now(timezone.utc).isoformat(),items=[],status='incomplete')
+    start=perf_counter();directory=ROOT/'results/hw2/e2e_v5'/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+uuid.uuid4().hex[:8]);directory.mkdir(parents=True)
+    report=dict(protocol='e2e_v5',started_at=datetime.now(timezone.utc).isoformat(),items=[],status='incomplete')
     try:
         rows,policy,binding,frozen,calibration,errors=preflight()
         report.update(thresholds=policy,thresholds_sha256=digest(POLICY),binding=binding,freeze=frozen,

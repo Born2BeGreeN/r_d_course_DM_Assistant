@@ -7,6 +7,8 @@ from pathlib import Path
 import sys
 import unittest
 
+from hw3 import DEFAULT_LOCAL_MODEL
+
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 
@@ -25,7 +27,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('command', choices=['coverage','score','run','offline'])
     parser.add_argument('--task', action='append')
-    parser.add_argument('--model', default='qwen3:4b')
+    parser.add_argument('--model', default=DEFAULT_LOCAL_MODEL)
     parser.add_argument('--trace', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--allow-unreviewed-fixtures', action='store_true')

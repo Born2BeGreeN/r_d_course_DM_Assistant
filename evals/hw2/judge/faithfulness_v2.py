@@ -24,7 +24,7 @@ def partition(text, cuts):
     return [dict(start=a,end=b,text=text[a:b]) for a,b in zip(offsets,offsets[1:])]
 
 
-def evaluate(result, provider=None):
+def evaluate(result, provider=None, *, active=False):
     report=dict(status='eval_error',version='boundaries_v2_faithfulness_v1',calls=[],
                 supported=0,assessed=0,rate=None,prompt_sha256=digest(PROMPT))
     owned=provider is None
@@ -32,10 +32,16 @@ def evaluate(result, provider=None):
         if not structure(result)['valid']: raise ValueError('Invalid structural citations or supplied context')
         if not result['claims']:
             report['status']='ok'; return report
+        from hw2 import model_profile
+        if active:
+            report.update(model=model_profile.MODEL, model_digest=model_profile.MODEL_DIGEST, think=False)
         if provider is None:
-            provider=OllamaProvider(OllamaConfig(model=MODEL,context_size=8192,timeout_s=180,sampling=Sampling(0,.9,768)))
+            provider=(model_profile.provider(768) if active else
+                      OllamaProvider(OllamaConfig(model=MODEL,context_size=8192,timeout_s=180,sampling=Sampling(0,.9,768))))
         runtime=provider.runtime();report['runtime']=runtime
-        if not runtime.get('ready') or runtime.get('model',{}).get('digest')!=MODEL_DIGEST:
+        if active:
+            model_profile.check_runtime(runtime)
+        elif not runtime.get('ready') or runtime.get('model',{}).get('digest')!=MODEL_DIGEST:
             raise RuntimeError('Faithfulness judge missing/digest mismatch')
         by_id={r['chunk_id']:r for r in result['packed_context']}; verdicts=[]
         for parent_id,parent in enumerate(result['claims'],1):

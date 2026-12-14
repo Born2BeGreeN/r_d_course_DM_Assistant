@@ -13,7 +13,8 @@ class CacheVerification(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         (self.root/'blobs').mkdir()
-        self.path = self.root/'manifests/registry.ollama.ai/library/qwen2.5/3b'
+        self.tag = 'qwen3-hw4-instruct:4b'
+        self.path = self.root/'manifests-v2/ollama.com/library/qwen3-hw4-instruct/4b'
         self.path.parent.mkdir(parents=True)
         self.model = self.blob(b'disposable model fixture', 'model')
         self.canonical = dict(schemaVersion=2,mediaType='application/vnd.docker.distribution.manifest.v2+json',
@@ -34,30 +35,43 @@ class CacheVerification(unittest.TestCase):
         return wrapper
 
     def test_direct_manifest(self):
-        self.assertFalse(verify_ollama_cache(self.root,self.expected)['wrapper'])
+        self.assertFalse(verify_ollama_cache(self.root,self.tag,self.expected)['wrapper'])
+
+    def test_base_and_alias_resolve_separate_tags(self):
+        base_path = self.root/'manifests-v2/ollama.com/library/qwen3/4b-instruct-2507-q4_K_M'
+        base_path.parent.mkdir(parents=True)
+        base_path.write_bytes(self.raw+b'\n')
+        expected = hashlib.sha256(base_path.read_bytes()).hexdigest()
+        base = 'qwen3:4b-instruct-2507-q4_K_M'
+        self.assertEqual(verify_ollama_cache(self.root,base,expected)['canonical_model_digest'], expected)
+        with self.assertRaises(ValueError):
+            verify_ollama_cache(self.root,self.tag,expected)
 
     def test_equivalent_local_wrapper(self):
         self.wrap()
-        self.assertTrue(verify_ollama_cache(self.root,self.expected)['wrapper'])
+        legacy = self.root/'manifests/registry.ollama.ai/library/qwen3-hw4-instruct/4b'
+        legacy.parent.mkdir(parents=True)
+        self.path.rename(legacy)
+        self.assertTrue(verify_ollama_cache(self.root,self.tag,self.expected)['wrapper'])
 
     def test_wrong_reference_rejected(self):
         self.wrap()
-        with self.assertRaises(ValueError):verify_ollama_cache(self.root,'0'*64)
+        with self.assertRaises(ValueError):verify_ollama_cache(self.root,self.tag,'0'*64)
 
     def test_extra_effective_layer_rejected(self):
         wrapper=self.wrap();wrapper['layers'].insert(0,self.blob(b'changed system','system'))
         self.path.write_text(json.dumps(wrapper))
-        with self.assertRaisesRegex(ValueError,'effective layers'):verify_ollama_cache(self.root,self.expected)
+        with self.assertRaisesRegex(ValueError,'effective layers'):verify_ollama_cache(self.root,self.tag,self.expected)
 
     def test_corrupt_weight_rejected(self):
         self.wrap()
         (self.root/'blobs'/self.model['digest'].replace(':','-')).write_bytes(b'corrupt')
-        with self.assertRaisesRegex(ValueError,'checksum'):verify_ollama_cache(self.root,self.expected)
+        with self.assertRaisesRegex(ValueError,'checksum'):verify_ollama_cache(self.root,self.tag,self.expected)
 
     def test_corrupt_canonical_manifest_rejected(self):
         self.wrap()
         (self.root/'blobs'/('sha256-'+self.expected)).write_bytes(b'{}')
-        with self.assertRaisesRegex(ValueError,'checksum'):verify_ollama_cache(self.root,self.expected)
+        with self.assertRaisesRegex(ValueError,'checksum'):verify_ollama_cache(self.root,self.tag,self.expected)
 
 
 if __name__ == '__main__':unittest.main()

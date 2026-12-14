@@ -5,9 +5,6 @@ from pydantic import ValidationError
 from src.providers import Sampling, ProviderError
 from hw2.retrieval import encoded
 
-MODEL = 'qwen2.5:3b'
-
-
 def request(provider, prompt, payload, schema, calls, phase, output=768):
     base = encoded(payload).decode()
     for attempt in range(2):
@@ -26,7 +23,7 @@ def request(provider, prompt, payload, schema, calls, phase, output=768):
             trace['response']=asdict(exc.response)
             raise
         trace['response']=asdict(r)
-        if r.error or r.returned_model != MODEL:
+        if r.error or r.returned_model != provider.config.model:
             raise ValueError(f'{phase}: model execution failed')
         if r.usage.input_tokens is None or r.usage.input_tokens>estimate or r.usage.input_tokens+output>8192:
             raise ValueError(f'{phase}: missing/excessive input telemetry')

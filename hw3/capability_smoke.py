@@ -2,6 +2,7 @@ import json
 import argparse
 import uuid
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.agent import Agent, Limits
 from hw3.contracts import ROOT
 from hw3.model import OllamaAdapter
@@ -10,7 +11,7 @@ from hw3.search_adventure import SearchAdventure
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--model', default='qwen2.5:3b')
+    parser.add_argument('--model', default=DEFAULT_LOCAL_MODEL)
     parser.add_argument('--thinking', choices=('default', 'off', 'on'), default='default')
     parser.add_argument('--prompt-version', choices=('v1', 'v2'), default='v1')
     parser.add_argument('--feedback', choices=('full', 'compact_v1'), default='full')

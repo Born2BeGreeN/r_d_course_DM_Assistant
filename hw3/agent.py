@@ -9,6 +9,7 @@ import time
 import uuid
 import asyncio
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.contracts import ROOT, decode, encode, validate
 from hw3.model import ModelError, OllamaAdapter
 from hw3.packing import pack_result
@@ -271,7 +272,7 @@ def main():
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('request')
-    parser.add_argument('--model', default='qwen2.5:3b')
+    parser.add_argument('--model', default=DEFAULT_LOCAL_MODEL)
     parser.add_argument('--thinking', choices=('default', 'off', 'on'), default='default')
     parser.add_argument('--prompt-version', choices=('v1', 'v2'), default='v1')
     parser.add_argument('--feedback', choices=('full', 'compact_v1'), default='full')

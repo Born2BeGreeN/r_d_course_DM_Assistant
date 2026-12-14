@@ -3,6 +3,7 @@ import json
 import sys
 import uuid
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.model import OllamaAdapter
 from hw3.overlay_agent import OverlayAgent
 from hw3.overlay_rag import OverlaySearch
@@ -15,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--campaign', choices=['A', 'B'], required=True)
     parser.add_argument('--as-of', required=True)
-    parser.add_argument('--model', default='qwen3:4b')
+    parser.add_argument('--model', default=DEFAULT_LOCAL_MODEL)
     parser.add_argument('--adventure')
     args = parser.parse_args()
     if not sys.stdin.isatty() or not sys.stdout.isatty():

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import time
 import uuid
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.contracts import ROOT
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -18,7 +19,7 @@ def main(args):
     revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     result={'revision':revision,'checkout':str(checkout),'mode':'committed_revision_warm_cache',
             'cold_os_setup':False,'indexes_copied':False,'commands':[],'cache_files':{}}
-    env={**os.environ,'PYTHONUTF8':'1','HW3_PROVIDER':args.provider,'HW3_MODEL':'qwen2.5:3b'}
+    env={**os.environ,'PYTHONUTF8':'1','HW3_PROVIDER':args.provider,'HW3_MODEL':DEFAULT_LOCAL_MODEL}
     if args.provider=='openai':
         from hw3.openai_adapter import DollarBudget,api_key
         budget=DollarBudget()

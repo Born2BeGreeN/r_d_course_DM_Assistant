@@ -11,7 +11,7 @@ from src.schema import card_json_schema
 
 
 def response():
-    return {"model": "qwen2.5:3b", "message": {"role": "assistant", "content": '  {"synthetic":true}\n'},
+    return {"model": "qwen3-hw4-instruct:4b", "message": {"role": "assistant", "content": '  {"synthetic":true}\n'},
             "done": True, "done_reason": "stop", "prompt_eval_count": 100, "eval_count": 20,
             "prompt_eval_cached_count": 0, "total_duration": 1200000, "load_duration": 100000,
             "prompt_eval_duration": 200000, "eval_duration": 900000}
@@ -32,7 +32,8 @@ def test_exact_document_prompt_schema_sampling_and_usage():
         value = json.loads(request.content)
         assert value["messages"] == [{"role": "system", "content": instruction}, {"role": "user", "content": source}]
         assert value["format"] == schema and value["stream"] is False
-        assert value["model"] == "qwen2.5:3b"
+        assert value["model"] == "qwen3-hw4-instruct:4b"
+        assert value["think"] is False
         assert value["options"] == {"temperature": .2, "top_p": .9, "num_ctx": 8192, "num_predict": 2048}
         assert request.extensions["timeout"]["read"] == 7
         return httpx.Response(200, json=response())
@@ -40,7 +41,7 @@ def test_exact_document_prompt_schema_sampling_and_usage():
     try:
         result = adapter.generate(source, instruction, schema, Sampling(.2, .9), 7)
         assert len(calls) == 1 and result.raw_text == '  {"synthetic":true}\n'
-        assert result.requested_model == result.returned_model == "qwen2.5:3b"
+        assert result.requested_model == result.returned_model == "qwen3-hw4-instruct:4b"
         assert result.finish_status == "stop" and result.error is None
         assert result.usage.input_tokens == 100 and result.usage.output_tokens == 20
         assert result.usage.total_tokens == 120 and result.usage.cached_input_tokens == 0
@@ -50,7 +51,7 @@ def test_exact_document_prompt_schema_sampling_and_usage():
 
 
 @pytest.mark.parametrize("status,message,kind", [
-    (404, "model 'qwen2.5:3b' not found", "configured_model_missing"),
+    (404, "model 'qwen3-hw4-instruct:4b' not found", "configured_model_missing"),
     (400, "unknown option top_p", "unsupported_parameter_or_format"),
     (400, "input context length exceeds limit", "context_overflow"),
     (500, "synthetic engine error", "local_http_error"),
@@ -128,7 +129,8 @@ def test_nonlocal_or_credential_bearing_endpoints_are_rejected(url):
 def test_config_reads_local_settings_and_default_candidate(monkeypatch):
     for name in ("LOCAL_MODEL", "OLLAMA_BASE_URL", "OLLAMA_CONTEXT_SIZE", "LOCAL_TIMEOUT_S", "LOCAL_TEMPERATURE", "LOCAL_TOP_P", "LOCAL_MAX_OUTPUT_TOKENS"):
         monkeypatch.delenv(name, raising=False)
-    assert OllamaConfig.from_env(None).model == "qwen2.5:3b"
+    assert OllamaConfig.from_env(None).model == "qwen3-hw4-instruct:4b"
+    assert OllamaConfig(model="synthetic-local:small").think is None
     monkeypatch.setenv("LOCAL_MODEL", "synthetic-local:small")
     monkeypatch.setenv("OLLAMA_CONTEXT_SIZE", "4096")
     monkeypatch.setenv("LOCAL_TIMEOUT_S", "13")
@@ -143,7 +145,7 @@ def runtime_handler(request, *, missing=False, remote=False):
     if request.url.path == "/api/version":
         return httpx.Response(200, json={"version": "synthetic-test-version"})
     if request.url.path == "/api/tags":
-        return httpx.Response(200, json={"models": [] if missing else [{"name": "qwen2.5:3b", "digest": "synthetic-digest", "details": {"quantization_level": "synthetic-Q4"}}]})
+        return httpx.Response(200, json={"models": [] if missing else [{"name": "qwen3-hw4-instruct:4b", "digest": "synthetic-digest", "details": {"quantization_level": "synthetic-Q4"}}]})
     if request.url.path == "/api/show":
         return httpx.Response(200, json={"capabilities": ["completion"], "model_info": {"qwen2.context_length": 32768},
                                          "remote_host": "synthetic-remote-host" if remote else None})

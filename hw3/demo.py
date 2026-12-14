@@ -10,6 +10,7 @@ import sys
 import tempfile
 import uuid
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.contracts import ROOT
 from hw3.model import OllamaAdapter
 from hw3.notes_client import NotesClient, TrustedSession
@@ -26,7 +27,7 @@ def selected_model(root=ROOT):
             name, separator, setting = line.strip().partition('=')
             if separator and name.strip() == 'HW3_MODEL':
                 value = setting.strip().strip('\"\'')
-    return value or 'qwen3:4b'
+    return value or DEFAULT_LOCAL_MODEL
 
 
 async def read_demo_note(config):

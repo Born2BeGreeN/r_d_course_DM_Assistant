@@ -3,6 +3,7 @@ import re
 import subprocess
 import sys
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.contracts import ROOT, decode, encode
 
 
@@ -15,13 +16,13 @@ class CostBudgetExceeded(ModelError):
 
 
 class OllamaAdapter:
-    def __init__(self, model='qwen2.5:3b', think=None, num_batch=None):
+    def __init__(self, model=DEFAULT_LOCAL_MODEL, think=None, num_batch=None):
         if not re.fullmatch(r'[A-Za-z0-9_.:/-]{1,128}', model):
             raise ValueError('Invalid model tag')
         self.model = model
         if think is not None and type(think) is not bool:
             raise ValueError('think must be None or bool')
-        self.think = think
+        self.think = False if think is None and model == DEFAULT_LOCAL_MODEL else think
         if num_batch is not None and (type(num_batch) is not int or num_batch not in (16,32,64,128,256,512)):
             raise ValueError('Invalid local batch size')
         self.num_batch = num_batch

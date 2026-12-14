@@ -7,6 +7,9 @@ from pathlib import Path
 import subprocess
 import time
 
+from hw3 import DEFAULT_LOCAL_MODEL
+
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -21,7 +24,7 @@ def main():
         command = command[1:]
     directory = ROOT / 'evals/hw4/evidence' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '_' + args.name)
     directory.mkdir(parents=True)
-    env = dict(os.environ, PYTHONUTF8='1', HW3_PROVIDER='ollama', HW3_MODEL='qwen2.5:3b')
+    env = dict(os.environ, PYTHONUTF8='1', HW3_PROVIDER='ollama', HW3_MODEL=os.environ.get('HW3_MODEL') or DEFAULT_LOCAL_MODEL)
     start = time.monotonic()
     metadata = {'command': command, 'cwd': str(ROOT), 'kind': args.kind, 'origin': 'newly_measured', 'status': 'RUNNING'}
     (directory / 'result.json').write_text(json.dumps(metadata, indent=2), encoding='utf-8')

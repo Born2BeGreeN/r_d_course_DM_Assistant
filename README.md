@@ -2,7 +2,7 @@
 
 ## HW4 — локальний API помічника майстра гри
 
-Майстер гри може запитати про опубліковану пригоду й отримати відповідь із посиланням на розділ або сторінку. Публічний режим працює без історії. Окремий режим кампанії дозволяє читати свою пам’ять і пропонувати нотатки для підтвердження людиною. [Звіт із вимірами та станом критеріїв якості](REPORT.md) · [Критерії й докази](evals/hw4/SUBMISSION_CHECKLIST.md) · [Трихвилинна демонстрація](hw4/REHEARSAL.md)
+Майстер гри може запитати про опубліковану пригоду й отримати відповідь із посиланням на розділ або сторінку. Публічний режим працює без історії. Окремий режим кампанії дозволяє читати свою пам’ять і пропонувати нотатки для підтвердження людиною. [Вимірювання й результати HW4](REPORT.md#hw4-results) · [Критерії й докази](evals/hw4/SUBMISSION_CHECKLIST.md) · [Трихвилинна демонстрація](hw4/REHEARSAL.md)
 
 ### Запуск HW4 у Docker
 
@@ -195,8 +195,9 @@ uv python install 3.12
 uv sync --project hw2 --locked
 uv sync --project hw3 --locked
 uv run --project hw2 --locked python -m evals.hw2.ci prepare
-ollama pull qwen2.5:3b
-$env:HW3_MODEL = "qwen2.5:3b"
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama create qwen3-hw4-instruct:4b -f prompts/hw4/ollama/qwen3_instruct_nothink_v1.Modelfile
+$env:HW3_MODEL = "qwen3-hw4-instruct:4b"
 ```
 
 HW2 і HW3 мають **окремі** pyproject/uv.lock/.venv. Не запускайте root HW1
@@ -214,7 +215,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 HW3 demo читає `HW3_MODEL` і `HW3_PROVIDER` з environment або root `.env` (environment має
-пріоритет), defaults `qwen3:4b` та `ollama`. Для local profile API keys не потрібні. `OPENAI_API_KEY`, `PROVIDER_MODEL`,
+пріоритет), defaults `qwen3-hw4-instruct:4b` та `ollama`. Для local profile API keys не потрібні. `OPENAI_API_KEY`, `PROVIDER_MODEL`,
 `LOCAL_MODEL`, `OLLAMA_BASE_URL` та інші старі поля `.env.example` збережені для HW1/HW2;
 Ollama transport цього demo не використовує їх і фіксований на localhost:11434. `HW3_NOTES_LAUNCH`
 створює лише trusted launcher для child MCP process; воно містить runtime authorization
@@ -263,7 +264,7 @@ native search і cited final, exit 0. Це різні профілі; local fail
 
 ```powershell
 # Interactive session; one trusted actor and selected campaign
-uv run --project hw3 --locked python -m hw3 chat --campaign A --model qwen2.5:3b
+uv run --project hw3 --locked python -m hw3 chat --campaign A --model qwen3-hw4-instruct:4b
 # Only with an explicitly authorized budget and local OPENAI_API_KEY:
 uv run --project hw3 --locked python -m hw3 demo --provider openai --output hw3/runtime/provider-demo.json
 ```
@@ -297,7 +298,7 @@ expiry після 15 хв. Це не evidence, permission чи pending confirmat
 повторно читаються й перевіряються. SQLite notes мають окремий durable lifetime.
 
 ```powershell
-uv run --project hw3 --locked python -m hw3 chat --campaign A --as-of 2026-12-06 --model qwen2.5:3b
+uv run --project hw3 --locked python -m hw3 chat --campaign A --as-of 2026-12-06 --model qwen3-hw4-instruct:4b
 ```
 
 Цей CLI використовує той самий runtime, що й demo/full-suite. Після відповіді використайте
@@ -388,7 +389,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 |---|---|
 | `OPENAI_API_KEY` | Тільки ваш provider key, потрібний для OpenAI online calls |
 | `PROVIDER_MODEL` | `gpt-4o-mini` у saved experiment; інший model ID без reviewed pricing profile відхиляється |
-| `LOCAL_MODEL` | `qwen2.5:3b` |
+| `LOCAL_MODEL` | `qwen3-hw4-instruct:4b` |
 | `OLLAMA_BASE_URL` | `http://localhost:11434`; adapter допускає лише loopback service |
 
 Environment values мають пріоритет над `.env`. **Sampling A/B, context size, timeouts, retry/repair limits та output cap основного CLI беруться з [config.json](config.json)**. `LOCAL_TIMEOUT_S`, `LOCAL_TEMPERATURE`, `LOCAL_TOP_P`, `OLLAMA_CONTEXT_SIZE` та `LOCAL_MAX_OUTPUT_TOKENS` у `.env.example` налаштовують standalone local smoke; вони не перевизначають основну A/B матрицю.
@@ -400,8 +401,9 @@ Environment values мають пріоритет над `.env`. **Sampling A/B, 
 ```powershell
 ollama --version
 ollama list
-ollama pull qwen2.5:3b
-ollama show qwen2.5:3b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama create qwen3-hw4-instruct:4b -f prompts/hw4/ollama/qwen3_instruct_nothink_v1.Modelfile
+ollama show qwen3-hw4-instruct:4b
 ```
 
 Якщо фоновий застосунок не запустив service, в окремому терміналі:
@@ -490,7 +492,7 @@ uv run --locked python -m src.evaluate --run results/runs/hw1_baseline_20261101_
 | `uv` не знайдено | Встановіть uv, відкрийте новий shell; у цьому workspace є `.\.tools\bin\uv.exe`. Не змінюйте ExecutionPolicy |
 | `PermissionError` у pytest TEMP/cache | Використайте новий workspace-local basetemp за командою нижче; не змінюйте ACL/security settings |
 | Missing `.env` / `OPENAI_API_KEY` | Offline evaluation ключа не потребує; для online налаштуйте локальний `.env`, не друкуйте key |
-| Ollama connection refused / model missing | Запустіть service і перевірте `ollama list`, `ollama pull qwen2.5:3b`; інша модель не підставляється |
+| Ollama connection refused / model missing | Запустіть service і перевірте `ollama list` і створіть локальний alias за інструкцією вище; інша модель не підставляється |
 | Frozen hash / CRLF mismatch | Перевірте `.gitattributes` і точні source bytes; відновлюйте авторизовану frozen revision, не переписуйте hashes/stamps для обходу gate |
 | Golden gate не проходить | Читайте конкретний path/error; current labels не auto-repair. Blank/pending templates не є golden |
 | `active.lock` / partial job | Спочатку перевірте, чи процес завершився, і raw intents/ledger. Не видаляйте evidence та не повторюйте unknown paid calls автоматично |
@@ -554,7 +556,7 @@ HTML зберігає порядок заголовків, абзаців, ел�
 ### HW2: локальна відповідь · 26.11.2026
 
 Після [налаштування](docs/HW2_ANSWER.md) працює `uv run --project hw2 --locked python -m hw2 demo`.
-Обрана hybrid_rerank (20 → 5), точний packed context, локальний qwen2.5:3b через OllamaProvider. Окрема RAG-схема повертає answered/insufficient_evidence; citations формує код зі збережених метаданих. CLI question підтримує document/adventure/source/version scopes.
+Обрана hybrid_rerank (20 → 5), точний packed context, локальний `qwen3-hw4-instruct:4b` через OllamaProvider. Окрема RAG-схема повертає answered/insufficient_evidence; citations формує код зі збережених метаданих. CLI question підтримує document/adventure/source/version scopes.
 
 Факти пілоту — короткі дослівні витяги мовою джерела, оформлення та відмова українською. Це обмеження запроваджено після реальної помилки перекладу, яку пропустив суддя: [prompt changelog](prompts/hw2/RAG_CHANGELOG.md). Семантичний виклик перевіряє підтримку й релевантність; substring не є доказом. Evidence cap 2000 за консервативною UTF-8 byte upper bound, вікно 8192, резерв виходу 768. Журнали містять точні IDs, skips, payload та фактичне usage. Платних викликів немає; фінальна якість RAG ще не оцінена.
 
@@ -583,11 +585,12 @@ uv run --project hw2 --locked python -m evals.hw2.ci prepare
 Запустіть **локальний** Ollama (`ollama serve` в окремому терміналі, якщо service ще не працює), потім:
 
 ```powershell
-ollama pull qwen2.5:3b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama create qwen3-hw4-instruct:4b -f prompts/hw4/ollama/qwen3_instruct_nothink_v1.Modelfile
 uv run --project hw2 --locked python -m evals.hw2.ci profile
 ```
 
-Profile вимагає exact model digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b` і runtime, що збігається з calibration. Інший тег/байти не замінюються автоматично. Не потрібні платні API keys. Для чистого Linux/Docker runner є [точна команда і pinned image](docs/HW2_CI.md).
+Поточна перевірка HW2 вимагає Ollama 0.40.21 та digest локального alias `6eff52c679b27994bd99695fa11a2b52f0c49d24fc6953e790447fde6b9f1109` для генератора й судді. Інший тег/байти не замінюються автоматично. Не потрібні платні API keys. Для чистого Linux/Docker runner є [точна команда і pinned image](docs/HW2_CI.md).
 
 **Одна перевірена команда з кореня після setup:**
 
@@ -629,6 +632,8 @@ uv run --project hw2 --locked python -m hw2 question "Що відомо про N
 Значення group потрібно звірити з manifest: невідомий scope повертає порожні matches без розширення. Для конкретної нотатки/епізоду використовуйте `document-id`, а не лише спільну group. Explicit version має пріоритет; default current потребує явного supersession metadata. Answerer використовує тільки реально packed chunks, розкриває metadata цитат у коді й повертає українську відмову за браком evidence. Runtime JSON не приймає expected answers/manual labels.
 
 ### Evals і поточний статус
+
+Поточний HW2 використовує `qwen3-hw4-instruct:4b` для відповідей і судді. [Результати Qwen3 за протоколом v5](REPORT.md#hw2-qwen3).
 
 ```powershell
 uv run --project hw2 --locked python -m evals.hw2.e2e

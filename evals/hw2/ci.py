@@ -11,14 +11,9 @@ from time import perf_counter
 from urllib.request import urlopen
 
 from hw2.retrieval import ROOT, DATA, digest, encoded, fingerprint, scope
-
-PROFILE = {
-    'ollama_version': '0.40.13',
-    'ollama_image': 'ollama/ollama@sha256:b2f0122c476bc9fe7ce679d8bb4bd555351e25e2554eefb156f61cb0a89cf429',
-    'model': 'qwen2.5:3b',
-    'model_digest': '357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b',
-}
-OUT = ROOT / 'results/hw2/ci'
+from hw2.model_profile import MODEL, MODEL_DIGEST, OLLAMA_VERSION
+from evals.hw2.ollama_profile import PROFILE, manifest_path
+OUT = ROOT / os.environ.get('HW2_CI_OUTPUT', 'results/hw2/ci')
 
 
 def write(name, value):
@@ -71,15 +66,15 @@ def prepare():
     write('prepared.json', dict(profile=PROFILE, index_id=fingerprint()[0], validation=v))
 
 
-def verify_ollama_cache(cache, expected):
+def verify_ollama_cache(cache, model, expected):
     """Accept a canonical manifest or Ollama's equivalent local wrapper.
 
     The wrapper can reference the original registry manifest as a separate layer;
     its own file hash then differs from the API model digest. Never accept that
     reference without validating its bytes and equality of the effective layers.
     """
-    manifest_path = cache/'manifests/registry.ollama.ai/library/qwen2.5/3b'
-    manifest = json.loads(manifest_path.read_bytes())
+    manifest_file = manifest_path(cache, model)
+    manifest = json.loads(manifest_file.read_bytes())
     manifest_type = 'application/vnd.docker.distribution.manifest.v2+json'
 
     def blob_path(blob):
@@ -91,7 +86,7 @@ def verify_ollama_cache(cache, expected):
             raise ValueError('Cached Ollama blob checksum/size differs')
         return path
 
-    wrapper_hash = digest(manifest_path)
+    wrapper_hash = digest(manifest_file)
     if wrapper_hash != expected:
         refs = [b for b in manifest['layers'] if b['mediaType'] == manifest_type]
         if len(refs) != 1 or refs[0]['digest'] != 'sha256:'+expected:
@@ -102,30 +97,44 @@ def verify_ollama_cache(cache, expected):
             raise ValueError('Ollama wrapper effective layers differ from calibrated manifest')
     for blob in [manifest['config'], *manifest['layers']]:
         blob_path(blob)
-    return dict(local_manifest_sha256=wrapper_hash, canonical_model_digest=expected,
+    return dict(model=model, local_manifest_sha256=wrapper_hash, canonical_model_digest=expected,
                 wrapper=wrapper_hash != expected, all_blob_hashes_and_sizes_verified=True)
 
 
 def verify_profile():
     from src.ollama import OllamaProvider, OllamaConfig
-    from hw2.answer import MODEL, MODEL_DIGEST
-    from evals.hw2.judge.binary_v3 import MODEL as JUDGE, MODEL_DIGEST as JDIGEST
+    from hw2.answer import MODEL as ANSWER, MODEL_DIGEST as ANSWER_DIGEST
+    from evals.hw2.judge.binary_v4 import MODEL as JUDGE, MODEL_DIGEST as JDIGEST
+    from evals.hw2.calibrate_v4 import validate_report
     from evals.hw2.e2e import BINDING
     binding = json.loads(BINDING.read_bytes())
+    if not binding.get('calibration_report'):
+        raise ValueError('Missing verified calibration report in the active HW2 protocol')
     calibration = json.loads((ROOT/binding['calibration_report']).read_bytes())
-    cache = ROOT/'.cache/hw2-ollama'
+    validate_report(calibration)
+    if digest(ROOT/PROFILE['modelfile']) != PROFILE['modelfile_sha256']:
+        raise ValueError('Modelfile differs from verified Instruct alias')
+    cache = Path(os.environ.get('HW2_OLLAMA_CACHE', ROOT/'.cache/hw2-ollama'))
     if os.environ.get('GITHUB_ACTIONS') == 'true' or cache.exists():
-        write('ollama-cache.json', verify_ollama_cache(cache, PROFILE['model_digest']))
-    if (MODEL, MODEL_DIGEST) != (PROFILE['model'], PROFILE['model_digest']) or (JUDGE, JDIGEST) != (MODEL, MODEL_DIGEST):
+        write('ollama-cache.json', {
+            'base': verify_ollama_cache(cache, PROFILE['base_model'], PROFILE['base_digest']),
+            'alias': verify_ollama_cache(cache, MODEL, MODEL_DIGEST)})
+    if ((MODEL, MODEL_DIGEST, OLLAMA_VERSION) != (PROFILE['model'], PROFILE['model_digest'], PROFILE['ollama_version'])
+            or (ANSWER, ANSWER_DIGEST) != (MODEL, MODEL_DIGEST) or (JUDGE, JDIGEST) != (MODEL, MODEL_DIGEST)):
         raise ValueError('Answer/judge configuration differs from calibrated profile')
-    provider = OllamaProvider(OllamaConfig(model=MODEL))
-    try:
-        runtime = provider.runtime()
-    finally:
-        provider.close()
-    write('ollama-runtime.json', runtime)
-    if not runtime.get('ready') or runtime['model']['digest'] != MODEL_DIGEST or runtime['version']['version'] != PROFILE['ollama_version']:
-        raise ValueError('Local Ollama/model revision differs from calibrated profile')
+    runtimes = {}
+    for role, model, expected in (('base', PROFILE['base_model'], PROFILE['base_digest']),
+                                  ('alias', MODEL, MODEL_DIGEST)):
+        provider = OllamaProvider(OllamaConfig(model=model))
+        try:
+            runtime = provider.runtime()
+        finally:
+            provider.close()
+        if (not runtime.get('ready') or runtime['model']['digest'] != expected
+                or runtime['version']['version'] != PROFILE['ollama_version']):
+            raise ValueError(f'Local Ollama/{role} revision differs from calibrated profile')
+        runtimes[role] = runtime
+    write('ollama-runtime.json', runtimes)
     for item in calibration['items']:
         old = item['judge']['runtime']
         if old['model']['digest'] != MODEL_DIGEST or old['version']['version'] != PROFILE['ollama_version']:
@@ -221,7 +230,8 @@ def main():
     try:
         write('driver-fingerprint.json', dict(profile=PROFILE, files={p:digest(ROOT/p) for p in (
             'evals/hw2/ci.py','scripts/hw2-ci.sh','scripts/hw2-collect.py',
-            '.github/workflows/hw2-evals.yml','hw2/uv.lock')}))
+            '.github/workflows/hw2-evals.yml','hw2/uv.lock','hw2/model_profile.py',
+            'evals/hw2/ollama_profile.py',PROFILE['modelfile'])}))
         if args.command == 'prepare': prepare(); return 0
         if args.command == 'profile': verify_profile(); return 0
         verify_profile()

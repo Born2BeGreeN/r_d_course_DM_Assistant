@@ -8,7 +8,7 @@
 
 | Environment name | Default |
 |---|---|
-| `LOCAL_MODEL` | `qwen2.5:3b`, якщо модель не вибрана |
+| `LOCAL_MODEL` | `qwen3-hw4-instruct:4b`, якщо модель не вибрана |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` |
 | `OLLAMA_CONTEXT_SIZE` | `8192` |
 | `LOCAL_TIMEOUT_S` | `120` секунд |
@@ -60,11 +60,12 @@ ollama serve
 ```powershell
 ollama list
 # Якщо саме configured model ще немає:
-ollama pull qwen2.5:3b
-ollama show qwen2.5:3b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama create qwen3-hw4-instruct:4b -f prompts/hw4/ollama/qwen3_instruct_nothink_v1.Modelfile
+ollama show qwen3-hw4-instruct:4b
 ```
 
-Це саме [вибраний 3B candidate](https://ollama.com/library/qwen2.5:3b), без заміни на більшу або cloud-модель; команди pull/serve описані в [офіційному CLI reference](https://docs.ollama.com/cli). Цей крок їх не виконував і не заявляє про завершене завантаження.
+Адаптер використовує локальний псевдонім Qwen3 Instruct із проєктного Modelfile. [Інструкція підготовки](../hw4/DEPLOYMENT.md)
 
 Після готовності сервісу й моделі — один smoke із новим report filename, щоб зберегти попередній blocker:
 

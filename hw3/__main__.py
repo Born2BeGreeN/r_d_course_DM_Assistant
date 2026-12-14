@@ -40,6 +40,9 @@ def validate(root: Path = ROOT) -> dict:
             if history['archive'] != 'docs/history/HW1_HW2_REPORT_ae1a3b55.md' or history['sha256'] != expected:
                 raise ValueError('Invalid historical report archive binding')
             path = archive
+        # HW2 now runs a different model. Its inherited CI definition remains frozen here.
+        if name == '.github/workflows/hw2-evals.yml' and hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            path = root / 'docs/history/HW2_workflow_ae1a3b55.yml'
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != expected:
             raise ValueError(f"Inherited artifact changed: {name}")

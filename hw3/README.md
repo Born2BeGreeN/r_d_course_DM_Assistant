@@ -91,10 +91,10 @@ labels не читаються runtime-шляхом. Локальні embedding/
 
 Реалізовано bounded native-tool loop із локальним Ollama adapter.
 [Ліміти, логи й фактичний невдалий capability smoke](../docs/hw3/AGENT_LOOP_EVIDENCE.md).
-`qwen2.5:3b` поки кандидат, не підтверджений профіль для надійного агента.
+Типова локальна модель — `qwen3-hw4-instruct:4b`. [Підготовка моделі](../hw4/DEPLOYMENT.md).
 
 ```powershell
-uv run --project hw3 --locked python -m hw3.agent "Привіт!" --model qwen2.5:3b
+uv run --project hw3 --locked python -m hw3.agent "Привіт!" --model qwen3-hw4-instruct:4b
 uv run --project hw3 --locked python -m hw3.agent --help
 uv run --project hw3 --locked python -m unittest discover -s hw3/tests -v
 ```

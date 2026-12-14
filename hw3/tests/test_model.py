@@ -34,7 +34,7 @@ class ModelTests(unittest.TestCase):
                   {'role':'user','content':'private context'}, {'role':'user','content':'question'}]
         adapter.chat(messages,[],256,8192,1)
         body=adapter.request.call_args.args[1]
-        self.assertEqual({'role':'system','content':'policy\n\ntrusted campaign'},body['messages'][0])
+        self.assertEqual({'role':'system','content':'policy\n\ntrusted campaign\n/no_think'},body['messages'][0])
         self.assertEqual(messages[2:],body['messages'][1:])
         self.assertEqual(4,len(messages))
 
@@ -44,6 +44,8 @@ class ModelTests(unittest.TestCase):
         adapter.chat([],[],256,8192,1)
         body=adapter.request.call_args.args[1]
         self.assertEqual({'type':'object'},body['format'])
+        self.assertEqual('qwen3-hw4-instruct:4b',body['model'])
+        self.assertIs(body['think'],False)
         self.assertEqual(256,body['options']['num_predict'])
 
     def test_explicit_local_batch_and_rejection(self):

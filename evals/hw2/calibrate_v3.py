@@ -47,4 +47,9 @@ def main():
     write(output/'report.json',report)
     print(json.dumps(dict(report_path=str(output/'report.json'),comparison=report['comparison'],costs=report['costs']),ensure_ascii=False,indent=2))
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description='Historical Qwen2.5 calibration v3 replay')
+    parser.add_argument('--historical-replay', required=True, action='store_true')
+    parser.parse_args()
+    main()

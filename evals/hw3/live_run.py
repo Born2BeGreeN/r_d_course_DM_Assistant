@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from evals.hw3.behavior import run_case
 from evals.hw3.evaluate import verify_sources
 from hw3.contracts import ROOT
@@ -175,7 +176,7 @@ async def campaign(args):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--model',default='qwen3:4b')
+    parser.add_argument('--model',default=DEFAULT_LOCAL_MODEL)
     parser.add_argument('--repeats',type=int,default=2,choices=range(1,4))
     parser.add_argument('--user-asserted-review',action='store_true')
     parser.add_argument('--context',type=int,choices=(4096,8192,32768),default=32768)

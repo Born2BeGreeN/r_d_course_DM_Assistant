@@ -4,6 +4,7 @@ import json
 import time
 import uuid
 
+from hw3 import DEFAULT_LOCAL_MODEL
 from hw3.contracts import ROOT, check, encode
 from hw3.model import ModelError, OllamaAdapter
 
@@ -79,7 +80,7 @@ def run(adapter, config, timeout=75, deadline=150):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--model', default='qwen3:4b')
+    parser.add_argument('--model', default=DEFAULT_LOCAL_MODEL)
     args = parser.parse_args()
     adapter = OllamaAdapter(args.model)
     identity = adapter.inspect()

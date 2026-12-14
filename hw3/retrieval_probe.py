@@ -119,7 +119,7 @@ def main():
     parser.add_argument('--final-output-tokens', type=int, default=1024)
     parser.add_argument('--final-timeout', type=float, default=75)
     args = parser.parse_args()
-    adapter = OllamaAdapter('qwen3:4b')
+    adapter = OllamaAdapter()
     identity = adapter.inspect()
     version = adapter.request('/api/version')['version']
     config_path = ROOT / 'prompts/hw3/retrieval_probe_v1.json'
