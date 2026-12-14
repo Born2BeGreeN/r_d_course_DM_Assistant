@@ -26,7 +26,7 @@ _outcomes = set('''
     invalid_credentials scope_denied capacity_exhausted provider_timeout model_call_timeout provider_429 provider_5xx
     provider_transport provider_protocol provider_error runtime_deadline cost_budget approval_denied approval_conflict
     approval_expired approval_unavailable output_rejected internal_error not_found method_not_allowed rate_limited
-    daily_token_limit controls_unavailable untrusted_input untrusted_retrieval insufficient_evidence worker_interrupted
+    daily_token_limit controls_unavailable notebook_unavailable untrusted_input untrusted_retrieval insufficient_evidence worker_interrupted
     owner_unavailable invalid_brief invalid_model_output runtime_stopped queue_full masked passed cache_hit unavailable unknown_write
     cache_miss cache_bypass settled reservation_retained settlement_unknown
 '''.split())

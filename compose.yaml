@@ -16,6 +16,7 @@ services:
       HW4_OLLAMA_MODEL: ${HW4_OLLAMA_MODEL:-qwen3-hw4-instruct:4b}
       HW4_OLLAMA_CONTEXT: ${HW4_OLLAMA_CONTEXT:-4096}
       HW4_REDIS_URL: redis://redis:6379/0
+      HW4_PERSIST_NOTES: "${HW4_PERSIST_NOTES:-1}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

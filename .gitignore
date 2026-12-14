@@ -22,6 +22,7 @@ htmlcov/
 /.hw4-public-wheels/
 /.hw4-public-wheels.parts/
 /results/hw2/ci/
+/artifacts/demo/
 
 # Original sources and intermediate extraction stay local
 data/raw/

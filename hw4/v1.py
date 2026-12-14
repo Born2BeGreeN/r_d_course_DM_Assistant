@@ -2,6 +2,7 @@
 import asyncio
 from collections.abc import Awaitable
 import json
+import sqlite3
 import time
 from typing import get_args
 
@@ -11,6 +12,7 @@ from pydantic import ValidationError
 
 from starlette.background import BackgroundTask
 
+from hw4.approvals import ApprovalError, ManualProposal, ProposalAccepted, approval_book
 from hw4.http_contracts import (
     AskRequest, AskResponse, ERROR_RESPONSES, ErrorCode, ErrorResponse, StreamErrorResponse,
     request_trace, select_campaign,
@@ -40,6 +42,10 @@ def safe_error(status, code, trace):
 def scope_for(request, body, authenticated):
     if body.mode == 'public_lookup':
         return authenticated
+    return campaign_scope(request, body, authenticated)
+
+
+def campaign_scope(request, body, authenticated):
     principal = select_campaign(authenticated, body.campaign)
     if redact_text(body.session_id, request.app.state.settings.api_keys) != body.session_id:
         raise HTTPException(422, 'invalid_request')
@@ -275,6 +281,30 @@ async def stream_turn(request, body, principal, start):
 
 
 def install_routes(app, authenticate):
+    @app.post('/v1/notes/proposals', status_code=202, response_model=ProposalAccepted, responses=ERROR_RESPONSES)
+    async def propose_note(body: ManualProposal, request: Request, authenticated=Depends(authenticate)):
+        principal = campaign_scope(request, body, authenticated)
+        trace = request_trace(request)
+        keys = request.app.state.settings.api_keys
+        payload = {'campaign': principal.campaign}
+        for field in ('title', 'body'):
+            payload[field] = guard_question(getattr(body, field), keys, trace, read_only=False,
+                                            reject_credentials=True)
+
+        sessions = request.app.state.sessions
+        try:
+            async with sessions.campaign_entry(principal, body.session_id, create=True) as entry:
+                operation = approval_book(entry.runtime).propose(payload)
+        except PermissionError:
+            raise HTTPException(403, 'scope_denied') from None
+        except ApprovalError as error:
+            raise HTTPException(error.status, error.code) from None
+        except CapacityError:
+            raise HTTPException(503, 'capacity_exhausted') from None
+        except (OSError, sqlite3.Error):
+            raise HTTPException(503, 'notebook_unavailable') from None
+        return ProposalAccepted(operation_id=operation, trace_id=trace)
+
     @app.post('/v1/ask', response_model=AskResponse, responses=ERROR_RESPONSES)
     async def ask(body: AskRequest, request: Request, response: Response, authenticated=Depends(authenticate)):
         principal = scope_for(request, body, authenticated)

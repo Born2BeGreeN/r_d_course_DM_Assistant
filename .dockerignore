@@ -49,6 +49,7 @@
 !hw4/job_store.py
 !hw4/jobs.py
 !hw4/model_budget.py
+!hw4/notebook.py
 !hw4/observability.py
 !hw4/operations.py
 !hw4/privacy.py
@@ -62,6 +63,13 @@
 !hw4/search_timing.py
 !hw4/service.py
 !hw4/v1.py
+!hw4/web/index.html
+!hw4/web/desk.css
+!hw4/web/desk.js
+!hw4/web/chat.js
+!hw4/web/approvals.js
+!hw4/web/art.js
+!hw4/web/compass.svg
 !hw4/deployment/__init__.py
 !hw4/deployment/assets.py
 !hw4/deployment/index.py

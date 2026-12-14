@@ -1,0 +1,4 @@
+/artifacts/
+/credentials/
+/storage-state*.json
+/playwright/.auth/

@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import secrets
 import tempfile
-from threading import Event
+from threading import Event, Lock
 import time
 import uuid
 
@@ -506,6 +506,19 @@ class CampaignRuntime(HttpRuntime):
         return await super().dispatch(boundary, name, args)
 
 
+class PersistentCampaignRuntime(CampaignRuntime):
+    # Bound the model context, not the number of committed notes in the store.
+    catalog_limit = 16
+
+    def notebook_ids(self):
+        with self.store.connection() as db:
+            rows = db.execute(
+                'SELECT note_id FROM hw3_notes NOT INDEXED WHERE campaign=? AND principal=? '
+                'ORDER BY rowid DESC LIMIT ?',
+                (self.scope.campaign, self.scope.principal, self.catalog_limit))
+            return [row[0] for row in rows]
+
+
 @dataclass(frozen=True)
 class Principal:
     principal: str
@@ -514,6 +527,24 @@ class Principal:
     def __post_init__(self):
         if not 1 <= len(self.principal) <= 128 or self.campaign not in ('A', 'B'):
             raise ValueError('INVALID_PRINCIPAL_SCOPE')
+
+
+_notebook_init = Lock()
+
+
+def open_campaign_store(state_dir: Path, principal: Principal) -> NoteStore:
+    """Open an authorized v1 notebook in the blocking pool, independent of any session."""
+    identity = json.dumps([principal.principal, principal.campaign], separators=(',', ':')).encode('utf-8')
+    digest = hashlib.sha256(identity).hexdigest()
+    directory = state_dir / 'notebooks'
+    directory.mkdir(mode=0o700, exist_ok=True)
+    database = directory / f'{digest}.sqlite3'
+    if directory.is_symlink() or database.is_symlink():
+        raise PermissionError('invalid_notebook_path')
+    # Concurrent first opens can race SQLite's initial switch to WAL. The
+    # single API process initializes the schema before launching any MCP child.
+    with _notebook_init:
+        return NoteStore(database)
 
 
 @dataclass
@@ -528,32 +559,39 @@ class Entry:
 
 class Sessions:
     def __init__(self, model, search, blocking, state_dir, *, capacity=64, ttl=900, max_turns=100,
-                 public_final_format_hint=False):
+                 public_final_format_hint=False, persist_notes=False):
         self.model, self.search, self.blocking = model, search, blocking
         self.state_dir = Path(state_dir)
         self.capacity, self.ttl, self.max_turns = capacity, ttl, max_turns
         self.public_runtime = PublicFinalFormatRuntime if public_final_format_hint else PublicLookupRuntime
+        self.campaign_runtime = PersistentCampaignRuntime if persist_notes else CampaignRuntime
         self.entries = {}
         self.active = set()
         self.closed = False
 
     def _create(self, entry, principal, session, runtime_type=HttpRuntime):
-        directory = tempfile.TemporaryDirectory(prefix='session-', dir=self.state_dir)
+        directory = None
         try:
-            database = Path(directory.name)/'notes.sqlite3'
-            trusted = TrustedSession(principal.principal, principal.campaign, database, secrets.token_bytes(32))
-            runtime = runtime_type(self.model, None, trusted, NoteStore(database), session=session,
+            if runtime_type is PersistentCampaignRuntime:
+                store = open_campaign_store(self.state_dir, principal)
+            else:
+                directory = tempfile.TemporaryDirectory(prefix='session-', dir=self.state_dir)
+                store = NoteStore(Path(directory.name) / 'notes.sqlite3')
+            trusted = TrustedSession(principal.principal, principal.campaign, store.database, secrets.token_bytes(32))
+            runtime = runtime_type(self.model, None, trusted, store, session=session,
                                    search_owner=self.search, blocking=self.blocking)
             entry.runtime, entry.directory = runtime, directory
         except BaseException:
-            directory.cleanup()
+            if directory is not None:
+                directory.cleanup()
             raise
 
     async def _dispose(self, entry):
         if entry.runtime is not None:
             def dispose():
                 entry.runtime.reset()
-                entry.directory.cleanup()
+                if entry.directory is not None:
+                    entry.directory.cleanup()
             await self.blocking.run(dispose, finish_on_cancel=True)
 
     async def reap(self):
@@ -578,9 +616,9 @@ class Sessions:
                 raise PermissionError('session_access_denied')
 
     @asynccontextmanager
-    async def _entry(self, key, principal, session, create, runtime_type):
+    async def _entry(self, key, principal, session, create, runtime_type, *, agent_turn):
         # No await between ownership check, lookup, admission and increment.
-        if runtime_type is CampaignRuntime:
+        if runtime_type is self.campaign_runtime:
             self.check_owner(principal, session)
         if self.closed or len(self.active) >= self.capacity:
             raise CapacityError('session_capacity')
@@ -597,7 +635,7 @@ class Sessions:
         try:
             async with entry.lock:
                 if entry.runtime is not None and (time.monotonic()-entry.touched >= self.ttl
-                                                  or (create and entry.turns >= self.max_turns)):
+                                                  or (agent_turn and entry.turns >= self.max_turns)):
                     await self._dispose(entry)
                     entry.runtime = entry.directory = None
                     entry.turns = 0
@@ -608,18 +646,18 @@ class Sessions:
                 try:
                     yield entry
                 finally:
-                    if create:
+                    if agent_turn:
                         entry.turns += 1
                     entry.touched = time.monotonic()
         finally:
             entry.users -= 1
             self.active.discard(task)
 
-    def campaign_entry(self, principal, session, *, create):
+    def campaign_entry(self, principal, session, *, create, agent_turn=False):
         if not session:
             raise PermissionError('session_required')
         key = (principal.principal, principal.campaign, session, 'v1')
-        return self._entry(key, principal, session, create, CampaignRuntime)
+        return self._entry(key, principal, session, create, self.campaign_runtime, agent_turn=agent_turn)
 
     async def _turn(self, runtime, question):
         try:
@@ -641,7 +679,7 @@ class Sessions:
 
     async def answer(self, principal, session, question):
         key = (principal.principal, principal.campaign, session)
-        async with self._entry(key, principal, session, True, HttpRuntime) as entry:
+        async with self._entry(key, principal, session, True, HttpRuntime, agent_turn=True) as entry:
             return await self._turn(entry.runtime, question)
 
     async def answer_v1(self, principal, session, question, *, public):
@@ -665,7 +703,7 @@ class Sessions:
                 self.active.discard(task)
         else:
             from hw4.approvals import PreviewReady
-            async with self.campaign_entry(principal, session, create=True) as entry:
+            async with self.campaign_entry(principal, session, create=True, agent_turn=True) as entry:
                 try:
                     result, signals = await self._turn(entry.runtime, question)
                 except PreviewReady:

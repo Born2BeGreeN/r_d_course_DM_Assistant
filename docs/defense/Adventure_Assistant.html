@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adventure Assistant · Хто був у човні?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#113b32;--paper:#fff9ed;--gold:#b58036;--sun:#f3cb83;--muted:#445e54;--line:#d5c29b}
+body{margin:0;background:#092822;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+button,a{font:inherit;cursor:pointer}
+main{position:fixed;left:50%;top:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--fit,1));overflow:hidden}
+section{background:radial-gradient(ellipse at 46% 0,#fffdf6 20%,#faf1de 98%);width:1440px;height:810px;position:relative;overflow:hidden;padding:0 82px;display:none}
+section.current{display:block}
+.dark{background:radial-gradient(ellipse at 65% 25%,#204f42,#0a3028 90%);color:var(--paper);--line:#668071;--muted:#e1eada}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:82px;right:82px}
+header{top:40px;height:50px}footer{bottom:32px;min-height:38px;border-top:1px solid var(--line);padding:15px 0 0;font-size:18px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:15px;font:26px Georgia,serif}
+.brand:before{content:"";width:43px;height:43px;display:block;background:var(--rose) center/contain no-repeat}
+section:not(.dark) .brand:before{filter:brightness(.65)}
+.tag,.eyebrow{font-size:17px;font-weight:650;letter-spacing:3.1px;text-transform:uppercase;color:#875d23}
+.dark .tag,.dark .eyebrow{color:var(--sun)}
+.num{font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:3px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{font-family:Georgia,serif}
+h2{font-size:58px;letter-spacing:-1.7px;line-height:1.14}
+p{font-size:27px;line-height:1.43;color:var(--muted)}
+h3{font-size:36px;line-height:1.2}
+.cover{text-align:center;background:radial-gradient(ellipse at center,#fffdf7,#faf1da)}
+.cover h1{font-size:99px;letter-spacing:-4px;margin-top:104px}
+.cover p{font-size:30px;letter-spacing:.2px}
+.cover .scene{display:block;width:1050px;height:368px;margin:-28px auto 0}
+.cover h2{font:italic 49px Georgia;margin-top:14px}
+.diamond{display:flex;align-items:center;justify-content:center;gap:19px;color:var(--gold);font-size:23px}
+.diamond:before,.diamond:after{content:"";width:110px;height:1px;background:var(--line)}
+.story{display:grid;grid-template-columns:1fr 533px;gap:66px;align-items:center;margin-top:149px}
+.story h2{font-size:67px;line-height:1.1}
+.story p{margin:26px 0 34px;font-size:29px}
+.big{font:75px Georgia;letter-spacing:-2.5px}
+.stat{border-top:1px solid var(--line);padding-top:20px;display:flex;align-items:center;gap:26px}
+.stat span{font-size:24px;line-height:1.35;color:var(--muted)}
+.paper{background:#f2e3bf;color:var(--ink);padding:22px;transform:rotate(2.5deg);box-shadow:0 18px 44px #061f1c80;margin:13px}
+.receipt{border:1px solid #bca578;outline:1px solid #bca578;outline-offset:6px;padding:37px 31px}
+.receipt h3{font-size:34px;text-align:center}
+.receipt .tag{color:#81501d;text-align:center;font-size:16px;margin:13px 0 34px}
+.row{padding:16px 0;display:flex;justify-content:space-between;align-items:center;font-size:23px;border-bottom:1px solid #bfa97d}
+.row em{font:italic 25px Georgia}
+.box{width:38px;height:38px;border:4px solid #88482c;transform:rotate(-4deg);margin-right:16px}
+.receipt .question{text-align:center;font:italic 27px Georgia;margin:36px 0 5px;color:#824624}
+.demo{margin-top:143px;display:grid;grid-template-columns:413px 1fr;gap:45px;align-items:center}
+.demo h2{font-size:56px}
+.demo p{font-size:25px;margin:28px 0}
+.demo .small{font-size:19px;margin-top:18px}
+.shot{width:100%;display:block;box-shadow:0 12px 32px #32462e24;border:1px solid #c7b78f;border-radius:6px}
+.actions{display:flex;gap:14px;margin-top:28px;align-items:center}
+.actions>*{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-decoration:none;color:var(--ink);border:1.5px solid #98aa94;font:600 21px "Segoe UI",sans-serif;padding:14px 23px;background:transparent}
+.actions a{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.actions button:hover,.actions a:hover{background:#ab7530;border-color:#ab7530;color:white}
+.scheme h2{margin-top:131px}
+.flow{margin-top:48px}
+.lane{display:grid;grid-template-columns:1fr 66px 1fr 66px 1fr 66px 1fr;align-items:center;margin-top:13px}
+.lane article{height:124px;border-top:3px solid #c39b52;padding:16px 12px 12px 0}
+.lane h3{font-size:30px;margin-bottom:9px}
+.lane p{font-size:22px;line-height:1.35}
+.arrow{font:39px Georgia;color:#967039;margin-top:-33px}
+.flow.second{margin-top:41px}
+.second article{border-color:#517362}
+.second .eyebrow{color:#275d4c}
+.evals h2{margin-top:131px;font-size:62px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:100px;margin-top:45px}
+.numbers .big{color:var(--sun);font-size:110px}
+.numbers p{font-size:28px}
+.close{margin-top:56px;text-align:center}
+.close h3{font-size:43px;font-style:italic;margin-top:20px}
+#nav{position:fixed;bottom:0;right:0;display:flex;gap:6px;padding:8px;opacity:0}
+#nav:hover,#nav:focus-within{opacity:1}
+#nav button,#media button{background:#173d35;color:white;border:1px solid #fff6;border-radius:6px;font-size:18px;padding:8px 15px}
+#media{position:fixed;inset:0;display:grid;place-items:center;background:#081d19}
+#media[hidden],[hidden]{display:none!important}
+video,#still{max-width:100%;max-height:100%;width:100vw;height:100vh;object-fit:contain}
+#back{position:absolute;top:12px;right:12px;opacity:.2}
+#back:hover,#back:focus{opacity:1}
+#pager{position:absolute;bottom:14px;display:flex;align-items:center;gap:14px;color:white;background:#112d28ef;border-radius:6px;padding:6px}
+@page{size:1440px 810px;margin:0}
+@media print{
+main{position:static;transform:none;height:auto;overflow:visible}
+body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{display:block!important;break-after:page}
+section:last-child{break-after:auto}
+#nav,#media,.actions,.screen{display:none!important}
+.print{display:block!important}
+}
+@media screen{.print{display:none}}
+</style></head><body>
+<main>
+<section class="cover current">
+<header><div class="brand">AI Engineering</div><div class="tag">Курсовий проєкт</div></header>
+<h1>Adventure Assistant</h1>
+<p>Локальний помічник майстра Dungeons &amp; Dragons</p>
+<canvas class="scene" width="1400" height="490" id="landscape"></canvas>
+<div class="diamond">✦</div>
+<h2>«Хто був у човні тієї ночі?»</h2>
+</section>
+<section class="dark">
+<header><div class="brand">Adventure Assistant</div><div class="tag">За ігровим столом</div></header>
+<div class="story">
+<div><h2>Один знак змінює<br>хід розслідування</h2>
+<p>Гравці вже будують версію втечі. Майстер має звірити підказку з пригодою та згадати, що група вже знає.</p>
+<div class="stat"><div class="big">949</div><span>фрагментів у бібліотеці<br>з 34 редакцій документів</span></div></div>
+<div class="paper"><div class="receipt">
+<h3>Журнал переправи</h3><div class="tag">Редвотер</div>
+<div class="row">Час <em>Другий дзвін</em></div>
+<div class="row">Плата <em>Два мідяки</em></div>
+<div class="row">Позначка <span class="box"></span></div>
+<div class="question">Що означає квадрат?</div>
+</div></div></div>
+<footer><span>Ілюстрація за матеріалом про Нелл Вей · The second-bell crossing</span><span class="num">02 / 05</span></footer>
+</section>
+<section>
+<header><div class="brand">Adventure Assistant</div><div class="tag">Демонстрація</div></header>
+<div class="demo"><div><h2>Де знайти<br>Нелл Вей?</h2>
+<p>Звіримо відповідь із джерелом і залишимо собі запитання на наступну сесію.</p>
+<div class="diamond">✦</div><p>А чи відома точна дата народження Нелл?</p></div>
+<img class="shot" src="media/02-sources.png" alt="Відповідь із джерелами в локальному інтерфейсі"></div>
+<div class="actions"><a href="http://127.0.0.1:8000/ui/" target="_blank" rel="noopener">Відкрити застосунок ↗</a>
+<button id="play">▶　Відтворити запис · 2:12</button><button id="gallery">Знімки екрана</button></div>
+<p class="print" style="margin-top:30px">Кампанія A　·　Джерело → Чернетка → Підтвердження майстра → Нотатка</p>
+<footer><span>Локальний прогін · Chromium, FastAPI, Ollama · синтетична кампанія A</span><span class="num">03 / 05</span></footer>
+</section>
+<section class="scheme">
+<header><div class="brand">Adventure Assistant</div><div class="tag">Архітектура</div></header>
+<h2>Агент шукає. Майстер вирішує.</h2>
+<div class="flow"><div class="eyebrow">Запитання про пригоду</div>
+<div class="lane">
+<article><h3>Браузер</h3><p>Майстер ставить запитання</p></article><b class="arrow">→</b>
+<article><h3>FastAPI</h3><p>Права доступу, ліміти й кеш у Redis</p></article><b class="arrow">→</b>
+<article><h3>Агент і пошук</h3><p>BM25 та вектори знаходять уривки</p></article><b class="arrow">→</b>
+<article><h3>Qwen 3 · Ollama</h3><p>Відповідь із джерелами повертається в чат</p></article>
+</div></div>
+<div class="flow second"><div class="eyebrow">Приватна нотатка кампанії</div>
+<div class="lane">
+<article><h3>Чернетка</h3><p>Майстер додає власну ідею до відповіді</p></article><b class="arrow">→</b>
+<article><h3>Підтвердження</h3><p>Майстер звіряє текст і вибирає дію</p></article><b class="arrow">→</b>
+<article><h3>Приватний MCP</h3><p>Перевіряє підписаний дозвіл на запис</p></article><b class="arrow">→</b>
+<article><h3>SQLite</h3><p>Нотатка й квитанція для власника та кампанії</p></article>
+</div></div>
+<footer><span>Сервер перевіряє посилання й передає етапи роботи та результат у браузер через SSE.</span><span class="num">04 / 05</span></footer>
+</section>
+<section class="dark evals">
+<header><div class="brand">Adventure Assistant</div><div class="tag">Результати перевірки</div></header>
+<h2>Чи можна довірити асистенту підказку?</h2>
+<div class="numbers"><div><div class="big">18 / 19</div><p>Для 18 із 19 контрольних фактів докази потрапили до п’яти найкращих результатів пошуку.</p></div>
+<div><div class="big">5 / 5</div><p>На всі п’ять запитань без відповіді в джерелах асистент правильно вказав на брак даних.</p></div></div>
+<div class="close"><div class="diamond">✦</div><h3>Нелл везла ліки. У човні вона була сама.</h3></div>
+<footer><span>Оцінювання HW2 v5 · Recall@5 та коректні відмови · 20 контрольних запитань</span><span class="num">05 / 05</span></footer>
+</section>
+</main>
+<canvas id="compass" hidden width="100" height="100"></canvas>
+<nav id="nav"><button id="prev" aria-label="Попередній слайд">←</button><button id="full">⛶</button><button id="next" aria-label="Наступний слайд">→</button></nav>
+<div id="media" hidden>
+<video id="movie" hidden controls playsinline preload="none" src="media/adventure_assistant_demo.mp4"></video>
+<img id="still" alt="Крок реального показу в Chromium" hidden>
+<button id="back">Закрити ✕</button>
+<div id="pager" hidden><button id="before">←</button><span id="caption"></span><button id="after">→</button></div>
+</div>
+<script>// Local line drawings. The illustration has no external assets or animation.
+const icons = {
+  plus: "M12 4v16M4 12h16",
+  exit: "M10 3H4v18h6M9 12h12m-5-5 5 5-5 5",
+  chat: "M20 11a8.8 8 0 0 1-11.8 7.6L3 21l1.6-5A8.8 8 0 1 1 20 11ZM7.5 10h8m-8 3h5",
+  key: "M9.5 11.5a6 6 0 1 1 3 3L10 17H7v3H3v-3ZM16 7h.5",
+  arrow: "M3 12h17m-6-6 6 6-6 6",
+  back: "M21 12H4m6 6-6-6 6-6",
+  lock: "M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2",
+  send: "M2.5 10 21 3l-6 18-4-8-8.5-3ZM11 13 21 3",
+  quill: "M3 22 16 8M6 18Q4 6 21 2L19 9l-5 2h4q-3 6-12 7Z",
+  save: "M6 3h12v18l-6-4-6 4Z",
+  book: "M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15",
+  refresh: "M21 4v6h-6m-12 10v-6h6M4 9a8.4 8.4 0 0 1 16-1l1 2M3 14l1 2a8.4 8.4 0 0 0 16-1",
+  books: "M3 15q-2 0-2 3t2 3h17q-1-3 0-6H3Zm2-6h16q-1 3 0 6H5a3 3 0 0 1 0-6ZM5 9 18 3q2-1 3 1t-1 4l-2 1M7 8 5 4 16 1l2 2M12 12h7M5 18h8M6 15v5m2-5v5M6 9v5m2-5v5"
+};
+
+for (const element of document.querySelectorAll("[data-icon]")) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 96;
+  element.setAttribute("aria-hidden", "true");
+  const pen = canvas.getContext("2d");
+  pen.scale(4, 4);
+  pen.strokeStyle = getComputedStyle(element).color;
+  pen.lineWidth = element.dataset.icon === "books" ? .75 : 1.75;
+  pen.lineJoin = pen.lineCap = "round";
+  pen.stroke(new Path2D(icons[element.dataset.icon]));
+  element.append(canvas);
+}
+
+function compass(ctx) {
+  ctx.translate(50, 50);
+  ctx.strokeStyle = "#eaca85";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 34, 0, Math.PI * 2);
+  ctx.stroke();
+  for (let i = 0; i < 8; i++) {
+    const radius = i % 2 ? 32 : 49;
+    ctx.fillStyle = i % 2 ? "#bd914a" : "#ffdf94";
+    ctx.fill(new Path2D(`M0 0V-${radius}L8 -8Z`));
+    ctx.stroke(new Path2D(`M0 0V-${radius}L-8 -8Z`));
+    ctx.rotate(Math.PI / 4);
+  }
+  ctx.fillStyle = "#153e34";
+  ctx.beginPath();
+  ctx.arc(0, 0, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+}
+
+function valley(ctx) {
+  ctx.scale(2, 2);
+  let seed = 617;
+  function random() {
+    seed = seed * 16807 % 2147483647;
+    return seed / 2147483647;
+  }
+  function ink(color, path) {
+    ctx.fillStyle = color;
+    ctx.fill(new Path2D(path));
+  }
+  function stroke(color, path, width = 1) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke(new Path2D(path));
+  }
+
+  const sky = ctx.createRadialGradient(280, 104, 26, 280, 104, 140);
+  sky.addColorStop(0, "#f9e6b7");
+  sky.addColorStop(1, "#fffaef00");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 700, 200);
+  ink("#ebbe74", "M250 84a31 31 0 1 0 62 0a31 31 0 1 0-62 0");
+  for (let i = 0; i < 52; i++) {
+    const x = 80 + random() * 500, y = 42 + random() * 77;
+    stroke("#fffaf0bf", `M${x} ${y}q24 -3 65 0`, random() * 3);
+  }
+
+  // Trace broken ridgelines and hatch the shaded slopes.
+  function ridge(points, color, shadow) {
+    let path = "M0 245";
+    let lines = "";
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = points[i - 1], [end, top] = points[i];
+      let noise = 0;
+      for (let x = a; x < end; x += 1.4) {
+        noise = noise * .83 + (random() - .5) * 5;
+        const y = b + (x - a) * (top - b) / (end - a) + noise;
+        path += `L${x} ${y}`;
+        const length = random() * (top > b ? 39 : 10);
+        lines += `M${x} ${y}l${-length * .6} ${length}`;
+      }
+    }
+    ink(color, path + "L700 245Z");
+    stroke(shadow, path + lines, .8);
+  }
+  ridge([[0,155],[118,94],[149,108],[240,67],[268,102],[298,91],[348,128],
+         [377,95],[391,98],[423,60],[490,116],[570,84],[700,142]], "#e6ddc4", "#c7b993");
+  ridge([[0,150],[87,119],[119,84],[138,89],[186,37],[208,72],[221,69],[268,123],
+         [283,112],[334,147],[397,113],[431,126],[554,98],[610,70],[700,132]], "#b7bfaa", "#788f80");
+  ink("#fff7e0", "M142 86l44-49 20 33-18-15 1 11-9-6-24 27 11-21ZM400 90l23-30 15 13-16-5Z");
+  ridge([[0,128],[90,107],[155,140],[185,133],[237,153],[269,142],[328,161],
+         [399,145],[492,115],[565,147],[620,108],[700,125]], "#879e8c", "#627f70");
+
+  const dark = "#324f46";
+  function tower(x, y, width, height) {
+    const roof = width * 1.65;
+    ctx.fillStyle = "#e1cea1";
+    ctx.fillRect(x - width / 2, y, width, height);
+    ctx.fillStyle = dark;
+    ctx.fillRect(x, y, width / 2, height);
+    ctx.fillRect(x - width / 2, y, 1, height);
+    for (let i = 4; i < height; i += 10) ctx.fillRect(x - width / 4, y + i, 1.6, 5);
+    ink(dark, `M${x} ${y - roof}l${width * .68} ${roof}h-${width * 1.36}Z`);
+    stroke(dark, `M${x} ${y - roof}v-9`);
+  }
+  tower(506, 89, 12, 50);
+  tower(465, 79, 12, 62);
+  tower(483, 58, 17, 80);
+  ink("#b46738", "M483 20q9 4 18 0l-7 5 6 2q-11 3-17 0Z");
+  ink(dark, "M444 139V107l14-13h35l8 11h19v34Z");
+  tower(450, 100, 10, 40);
+  tower(493, 88, 14, 47);
+  tower(521, 109, 9, 32);
+  for (let i = 0; i < 8; i++) {
+    const x = 310 + random() * 72, y = 32 + random() * 40;
+    stroke(dark, `M${x} ${y}q4 -1 6 3q2 -5 7 -5`, 1.15);
+  }
+  ridge([[0,151],[87,127],[171,165],[201,156],[299,184],[366,168],[419,143],[435,142],
+         [463,120],[517,134],[570,160],[628,131],[700,158]], "#587967", "#345b50");
+  ink("#dbd3aa", "M75 189Q227 174 340 180L660 158V245H65Z");
+  ink("#fff6d9", "M341 179Q469 179 334 196T443 245H322Q215 208 321 193T341 179");
+  for (let i = 0; i < 170; i++) {
+    stroke("#98884f68", `M${140 + random() * 420} ${181 + random() * 61}h${random() * 30}`);
+  }
+  function pine(x, y, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y - h, h / 70, h);
+    for (let i = 1; i < 14; i++) {
+      const t = i / 16;
+      const w = h * t * (.1 + random() * .16);
+      ink(color, `M${x} ${y - h + h * t - h * .09}l${w} ${h * .18}l-${w} -${h * .05}l-${w} ${h * .07}Z`);
+    }
+  }
+  for (const side of [1, -1]) {
+    ctx.save();
+    if (side === -1) { ctx.translate(700, 9); ctx.scale(-1, 1); }
+    for (const [level, color] of ["#507568", "#30564c", "#173f37"].entries()) {
+      const y = 135 + level * 26;
+      ink(color, `M0 ${y}Q135 ${y + 19} 301 ${y + 73}l-90 7 131 61H0Z`);
+      for (let x = 0; x < 300; x += 4 + random() * 3) {
+        const size = (1 - x / 310) * (15 + level * 18) * (1 + random());
+        pine(x, y + x * .24 + 4, size, color);
+      }
+    }
+    ctx.restore();
+  }
+  ctx.globalCompositeOperation = "destination-in";
+  for (const [x, y, stops] of [[700, 0, [.02, .21, .79, .98]], [0, 245, [0, .08, .79, .99]]]) {
+    const fade = ctx.createLinearGradient(0, 0, x, y);
+    stops.forEach((stop, i) => fade.addColorStop(stop, i === 0 || i === 3 ? "transparent" : "black"));
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, 700, 245);
+  }
+}
+
+compass(document.getElementById("compass").getContext("2d"));
+valley(document.getElementById("landscape").getContext("2d"));
+</script>
+<script>
+document.documentElement.style.setProperty('--rose','url('+document.getElementById('compass').toDataURL()+')');
+const slides=[...document.querySelectorAll('section')], id=x=>document.getElementById(x), media=id("media"), movie=id("movie");
+let active=0,frame=0;
+function scale(){document.documentElement.style.setProperty('--fit',Math.min(innerWidth/1440,innerHeight/810))}
+scale();addEventListener("resize",scale);
+const frames=["media/01-desk.png", "media/02-sources.png", "media/03-draft.png", "media/04-approval.png", "media/05-reconnected.png", "media/06-abstention.png"];
+const labels=['Стіл майстра','Джерела','Чернетка','Підтвердження','Повторний вхід','Брак доказів'];
+function photo(n){
+frame=(n+frames.length)%frames.length;id("still").src=frames[frame];
+id("caption").textContent=(frame+1)+' / 6  ·  '+labels[frame];
+}
+function change(n){
+ if (!media.hidden){ if (!id("still").hidden) photo(frame+n);return }
+ active=Math.max(0,Math.min(active+n,slides.length-1));
+ slides.forEach((s,i)=>{s.classList.toggle("current",i===active);s.inert=i!==active});
+ document.activeElement.blur();
+}
+function openMedia(showVideo){
+ media.hidden=false;movie.hidden=!showVideo;id('still').hidden=id('pager').hidden=showVideo;
+ if(showVideo){movie.currentTime=0;movie.play().catch(()=>{})}else photo(0)
+}
+function closeMedia(){movie.pause();media.hidden=true;movie.hidden=true}
+function fullscreen(){ if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen() }
+id('play').onclick=()=>openMedia(true);id('gallery').onclick=()=>openMedia(false);id('back').onclick=closeMedia;
+id('before').onclick=id("prev").onclick=()=>change(-1);id('after').onclick=id("next").onclick=()=>change(1);id('full').onclick=fullscreen;
+addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeMedia();return}
+ if(e.code==="KeyF"){fullscreen();return}
+ if (!media.hidden && !movie.hidden) return;
+ if(["ArrowRight","PageDown","ArrowLeft","PageUp"].includes(e.key)){
+ e.preventDefault();change(["ArrowRight","PageDown"].includes(e.key)?1:-1)}
+});
+</script></body></html>

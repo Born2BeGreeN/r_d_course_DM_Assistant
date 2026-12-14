@@ -45,8 +45,18 @@ class NotePreviewPayload(WireModel):
 
     @model_validator(mode='after')
     def check_contract(self):
-        validate_payload(self.model_dump())
+        validate_payload({'campaign': self.campaign, 'title': self.title, 'body': self.body})
         return self
+
+
+class ManualProposal(NotePreviewPayload):
+    session_id: SessionId
+
+
+class ProposalAccepted(WireModel):
+    status: Literal['pending_approval'] = 'pending_approval'
+    operation_id: HexId
+    trace_id: HexId
 
 
 PreviewToken = Annotated[str, Field(pattern=r'^[a-f0-9]{48}$')]
@@ -94,7 +104,7 @@ class ApprovalBook:
         self.clock = clock
         self.proposals = {}
 
-    def propose(self, arguments):
+    def propose(self, arguments) -> str:
         try:
             validate_payload(arguments)
             if any(instruction_like(arguments[name]) for name in ('title', 'body')):
@@ -111,6 +121,7 @@ class ApprovalBook:
             raise ApprovalError(503, 'capacity_exhausted')
         operation = uuid.uuid4().hex
         self.proposals[operation] = Proposal(NotePayload(**arguments), now + MAX_TTL)
+        return operation
 
     def previews(self):
         now = self.clock()
@@ -213,16 +224,21 @@ class ApprovalBook:
         return DecisionResult(operation_id=operation, status='committed', note_id=receipt['note_id'])
 
 
+def approval_book(runtime):
+    """Return the live session's book while the caller holds its lock."""
+    book = getattr(runtime, 'http_approvals', None)
+    if book is None:
+        book = runtime.http_approvals = ApprovalBook(runtime.trusted, runtime.store, runtime.session, runtime.blocking)
+    return book
+
+
 def stage_preview(runtime, arguments, boundary):
     budget = boundary.budget
     if budget.stopped or budget.clock() >= budget.deadline or budget.attempts >= budget.max_attempts:
         budget.stopped = True
         raise ApprovalError(403, 'approval_denied')
     budget.attempts += 1
-    book = getattr(runtime, 'http_approvals', None)
-    if book is None:
-        book = runtime.http_approvals = ApprovalBook(runtime.trusted, runtime.store, runtime.session, runtime.blocking)
-    book.propose(arguments)
+    approval_book(runtime).propose(arguments)
 
 
 def install_approval_routes(app, authenticate, select_campaign):

@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -20,6 +21,7 @@ from hw3.contracts import ROOT
 from hw4.provider import AsyncOllama, OllamaModel, OllamaOptions
 from hw4.service import BlockingPool, CapacityError, Principal, SearchOwner, Sessions, OwnedSearchAdventure
 from hw4.approvals import install_approval_routes
+from hw4.notebook import install_notebook_routes
 from hw4.http_contracts import Grant, HealthResponse, request_trace, select_campaign
 from hw4.answer_cache import PublicAnswerCache
 from hw4.gateway import ProtectedRoute, actor, authenticate, get_controls, limit_error
@@ -62,8 +64,11 @@ class Settings:
     job_retained_capacity: int = 256
     job_ttl_seconds: int = 3600
     public_final_format_hint: bool = False
+    persist_notes: bool = False
 
     def __post_init__(self):
+        if type(self.persist_notes) is not bool:
+            raise ValueError('INVALID_PERSIST_NOTES')
         if type(self.public_final_format_hint) is not bool:
             raise ValueError('INVALID_PUBLIC_FINAL_FORMAT_HINT')
         url = urlsplit(self.base_url)
@@ -95,6 +100,7 @@ class Settings:
             records = json.loads(os.environ['HW4_API_KEYS_JSON'])
             keys = {k: (Principal(**v) if 'campaign' in v else Grant(**v)) for k,v in records.items()}
             return cls(api_keys=keys, base_url=os.environ.get('HW4_OLLAMA_BASE_URL', 'http://host.docker.internal:11434'),
+                       persist_notes={'0': False, '1': True}[os.environ.get('HW4_PERSIST_NOTES', '0')],
                        public_final_format_hint={'0': False, '1': True}[os.environ.get('HW4_PUBLIC_FINAL_FORMAT_HINT', '0')],
                        redis_url=os.environ.get('HW4_REDIS_URL', 'redis://127.0.0.1:6379/0'),
                        request_limit=int(os.environ.get('HW4_REQUEST_LIMIT', '60')),
@@ -165,6 +171,7 @@ def create_app(settings=None, *, client_factory=None, model_factory=None, search
             app.state.answer_cache = await blocking.run(PublicAnswerCache.from_runtime, config, model, search.corpus)
             sessions = Sessions(model, search, blocking, config.state_dir, capacity=config.session_capacity,
                                 ttl=config.session_ttl, max_turns=config.max_turns,
+                                persist_notes=config.persist_notes,
                                 public_final_format_hint=config.public_final_format_hint)
             cleanup.push_async_callback(sessions.close)
             app.state.sessions = sessions
@@ -196,8 +203,10 @@ def create_app(settings=None, *, client_factory=None, model_factory=None, search
         return HealthResponse(status='ok')
 
     install_metrics(app)
+    app.mount('/ui', StaticFiles(directory=Path(__file__).with_name('web'), html=True), name='ui')
     app.router.route_class = ProtectedRoute
     install_routes(app, actor)
+    install_notebook_routes(app)
     install_approval_routes(app, actor, select_campaign)
     install_job_routes(app, actor)
 
@@ -325,6 +334,15 @@ class PrivacyHTTPBoundary:
             if message['type'] == 'http.response.start':
                 headers = MutableHeaders(scope=message)
                 headers['X-Trace-ID'] = trace
+                if scope['path'] == '/ui' or scope['path'].startswith('/ui/'):
+                    headers['Content-Security-Policy'] = (
+                        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+                        "connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+                    headers['X-Content-Type-Options'] = 'nosniff'
+                    headers['Referrer-Policy'] = 'no-referrer'
+                    headers['Cache-Control'] = 'no-store'
+                if scope['path'] in ('/v1/ui/context', '/v1/notes') or scope['path'].startswith('/v1/notes/'):
+                    headers['Cache-Control'] = 'private, no-store'
                 status = message['status']
                 streaming = headers.get('content-type', '').startswith('text/event-stream')
                 http_status(trace, message['status'])

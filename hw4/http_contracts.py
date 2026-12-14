@@ -28,9 +28,14 @@ class Grant:
         object.__setattr__(self, 'campaigns', tuple(self.campaigns))
 
 
+def as_grant(authenticated: Grant | Principal) -> Grant:
+    if isinstance(authenticated, Principal):
+        return Grant(authenticated.principal, (authenticated.campaign,))
+    return authenticated
+
+
 def select_campaign(authenticated, campaign=None, *, require_confirm=False):
-    grant = (Grant(authenticated.principal, (authenticated.campaign,))
-             if isinstance(authenticated, Principal) else authenticated)
+    grant = as_grant(authenticated)
     if campaign is None and len(grant.campaigns) == 1:
         campaign = grant.campaigns[0]
     if campaign not in grant.campaigns or (require_confirm and not grant.can_confirm):
@@ -89,7 +94,7 @@ ErrorCode = Literal['invalid_request', 'invalid_credentials', 'scope_denied', 'c
                     'provider_transport', 'provider_protocol', 'runtime_deadline', 'cost_budget',
                     'approval_denied', 'approval_conflict', 'approval_expired', 'approval_unavailable', 'unknown_write',
                     'output_rejected', 'request_cancelled', 'internal_error', 'not_found', 'method_not_allowed',
-                    'rate_limited', 'daily_token_limit', 'controls_unavailable', 'untrusted_input',
+                    'rate_limited', 'daily_token_limit', 'controls_unavailable', 'notebook_unavailable', 'untrusted_input',
                     'untrusted_retrieval']
 
 

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e34">
+  <title>Adventure Assistant — Стіл Майстра</title>
+  <link rel="icon" href="./compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./desk.css">
+  <script type="module" src="./art.js"></script>
+  <script type="module" src="./desk.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="bar">
+      <h1><canvas id="compass" width="100" height="100" aria-hidden="true"></canvas>Adventure Assistant</h1>
+      <span class="signal" id="health" role="status">Перевірка сервісу…</span>
+      <div class="tools">
+        <label class="picker"><span class="sr">Режим</span>
+          <select id="mode" disabled>
+            <option value="public_lookup">Матеріали пригоди · без пам’яті</option>
+          </select>
+        </label>
+        <label class="picker" id="campaign-picker" hidden><span class="sr">Кампанія</span>
+          <select id="campaign" disabled></select>
+        </label>
+        <button id="new-chat" class="outline" aria-label="Новий чат" title="Новий чат" disabled><i data-icon="plus"></i>Новий чат</button>
+        <button id="disconnect" class="plain" aria-label="Від’єднатися" title="Від’єднатися" disabled><i data-icon="exit"></i>Від’єднатися</button>
+      </div>
+    </div>
+  </header>
+  <nav id="tabs" aria-label="Розділи столу" role="tablist">
+    <button id="tab-chat" role="tab" aria-selected="true" aria-controls="chat">Чат</button>
+    <button id="tab-editor" role="tab" aria-selected="false" tabindex="-1" aria-controls="editor">Нова нотатка</button>
+    <button id="tab-library" role="tab" aria-selected="false" tabindex="-1" aria-controls="library">Збережені</button>
+  </nav>
+
+  <main class="desk">
+    <section id="chat" class="page current" aria-labelledby="chat-heading">
+      <div class="section-head">
+        <h2 id="chat-heading"><i data-icon="chat"></i>Чат з асистентом</h2>
+        <span class="signal" id="connection" role="status">Не підключено</span>
+      </div>
+      <div class="welcome">
+        <canvas id="landscape" width="1400" height="490" aria-hidden="true"></canvas>
+        <div class="ornament" aria-hidden="true">✦</div>
+        <h3 id="greeting">Вітаю, Майстре!</h3>
+        <p id="intro">Введіть публічний ключ API або ключ кампанії.</p>
+        <form id="login" autocomplete="off">
+          <label class="key-wrap"><span class="sr">Ключ API</span><i data-icon="key"></i>
+            <input id="key" type="password" autocomplete="off" placeholder="Ключ API"
+                   spellcheck="false" autocapitalize="none" required aria-describedby="key-hint login-error">
+          </label>
+          <button id="connect" class="primary" type="submit">Підключитися<i data-icon="arrow"></i></button>
+        </form>
+        <p class="error" id="login-error" role="alert" hidden></p>
+        <p id="key-hint" class="hint"><i data-icon="lock"></i>Ключ зберігається лише в пам’яті цієї вкладки.</p>
+        <noscript>Для роботи асистента увімкніть JavaScript.</noscript>
+      </div>
+      <div id="messages" role="log" aria-label="Повідомлення чату" tabindex="0" hidden></div>
+      <div id="waiting" hidden>
+        <span id="stage" role="status"></span>
+        <span id="elapsed"></span>
+        <button id="cancel-chat" class="plain" type="button">Скасувати</button>
+      </div>
+      <p id="chat-hint" role="status" hidden></p>
+      <form class="composer" id="composer">
+        <label for="question" class="sr">Запитання до асистента</label>
+        <textarea rows="1" id="question" maxlength="8000" disabled autocomplete="off" spellcheck="false"
+                  aria-describedby="chat-hint" placeholder="Напишіть запитання…"></textarea>
+        <button id="send" class="primary" type="submit" disabled aria-label="Надіслати запитання" title="Enter — надіслати, Shift+Enter — новий рядок"><i data-icon="send"></i></button>
+      </form>
+    </section>
+
+    <section id="editor" class="page" aria-labelledby="editor-heading">
+      <div class="section-head">
+        <h2 id="editor-heading"><i data-icon="quill"></i>Нова нотатка</h2>
+        <button id="requests" class="plain" disabled>Запити</button>
+      </div>
+      <div class="note-fields">
+        <label for="title">Назва <span id="title-count">0 / 200</span></label>
+        <input id="title" placeholder="Назва нотатки" aria-describedby="draft-info" autocomplete="off" spellcheck="false" disabled>
+        <label for="body">Текст нотатки</label>
+        <textarea id="body" rows="4" placeholder="Занотуйте події, імена чи підказки…"
+                  aria-describedby="draft-info" autocomplete="off" spellcheck="false" disabled></textarea>
+        <div class="note-actions">
+          <span id="count">0 / 8000</span>
+          <button class="primary" id="save" aria-describedby="draft-info" disabled><i data-icon="save"></i>Зберегти</button>
+        </div>
+        <p class="hint" id="draft-info" role="status"></p>
+      </div>
+    </section>
+
+    <section id="library" class="page" aria-labelledby="library-heading">
+      <div class="section-head">
+        <h2 id="library-heading"><i data-icon="book"></i>Збережені нотатки</h2>
+        <button class="plain square" id="refresh" aria-label="Оновити список" title="Оновити список" disabled><i data-icon="refresh"></i></button>
+      </div>
+      <p id="save-status" role="status" hidden></p>
+      <div class="shelf">
+        <div id="catalog">
+          <ul id="notes" aria-label="Нотатки кампанії"></ul>
+          <div class="empty" id="empty">
+            <i data-icon="books"></i>
+            <p id="list-status" role="status">Підключіться до кампанії, щоб переглянути нотатки.</p>
+          </div>
+          <button class="plain more" id="more" hidden>Показати ще</button>
+        </div>
+        <article id="detail" aria-labelledby="detail-title" hidden>
+          <div class="detail-actions">
+            <button class="plain" id="back"><i data-icon="back"></i>До списку</button>
+            <button class="plain" id="copy-note" disabled>Створити копію</button>
+          </div>
+          <h3 id="detail-title" tabindex="-1"></h3>
+          <p id="detail-body" role="status"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <dialog id="approval" aria-labelledby="approval-heading">
+    <div class="section-head">
+      <h2 id="approval-heading">Підтвердження нотатки</h2>
+      <button id="close-approval" class="plain" aria-label="Закрити без рішення">×</button>
+    </div>
+    <p id="approval-status" role="status"></p>
+    <form id="human-form" autocomplete="off">
+      <label for="human-key">Окремий ключ підтвердження</label>
+      <p class="hint">Введіть ключ того самого власника й кампанії. Після закриття вікна ключ буде очищено.</p>
+      <input type="password" id="human-key" placeholder="Ключ підтвердження" required
+             autocomplete="off" spellcheck="false" autocapitalize="none">
+      <button class="primary" id="inspect">Переглянути запит</button>
+    </form>
+    <div id="choices" hidden></div>
+    <section id="preview" aria-label="Точний вміст запиту" hidden>
+      <p id="preview-meta"></p>
+      <p id="mask-warning" hidden>Сервер замаскував частину чернетки. Перевірте змінені поля.</p>
+      <h3 id="preview-title"></h3>
+      <p id="preview-body" tabindex="0"></p>
+      <p class="hint" id="operation"></p>
+      <div class="detail-actions">
+        <button class="plain" id="cancel-note">Скасувати</button>
+        <button class="primary" id="confirm-note">Підтвердити</button>
+      </div>
+    </section>
+  </dialog>
+</body>
+</html>
